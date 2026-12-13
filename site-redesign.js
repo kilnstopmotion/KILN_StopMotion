@@ -23,8 +23,8 @@
     reel.className = 'kl-reel';
     const cells = Array.from({ length: 8 }, (_, i) => {
       const cell = document.createElement('span');
-      // Eight adjacent 90 × 58 thumbnails from the original 1482 × 1142 editor shot.
-      cell.style.backgroundPosition = ((4 + i * 97) * 100 / (1482 - 90)) + '% 91.51%';
+      // Eight real frames from the Lạc excerpt.
+      cell.style.backgroundPosition = (i * 100 / 7) + '% 50%';
       reel.appendChild(cell);
       return cell;
     });
@@ -36,7 +36,7 @@
     modes.setAttribute('aria-label', vi ? 'Thử các giao diện của KILN' : 'Explore KILN workspaces');
     const layers = [
       ['Preview', 'assets/images/workflow/review.webp', vi ? 'Xem trước khung hình' : 'Preview frames'],
-      ['Capture', 'assets/images/app/product-frame-4.webp', vi ? 'Chụp với camera' : 'Camera capture'],
+      ['Capture', 'assets/images/workflow/capture.webp', vi ? 'Chụp với camera' : 'Camera capture'],
       ['Timeline', 'assets/images/workflow/animate.webp', vi ? 'Dòng thời gian và X-Sheet' : 'Timeline and X-Sheet']
     ];
     let requested = 1;
@@ -132,7 +132,7 @@
         reel.appendChild(slider);
         reel.classList.add('kl-ready');
       }, { once: true });
-      strip.src = 'assets/images/app/hero-main.webp.webp';
+      strip.src = 'assets/images/featured/lac-hero-strip.webp';
 
       const motion = matchMedia('(prefers-reduced-motion: no-preference)');
       const pointer = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)');

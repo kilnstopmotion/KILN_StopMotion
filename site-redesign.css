@@ -413,7 +413,7 @@ body[data-page] :is(.btn, .nav-cta, .download-primary, .support-button, .copy-ac
   flex: 1;
   position: relative;
   aspect-ratio: 90 / 58;
-  background: #17244c url("assets/images/app/hero-main.webp.webp") 0 0 / 1646.67% 1968.97% no-repeat;
+  background: #17244c url("assets/images/featured/lac-hero-strip.webp") 0 0 / 800% 100% no-repeat;
   border-radius: 8%;
   opacity: .83;
 }

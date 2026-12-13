@@ -1,0 +1,14 @@
+/* Only decorate mice and trackpads. Preserve native text, resize, disabled and drag affordances. */
+@media (hover:hover) and (pointer:fine) {
+  body { cursor:url("assets/images/brand/cursor-pixel.svg") 2 1, auto; }
+  :is(a[href],button:not(:disabled),summary,[role="button"]:not([aria-disabled="true"]),select) {
+    cursor:url("assets/images/brand/cursor-pixel-action.svg") 2 1, pointer;
+  }
+  :is(input:not([type]),input[type=text],input[type=number],input[type=email],textarea,[contenteditable=true]) { cursor:text; }
+  :is(button:disabled, [role=button][aria-disabled=true]) { cursor:not-allowed; }
+  input[type=range] { cursor: ew-resize; }
+}
+@media (forced-colors:active) {
+  body { cursor:auto; }
+  :is(a[href],button:not(:disabled),summary,[role="button"]:not([aria-disabled="true"]),select){cursor:pointer}
+}

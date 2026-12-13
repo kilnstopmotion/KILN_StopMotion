@@ -1,0 +1,107 @@
+/* Let the controls define the minimum stage height, even at larger text sizes. */
+.download-hero {
+  aspect-ratio: auto;
+  min-height: clamp(530px, 56.25vw, 830px);
+  max-height: none;
+  padding-block: 56px 88px;
+}
+.download-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 18px);
+  margin-top: clamp(24px, 3vw, 42px);
+}
+.download-option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  column-gap: 14px;
+  align-items: center;
+  padding: clamp(15px, 2vw, 24px);
+  border-radius: var(--kl-radius);
+  border: 1px solid #d5e6ff47;
+  background: linear-gradient(145deg, #243554d6, #0a142dd9);
+  box-shadow: 0 12px 28px -14px #0006;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  text-align: left;
+}
+.download-option:has(.download-primary) {
+  border-color: #91c1ffb3;
+  background: linear-gradient(145deg, #224783e3, #102150e0);
+}
+.download-mark { grid-row: 1 / 3; color: #d5e7ff; }
+.download-option h2 {
+  margin: 0;
+  font: 670 clamp(17px, 1.7vw, 21px)/1.3 var(--sans);
+  letter-spacing: -.035em;
+  color: white;
+}
+.download-option p {
+  align-self: start;
+  margin: 4px 0 0;
+  font: 500 13px/1.4 var(--sans);
+  color: #c6d9f6;
+}
+.download-option :is(.download-primary, button) {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  margin-top: 22px;
+  padding: 10px;
+  border-radius: 100px;
+  font: 640 14px/1.35 var(--sans);
+  letter-spacing: -.015em;
+  text-align: center;
+}
+.download-option .download-arrow { font-size: 19px; }
+.download-option .download-primary:focus-visible { outline-color: #fff; }
+.download-option button:disabled {
+  background: #dae8ff0a;
+  border: 1px solid #dce9ff40;
+  color: #c2d1e7;
+  opacity: 1;
+  cursor: not-allowed;
+}
+@media (max-width: 720px) {
+  .download-hero { min-height: auto; padding-block: 38px 88px; }
+  .download-content { width: min(100%, 530px); padding: 0 16px; }
+  .download-content h1 span { display: inline; }
+  .download-content h1 { font-size: clamp(32px, 9.5vw, 56px); }
+  .download-tagline { margin-top: 12px; }
+  .download-options { grid-template-columns: minmax(0, 1fr); }
+  .download-option {
+    grid-template-columns: auto minmax(0, 1fr) 48%;
+    grid-template-rows: auto 1fr;
+    gap: 0 10px;
+    padding: 16px 12px;
+  }
+  .download-mark { width: 22px; height: 22px; }
+  .download-option h2 { font-size: 16px; }
+  .download-option p { font-size: 12px; }
+  .download-option :is(.download-primary, button) {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    min-height: 44px;
+    margin: 0;
+    gap: 5px;
+    padding: 8px;
+    font-size: 13px;
+  }
+}
+@media (min-width: 380px) and (max-width: 420px) {
+  :lang(en) .download-option .download-arrow { display: none; }
+}
+@media (max-width: 379px) {
+  .download-option { grid-template-columns: auto minmax(0, 1fr); }
+  .download-option :is(.download-primary, button) {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    margin-top: 12px;
+  }
+}

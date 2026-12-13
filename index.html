@@ -18,13 +18,20 @@
   <script src="app.js?v=kiln-frame-lab-1" defer></script>
   <script src="showcase.js?v=kiln-frame-lab-1" defer></script>
   <script src="js/motion/motion-core.js?v=kiln-frame-lab-1" defer></script>
-  <script src="js/motion/motion-home.js?v=kiln-frame-lab-1" defer></script>
+  <script src="scroll-studio.js?v=kiln-frame-lab-2" defer></script>
+  <script src="lac-scrub.js?v=kiln-frame-lab-2" defer></script>
+  <script src="shot-planner.js?v=kiln-frame-lab-2" defer></script>
+  <script src="js/motion/motion-home.js?v=kiln-frame-lab-2" defer></script>
   <link rel="stylesheet" href="support.css?v=20261005-credit">
   <script src="support.js?v=kiln-frame-lab-1" defer></script>
   <link rel="stylesheet" href="responsive.css?v=20261007-lang-refresh">
   <link rel="stylesheet" href="site-fonts.css?v=kiln-frame-lab-1">
-  <link rel="stylesheet" href="site-redesign.css?v=kiln-frame-lab-1">
+  <link rel="stylesheet" href="site-redesign.css?v=kiln-frame-lab-2">
   <link rel="stylesheet" href="site-folders.css?v=kiln-frame-lab-1">
+  <link rel="stylesheet" href="site-pixel-cursor.css?v=kiln-frame-lab-2">
+  <link rel="stylesheet" href="scroll-studio.css?v=kiln-frame-lab-2">
+  <link rel="stylesheet" href="lac-scrub.css?v=kiln-frame-lab-2">
+  <link rel="stylesheet" href="shot-planner.css?v=kiln-frame-lab-2">
 </head>
 <body data-page="home">
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
@@ -74,6 +81,44 @@
       </div>
     </section>
 
+    <section class="lac-shot" id="lac-shot" aria-labelledby="lac-title" data-lac-scrub
+      data-count="48" data-columns="8" data-rows="6" data-fps="12"
+      data-atlas="assets/images/featured/lac-scroll-atlas.webp">
+      <div class="lac-stage">
+        <div class="lac-layout">
+          <div class="lac-caption">
+            <p class="lac-format"><span lang="en">Stop motion</span><span data-lac-rate>12 FPS</span></p>
+            <h2 id="lac-title" lang="vi">Lạc</h2>
+            <p class="lac-hint" id="lac-hint" hidden>Cuộn xuống để xem, cuộn lên để tua ngược.</p>
+            <div class="lac-readout" aria-hidden="true" hidden>
+              <span data-lac-label>Khung hình</span>
+              <span><b data-lac-count>01</b><span class="lac-divide">/</span><span data-lac-total>48</span></span>
+            </div>
+          </div>
+          <div class="lac-player">
+            <div class="lac-screen">
+              <img src="assets/images/featured/lac-scroll-poster.webp" loading="lazy" decoding="async"
+                alt="Cận cảnh nhân vật tóc đỏ trong phim stop motion Lạc." width="960" height="540">
+              <canvas class="lac-cell" aria-hidden="true" hidden></canvas>
+            </div>
+            <div class="lac-transport" hidden>
+              <button data-lac-prev type="button" aria-label="Khung hình trước">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v10M16 5l-8 5 8 5z"/></svg>
+              </button>
+              <div class="lac-strip">
+                <canvas width="1152" height="72" aria-hidden="true"></canvas>
+                <span class="lac-playhead" aria-hidden="true"></span>
+                <input aria-label="Chọn khung hình trong phim Lạc" aria-describedby="lac-hint" type="range" min="1" max="48" value="1" step="1">
+              </div>
+              <button data-lac-next type="button" aria-label="Khung hình tiếp theo">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5v10M4 5l8 5-8 5z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div id="shot-planner"></div>
     <section id="trailer" class="cinema-section" aria-labelledby="trailer-title">
       <div class="container">
         <h2 class="cinema-title" id="trailer-title" lang="en" style="text-transform:none">coming soon</h2>
@@ -166,7 +211,7 @@
       </div>
     </div></div>
   </footer>
-  <script src="site-redesign.js?v=kiln-frame-lab-1" defer></script>
+  <script src="site-redesign.js?v=kiln-frame-lab-2" defer></script>
   <script src="site-folders.js?v=kiln-frame-lab-1" defer></script>
 </body>
 </html>

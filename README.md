@@ -46,3 +46,9 @@ The clip loops silently with a play/pause control, pauses in a background tab, a
 ## Interactive feature lab
 
 `features.html` provides in-browser educational simulations; it never requests physical camera access. Keep the existing public pages, translations, screenshots, download links and release history intact. The site uses native scrolling and observes reduced-motion preferences.
+
+
+## Frame Lab v2
+- The homepage Studio uses a scroll-linked 3D inspection of actual app screens; native wheel, touch and keyboard scrolling are never intercepted.
+- The Lạc excerpt uses 48 consecutive source stills at 12 fps. A locally served WebP atlas maps scroll position to the exact frame in either direction; reduced motion keeps manual access.
+- The Shot Planner estimates frames and poses in-browser. The latest verified installers are represented separately from unavailable platforms.

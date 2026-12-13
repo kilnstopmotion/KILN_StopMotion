@@ -11,10 +11,12 @@
   <link rel="stylesheet" href="download.css?v=20261007-install-note">
   <script src="app.js?v=kiln-frame-lab-1" defer></script>
   <script src="support.js?v=kiln-frame-lab-1" defer></script>
-  <script src="download.js?v=kiln-frame-lab-1" defer></script>
+  <script src="download.js?v=kiln-platforms-2" defer></script>
   <link rel="stylesheet" href="responsive.css?v=20261007-lang-refresh">
   <link rel="stylesheet" href="site-fonts.css?v=kiln-frame-lab-1">
   <link rel="stylesheet" href="site-redesign.css?v=kiln-frame-lab-1">
+  <link rel="stylesheet" href="site-pixel-cursor.css?v=kiln-frame-lab-2">
+  <link rel="stylesheet" href="download-platforms.css?v=kiln-platforms-2">
 </head>
 <body data-page="download">
 <header class="site-header">
@@ -54,11 +56,36 @@
       <p class="download-eyebrow"><span class="download-index">01 /</span> <span data-i18n="navDownload">Tải xuống</span></p>
       <h1 id="download-title"><span>KILN</span> <span>StopMotion</span></h1>
       <p class="download-tagline" lang="en">Keep Your Identiy. Find your Nature</p>
-      <a class="download-primary" href="https://github.com/kilnstopmotion/KILN_StopMotion/releases/download/v6.0.0-beta/KILN-StopMotion-6.0.0-Setup-x64.exe" data-download-primary>
-        <span data-i18n="downloadAction">Tải phần mềm</span>
-        <span class="download-arrow" aria-hidden="true">↗</span>
-      </a>
-      <p class="download-platform"><strong>Windows x64</strong><span aria-hidden="true">/</span><span data-download-version>6.0.0</span><span aria-hidden="true">/</span><span data-i18n="downloadBeta">BETA</span></p>
+      <div class="download-options">
+        <article class="download-option" data-download-os="windows" aria-labelledby="os-windows">
+          <svg class="download-mark" viewBox="0 0 24 24" aria-hidden="true" width="28" height="28" fill="currentColor">
+            <path d="M1 1h10.3v10.3H1zM12.7 1H23v10.3H12.7zM1 12.7h10.3V23H1zM12.7 12.7H23V23H12.7z"/>
+          </svg>
+          <h2 id="os-windows">Windows x64</h2>
+          <p id="status-windows"><span data-download-version>6.0.0</span> · <span data-i18n="downloadBeta">BETA</span></p>
+          <a class="download-primary" href="https://github.com/kilnstopmotion/KILN_StopMotion/releases/download/v6.0.0-beta/KILN-StopMotion-6.0.0-Setup-x64.exe" data-download-primary aria-labelledby="windows-action os-windows" aria-describedby="status-windows">
+            <span id="windows-action" data-i18n="downloadAction">Tải phần mềm</span>
+            <span class="download-arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+        <article class="download-option" data-download-os="macos" aria-labelledby="os-macos">
+          <svg class="download-mark" viewBox="0 0 24 24" aria-hidden="true" width="28" height="28" fill="currentColor">
+            <path d="M17.05.5c.12 1.4-.55 2.96-1.42 3.95-.91 1.06-2.35 1.88-3.78 1.76-.18-1.39.55-2.95 1.4-3.87C14.15 1.32 15.7.58 17.05.5ZM21 8.34a5.33 5.33 0 0 0-2.56 4.49c.04 3.54 3.07 4.74 3.11 4.75-.02.1-.48 1.68-1.59 3.3-.95 1.36-1.95 2.69-3.49 2.71-1.51.03-2.02-.88-3.78-.88s-2.32.86-3.78.91c-1.49.06-2.66-1.42-3.62-2.79-1.96-2.78-3.48-7.93-1.47-11.4a5.6 5.6 0 0 1 4.74-2.88c1.48-.04 2.9.95 3.79.95.88 0 2.56-1.17 4.34-1.04.74.03 2.86.29 4.31 1.88Z"/>
+          </svg>
+          <h2 id="os-macos">macOS</h2>
+          <p id="status-macos" data-i18n="noDownloadLink">Chưa có liên kết tải</p>
+          <button type="button" disabled aria-describedby="status-macos"><span data-i18n="downloadMac">Tải cho macOS</span></button>
+        </article>
+        <article class="download-option" data-download-os="android" aria-labelledby="os-android">
+          <svg class="download-mark" viewBox="0 0 24 24" aria-hidden="true" width="28" height="28" fill="currentColor">
+            <path fill-rule="evenodd" d="M1 18.5a11 11.5 0 0 1 22 0ZM7 15a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm10 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/>
+            <path d="m5 4 3 5m11-5-3 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          <h2 id="os-android">Android</h2>
+          <p id="status-android" data-i18n="noDownloadLink">Chưa có liên kết tải</p>
+          <button type="button" disabled aria-describedby="status-android"><span data-i18n="downloadAPK">Tải APK</span></button>
+        </article>
+      </div>
     </div>
     <button class="download-film-toggle" type="button" hidden data-download-film-toggle aria-pressed="false">Phát video nền</button>
     <div class="download-frame-note" aria-hidden="true"><span></span> FRAME BY FRAME</div>
@@ -68,7 +95,7 @@
       <summary><span data-i18n="previous">Các phiên bản trước</span><span class="history-chevron" aria-hidden="true">⌄</span></summary>
       <div class="download-history-list" data-download-history><p data-i18n="downloadHistoryEmpty">Chưa có phiên bản trước.</p></div>
     </details>
-    <aside class="download-install-note" aria-labelledby="download-note-title"><h2 id="download-note-title" data-i18n="downloadNoteTitle">Lưu ý khi tải và cài đặt</h2><p data-i18n="downloadNoteIntro">Một số máy có thể hiển thị “Windows protected your PC” hoặc cảnh báo từ phần mềm diệt virus. Cảnh báo chưa nhận diện ứng dụng không đồng nghĩa với phát hiện mã độc.</p><p><span data-i18n="downloadNoteSmartPrefix">Khi bạn tải bộ tài từ Website chính thức hoặc đảm bảo nguồn tải chính thống: Nếu có cảnh báo </span><strong>“Windows protected your PC”</strong><span data-i18n="downloadNoteSmartSuffix"> thì hãy làm theo cách sau:</span></p><ol><li data-i18n="downloadNoteStep1">Chọn “More info”.</li><li data-i18n="downloadNoteStep2">Chọn “Run anyway” nếu nút này xuất hiện để tiếp tục cài đặt.</li></ol><p data-i18n="downloadNoteVirus">Nếu vẫn có cảnh báo Virus thì hãy tạm tắt phần mềm diệt virus hoặc Real-time protection của Windows để cài đặt. Bật lại bảo vệ ngay sau khi hoàn tất.</p></aside>
+    <aside class="download-install-note" aria-labelledby="download-note-title"><h2 id="download-note-title" data-i18n="downloadNoteTitle">Lưu ý khi tải và cài đặt</h2><p data-i18n="downloadNoteIntro">Nếu Windows hoặc phần mềm bảo vệ báo cảnh báo khi mở bộ cài, hãy dừng lại và giữ nguyên các tính năng bảo vệ.</p><ol><li data-i18n="downloadNoteStep1">Chỉ tải bộ cài từ trang GitHub Releases chính thức của KILN.</li><li data-i18n="downloadNoteStep2">So sánh mã SHA-256 của file đã tải với mã công bố trong bản phát hành tương ứng.</li></ol><p data-i18n="downloadNoteReport">Nếu mã không khớp hoặc cảnh báo vẫn xuất hiện, không chạy bộ cài. Báo lại cho nhóm KILN để kiểm tra.</p></aside>
   </section>
 </main>
 <footer class="footer kiln-footer" lang="en">

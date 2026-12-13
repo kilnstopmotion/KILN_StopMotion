@@ -7,7 +7,7 @@
   const sequenceFrames = [
     {
         "label": "ORGANIZE",
-        "src": "assets/images/app/product-frame-3.webp",
+        "src": "assets/images/workflow/project-browser.webp",
         "position": "center"
     },
     {

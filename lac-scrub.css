@@ -1,0 +1,211 @@
+/* A shot of Lạc. Without the atlas this is an ordinary, unpinned film still. */
+.lac-shot {
+  --lac-head: 77px;
+  --lac-view: calc(100vh - var(--lac-head));
+  --lac-red: #ff6373;
+  position: relative;
+  isolation: isolate;
+  background: #0a1327;
+  color: #f8fbff;
+}
+@supports (height: 100svh) {
+  .lac-shot { --lac-view: calc(100svh - var(--lac-head)); }
+}
+.lac-shot [hidden] { display: none !important; }
+.lac-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 5vh, 80px) var(--kl-margin, 5vw);
+  overflow: clip;
+  background: radial-gradient(ellipse at 67% 42%, #203c61 0%, transparent 65%),
+              radial-gradient(ellipse at 92% 88%, #341f34 0%, transparent 48%), #0a1327;
+}
+.lac-layout {
+  width: min(100%, 1320px);
+  display: grid;
+  align-items: center;
+  gap: clamp(24px, 4vw, 68px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.8fr);
+}
+.lac-caption { min-width: 0; }
+.lac-format, .lac-readout {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  color: #b4c8e7;
+  font: 700 clamp(10px, .87vw, 12px)/1.5 var(--mono, monospace);
+  letter-spacing: .095em;
+  text-transform: uppercase;
+}
+.lac-format span + span {
+  border-left: 1px solid #91afd562;
+  padding-left: 12px;
+}
+.lac-caption h2 {
+  margin: .15em 0 .22em;
+  color: #f7faff;
+  font: 700 clamp(82px, 9.4vw, 146px)/1.13 var(--sans, sans-serif);
+  letter-spacing: -.05em;
+}
+.lac-caption .lac-hint { text-wrap: balance; }
+.lac-hint {
+  margin: 0;
+  max-width: 22ch;
+  font-size: clamp(16px, 1.38vw, 20px);
+  letter-spacing: -.015em;
+  line-height: 1.55;
+  color: #dfebff;
+}
+.lac-readout {
+  margin-top: clamp(24px, 4.5vh, 50px);
+  font-variant-numeric: tabular-nums;
+}
+.lac-readout b { color: #fff; }
+.lac-readout > span + span { font-size: 1.32em; letter-spacing: .025em; }
+.lac-divide { margin-inline: .52em; color: var(--lac-red); }
+.lac-player {
+  width: 100%;
+  min-width: 0;
+  justify-self: center;
+  perspective: 1350px;
+}
+.lac-screen {
+  width: 100%;
+  aspect-ratio: 16/9;
+  position: relative;
+  background: #0a1327;
+  border-radius: clamp(12px, 1.24vw, 20px);
+  overflow: hidden;
+  box-shadow: 0 32px 54px -28px #020719cf, 0 0 0 1px #d2e1ff24;
+}
+.lac-screen :is(img, canvas) {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.lac-transport {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: clamp(8px, 1vw, 16px);
+  position: relative;
+  margin-top: 20px;
+}
+.lac-transport button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: #eaf3ff;
+  background: #d3e8ff0c;
+  border: 1px solid #d3e8ff42;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.lac-transport button[aria-disabled="true"] { opacity: .44; cursor: default; }
+@media (hover: hover) {
+  .lac-transport button:not([aria-disabled="true"]):hover { background: #d3e8ff26; }
+}
+.lac-transport button:not([aria-disabled="true"]):active { transform: scale(.94); }
+.lac-strip { position: relative; height: 44px; }
+.lac-strip canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 6px;
+  opacity: .85;
+  background: #071024;
+  box-shadow: 0 0 0 1px #d3e8ff2e;
+}
+.lac-strip input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.lac-strip:focus-within, .lac-transport button:focus-visible {
+  outline: 3px solid #abe2ff;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.lac-playhead {
+  position: absolute;
+  top: -4px;
+  bottom: -3px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--lac-red);
+  box-shadow: 0 0 0 1px #100f2455;
+  left: var(--lac-position, 0%);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.lac-playhead::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 10px;
+  background: var(--lac-red);
+  clip-path: polygon(0 0, 100% 0, 100% 56%, 50% 100%, 0 56%);
+}
+@media (max-width: 820px) {
+  .lac-shot { --lac-head: 69px; }
+}
+@media (max-width: 720px) {
+  .lac-shot { --lac-head: 65px; }
+}
+@media (max-width: 820px) and (min-height: 500px), (max-width: 580px) {
+  .lac-layout { grid-template-columns: 1fr; gap: 28px; }
+  .lac-caption { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 10px 12px; }
+  .lac-format { grid-column: 1/-1; }
+  .lac-caption h2 { margin: 0; font-size: clamp(62px, 14vw, 84px); }
+  .lac-hint { grid-row: 3; grid-column: 1/-1; max-width: none; font-size: 16px; }
+  .lac-readout { flex-direction: column; gap: 1px; align-items: flex-end; margin: 0 0 .75em; }
+  .lac-transport { margin-top: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 350px) {
+  .lac-shot.is-linked { min-height: calc(var(--lac-view) + clamp(900px, 155vh, 1750px)); }
+  .lac-shot.is-linked .lac-stage {
+    position: sticky;
+    top: var(--lac-head);
+    min-height: var(--lac-view);
+    padding-block: 18px;
+  }
+  .lac-shot.is-linked .lac-player { max-width: calc((var(--lac-view) - 120px) * 16 / 9); }
+  .lac-shot.is-linked .lac-screen {
+    transform: rotateY(var(--lac-yaw, 0deg)) translateZ(var(--lac-depth, 0px));
+    transform-origin: center;
+  }
+}
+@media (max-width: 820px) and (min-height: 500px), (max-width: 580px) {
+  .lac-shot.is-linked .lac-player { max-width: max(210px, calc((var(--lac-view) - 300px) * 16 / 9)); }
+}
+@media (max-height: 499px) and (min-width: 581px) {
+  .lac-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; max-width: 750px; }
+  .lac-caption h2 { font-size: 56px; }
+  .lac-hint { font-size: 14px; }
+  .lac-format, .lac-readout { gap: 6px; font-size: 10px; }
+  .lac-format span + span { padding-left: 6px; }
+  .lac-readout { margin-top: 12px; }
+  .lac-transport { margin-top: 10px; }
+  .lac-shot.is-linked .lac-player { max-width: calc((var(--lac-view) - 94px) * 16 / 9); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lac-transport button { transition: none; }
+  .lac-transport button:not([aria-disabled="true"]):active { transform: none; }
+}

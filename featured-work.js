@@ -4,7 +4,8 @@
     format: 'Stop-motion',
     year: '',
     duration: '',
-    stillSrc: '',
+    stillSrc: 'assets/images/featured/lac-scroll-poster.webp',
+    excerptUrl: 'index.html#lac-shot',
     loopVideoSrc: '',
     fullWorkUrl: ''
   };
@@ -23,7 +24,8 @@
       description: 'Phần giới thiệu chi tiết về Lạc sẽ được bổ sung sau.',
       still: 'STILL / 01',
       stillPlaceholder: 'Still frame sẽ được bổ sung',
-      loop: 'LOOP / EXCERPT',
+      loop: 'TRÍCH ĐOẠN',
+      excerptAction: 'Cuộn để xem đoạn phim →',
       videoPlaceholder: 'Video loop sẽ được bổ sung',
       fullEyebrow: 'FULL WORK',
       fullTitle: 'Xem full tác phẩm',
@@ -43,7 +45,8 @@
       description: 'A full introduction to Lạc will be added later.',
       still: 'STILL / 01',
       stillPlaceholder: 'Still frame coming soon',
-      loop: 'LOOP / EXCERPT',
+      loop: 'EXCERPT',
+      excerptAction: 'Scroll through the shot →',
       videoPlaceholder: 'Loop video coming soon',
       fullEyebrow: 'FULL WORK',
       fullTitle: 'Watch full work',
@@ -187,7 +190,21 @@
 
     const gallery = root.querySelector('[data-featured-gallery]');
     gallery?.appendChild(mediaCard('image', work.stillSrc, t.still, t.stillPlaceholder, reduced));
-    gallery?.appendChild(mediaCard('video', work.loopVideoSrc, t.loop, t.videoPlaceholder, reduced));
+    if (gallery && work.excerptUrl) {
+      const excerpt = document.createElement('a');
+      excerpt.className = 'featured-work-full';
+      excerpt.href = work.excerptUrl;
+      const copyEl = document.createElement('span');
+      copyEl.className = 'featured-work-full-copy';
+      copyEl.dataset.featuredKey = 'loop';
+      copyEl.textContent = t.loop;
+      const action = document.createElement('span');
+      action.className = 'featured-work-full-action';
+      action.dataset.featuredKey = 'excerptAction';
+      action.textContent = t.excerptAction;
+      excerpt.append(copyEl, action);
+      gallery.appendChild(excerpt);
+    } else gallery?.appendChild(mediaCard('video', work.loopVideoSrc, t.loop, t.videoPlaceholder, reduced));
 
     if (work.fullWorkUrl) {
       const full = root.querySelector('[data-featured-full]');

@@ -1,10 +1,12 @@
-Object.assign(I18N.vi,{"downloadNoteTitle": "Lưu ý khi tải và cài đặt", "downloadNoteIntro": "Một số máy có thể hiển thị “Windows protected your PC” hoặc cảnh báo từ phần mềm diệt virus. Cảnh báo chưa nhận diện ứng dụng không đồng nghĩa với phát hiện mã độc.", "downloadNoteStep1": "Chọn “More info”.", "downloadNoteStep2": "Chọn “Run anyway” nếu nút này xuất hiện để tiếp tục cài đặt.", "downloadNoteVirus": "Nếu vẫn có cảnh báo Virus thì hãy tạm tắt phần mềm diệt virus hoặc Real-time protection của Windows để cài đặt. Bật lại bảo vệ ngay sau khi hoàn tất.", "downloadNoteSmartPrefix": "Khi bạn tải bộ tài từ Website chính thức hoặc đảm bảo nguồn tải chính thống: Nếu có cảnh báo ", "downloadNoteSmartSuffix": " thì hãy làm theo cách sau:"});
-Object.assign(I18N.en,{"downloadNoteTitle": "Download and installation note", "downloadNoteIntro": "Some PCs may show “Windows protected your PC” or an antivirus warning. An unrecognized-app warning is not the same as a malware detection.", "downloadNoteStep1": "Select “More info”.", "downloadNoteStep2": "Select “Run anyway”, if available, to continue installing.", "downloadNoteVirus": "If you see a virus warning when running the \"KILN-StopMotion-6.0.0-Setup-x64\" installer, temporarily disable your antivirus or Windows Real-time protection to install. Turn protection back on immediately after installation.", "downloadNoteSmartPrefix": "If you downloaded the installer from the official website or have confirmed an official download source: If you see the warning ", "downloadNoteSmartSuffix": " follow these steps:"});
+Object.assign(I18N.vi, {"downloadNoteTitle": "Lưu ý khi tải và cài đặt", "downloadNoteIntro": "Nếu Windows hoặc phần mềm bảo vệ báo cảnh báo khi mở bộ cài, hãy dừng lại và giữ nguyên các tính năng bảo vệ.", "downloadNoteStep1": "Chỉ tải bộ cài từ trang GitHub Releases chính thức của KILN.", "downloadNoteStep2": "So sánh mã SHA-256 của file đã tải với mã công bố trong bản phát hành tương ứng.", "downloadNoteReport": "Nếu mã không khớp hoặc cảnh báo vẫn xuất hiện, không chạy bộ cài. Báo lại cho nhóm KILN để kiểm tra."});
+Object.assign(I18N.en, {"downloadNoteTitle": "Download and installation note", "downloadNoteIntro": "If Windows or your security software flags the installer, stop and leave all protections enabled.", "downloadNoteStep1": "Download installers only from KILN’s official GitHub Releases page.", "downloadNoteStep2": "Compare your download’s SHA-256 with the checksum shown for that release.", "downloadNoteReport": "If the checksum differs or the warning persists, don’t run the installer. Report it to the KILN team."});
 Object.assign(I18N.vi, {
-  downloadBeta:'BETA', downloadAction:'Tải phần mềm', downloadHistoryEmpty:'Chưa có phiên bản trước.'
+  downloadBeta:'BETA', downloadAction:'Tải phần mềm', downloadHistoryEmpty:'Chưa có phiên bản trước.',
+  noDownloadLink:'Chưa có liên kết tải', downloadMac:'Tải cho macOS', downloadAPK:'Tải APK'
 });
 Object.assign(I18N.en, {
-  downloadBeta:'BETA', downloadAction:'Download software', downloadHistoryEmpty:'No previous versions yet.'
+  downloadBeta:'BETA', downloadAction:'Download software', downloadHistoryEmpty:'No previous versions yet.',
+  noDownloadLink:'No download link yet', downloadMac:'Download for macOS', downloadAPK:'Download APK'
 });
 
 document.addEventListener('DOMContentLoaded',()=>{
@@ -13,6 +15,32 @@ document.addEventListener('DOMContentLoaded',()=>{
   const url=release?.installerUrl||release?.portableUrl||release?.betaUrl;
   if(url)button.href=url;
   if(release)document.querySelector('[data-download-version]').textContent=release.version;
+
+  // Set each URL only after the matching public release is available.
+  // Keep these separate: an unavailable mobile/Mac build must never link to Windows.
+  const platformDownloads = {
+    macos:   { url: '', version: '', file: /\.(dmg|pkg|zip)$/i },
+    android: { url: '', version: '', file: /\.apk$/i }
+  };
+  for (const [os, build] of Object.entries(platformDownloads)) {
+    if (!build.url) continue;
+    let asset;
+    try { asset = new URL(build.url); } catch { continue; }
+    if (asset.protocol !== 'https:' || !build.file.test(asset.pathname)) continue;
+    const card = document.querySelector(`[data-download-os="${os}"]`);
+    const pending = card.querySelector('button');
+    const status = card.querySelector('p');
+    status.removeAttribute('data-i18n');
+    const format = asset.pathname.split('.').pop().toUpperCase();
+    status.textContent = [build.version, format].filter(Boolean).join(' · ');
+    const link = document.createElement('a');
+    link.href = asset.href;
+    link.className = 'download-primary';
+    link.setAttribute('aria-describedby', status.id);
+    link.append(pending.querySelector('span'), button.querySelector('.download-arrow').cloneNode(true));
+    pending.replaceWith(link);
+  }
+
   function renderHistory(){
     const list=document.querySelector('[data-download-history]');
     list.replaceChildren();
