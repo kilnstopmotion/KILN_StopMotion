@@ -3,23 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tải DAAD StopMotion</title>
-  <meta name="description" content="Tải DAAD StopMotion cho Windows. Bắt đầu câu chuyện của bạn, từng khung hình.">
+  <title>Tải KILN StopMotion</title>
+  <meta name="description" content="Tải KILN StopMotion cho Windows. Bắt đầu câu chuyện của bạn, từng khung hình.">
   <link rel="icon" href="assets/images/app/logo.webp">
   <link rel="stylesheet" href="styles.css?v=20261006-brand">
   <link rel="stylesheet" href="support.css?v=20261005-credit">
   <link rel="stylesheet" href="download.css?v=20261007-install-note">
-  <script src="app.js?v=20261023-beta6" defer></script>
-  <script src="support.js?v=20261006-brand" defer></script>
-  <script src="download.js?v=20261023-beta6" defer></script>
+  <script src="app.js?v=kiln-frame-lab-1" defer></script>
+  <script src="support.js?v=kiln-frame-lab-1" defer></script>
+  <script src="download.js?v=kiln-frame-lab-1" defer></script>
   <link rel="stylesheet" href="responsive.css?v=20261007-lang-refresh">
+  <link rel="stylesheet" href="site-fonts.css?v=kiln-frame-lab-1">
+  <link rel="stylesheet" href="site-redesign.css?v=kiln-frame-lab-1">
 </head>
 <body data-page="download">
 <header class="site-header">
     <div class="container nav">
-      <a class="brand" href="index.html" aria-label="DAAD StopMotion — Home"><img src="assets/images/app/logo.webp" alt="DAAD StopMotion" width="36" height="36"><span class="brand-name">DAAD StopMotion</span></a>
+      <a class="brand" href="index.html" aria-label="KILN StopMotion — Home"><img src="assets/images/app/logo.webp" alt="KILN StopMotion" width="36" height="36"><span class="brand-name">KILN StopMotion</span></a>
       <nav class="nav-links desktop-nav" aria-label="Main navigation">
-        <a href="product.html" data-i18n="navProduct">Phần mềm</a>
+        <a href="product.html" data-i18n="navProduct">Phần mềm</a><a href="features.html" data-i18n="navFeatures">Tính năng</a>
         <a href="featured.html" data-i18n="navFeatured" data-featured-main-nav>Tác phẩm tiêu biểu</a>
         <a href="developer.html" data-i18n="navDeveloper">Nhà phát triển</a>
         <div class="lang-switch" aria-label="Language">
@@ -32,7 +34,7 @@
         <details class="site-menu">
           <summary class="menu-toggle" aria-controls="site-navigation"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="visually-hidden" data-i18n="navMenu">Menu website</span></summary>
           <nav class="nav-links" id="site-navigation" aria-label="Menu website">
-            <a href="product.html" data-i18n="navProduct">Phần mềm</a>
+            <a href="product.html" data-i18n="navProduct">Phần mềm</a><a href="features.html" data-i18n="navFeatures">Tính năng</a>
             <a href="featured.html" data-i18n="navFeatured" data-featured-main-nav>Tác phẩm tiêu biểu</a>
             <a href="developer.html" data-i18n="navDeveloper">Nhà phát triển</a>
             <a href="donate.html" data-i18n="navSupport">Ủng hộ</a>
@@ -46,11 +48,11 @@
   <section class="download-hero" aria-labelledby="download-title">
     <div class="download-backdrop" aria-hidden="true">
       <img class="download-still" src="assets/videos/download-1005-poster.jpg" alt="" fetchpriority="high">
-      <video class="download-film" data-video-src="assets/videos/download-1005.mp4" poster="assets/videos/download-1005-poster.jpg" autoplay muted loop playsinline preload="none" tabindex="-1"></video>
+      <video class="download-film" data-video-src="assets/videos/download-1005.mp4" poster="assets/videos/download-1005-poster.jpg" muted loop playsinline preload="none" tabindex="-1"></video>
     </div>
     <div class="download-content">
       <p class="download-eyebrow"><span class="download-index">01 /</span> <span data-i18n="navDownload">Tải xuống</span></p>
-      <h1 id="download-title"><span>DAAD</span> <span>StopMotion</span></h1>
+      <h1 id="download-title"><span>KILN</span> <span>StopMotion</span></h1>
       <p class="download-tagline" lang="en">Keep Your Identiy. Find your Nature</p>
       <a class="download-primary" href="https://github.com/kilnstopmotion/KILN_StopMotion/releases/download/v6.0.0-beta/KILN-StopMotion-6.0.0-Setup-x64.exe" data-download-primary>
         <span data-i18n="downloadAction">Tải phần mềm</span>
@@ -58,6 +60,7 @@
       </a>
       <p class="download-platform"><strong>Windows x64</strong><span aria-hidden="true">/</span><span data-download-version>6.0.0</span><span aria-hidden="true">/</span><span data-i18n="downloadBeta">BETA</span></p>
     </div>
+    <button class="download-film-toggle" type="button" hidden data-download-film-toggle aria-pressed="false">Phát video nền</button>
     <div class="download-frame-note" aria-hidden="true"><span></span> FRAME BY FRAME</div>
   </section>
   <section class="download-history" aria-label="Download archive">
@@ -84,6 +87,7 @@
       </div>
     </div></div>
   </footer>
+  <script src="site-redesign.js?v=kiln-frame-lab-1" defer></script>
 </body>
 </html>
 

@@ -4,19 +4,21 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#090b18" />
-  <meta name="description" content="Tác phẩm tiêu biểu được thực hiện cùng DAAD StopMotion." />
-  <title>Tác phẩm tiêu biểu — DAAD StopMotion</title>
+  <meta name="description" content="Tác phẩm tiêu biểu được thực hiện cùng KILN StopMotion." />
+  <title>Tác phẩm tiêu biểu — KILN StopMotion</title>
   <link rel="icon" type="image/webp" href="assets/images/app/logo.webp" />
   <link rel="stylesheet" href="styles.css?v=20261006-brand" />
   <link rel="stylesheet" href="motion.css" />
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="app.js?v=20261007-slogan" defer></script>
-  <script src="js/motion/motion-core.js" defer></script>
-  <script src="featured-work.js?v=20261006-workflow2" defer></script>
+  <script src="app.js?v=kiln-frame-lab-1" defer></script>
+  <script src="js/motion/motion-core.js?v=kiln-frame-lab-1" defer></script>
+  <script src="featured-work.js?v=kiln-frame-lab-1" defer></script>
   <link rel="stylesheet" href="support.css?v=20261005-credit">
-  <script src="support.js?v=20261006-brand" defer></script>
+  <script src="support.js?v=kiln-frame-lab-1" defer></script>
   <link rel="stylesheet" href="responsive.css?v=20261007-lang-refresh">
+  <link rel="stylesheet" href="site-fonts.css?v=kiln-frame-lab-1">
+  <link rel="stylesheet" href="site-redesign.css?v=kiln-frame-lab-1">
 </head>
 <body data-page="featured">
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
@@ -24,9 +26,9 @@
 
   <header class="site-header">
     <div class="container nav">
-      <a class="brand" href="index.html" aria-label="DAAD StopMotion — Home"><img src="assets/images/app/logo.webp" alt="DAAD StopMotion" width="36" height="36"><span class="brand-name">DAAD StopMotion</span></a>
+      <a class="brand" href="index.html" aria-label="KILN StopMotion — Home"><img src="assets/images/app/logo.webp" alt="KILN StopMotion" width="36" height="36"><span class="brand-name">KILN StopMotion</span></a>
       <nav class="nav-links desktop-nav" aria-label="Main navigation">
-        <a href="product.html" data-i18n="navProduct">Phần mềm</a>
+        <a href="product.html" data-i18n="navProduct">Phần mềm</a><a href="features.html" data-i18n="navFeatures">Tính năng</a>
         <a href="featured.html" data-i18n="navFeatured" data-featured-main-nav class="active" aria-current="page">Tác phẩm tiêu biểu</a>
         <a href="developer.html" data-i18n="navDeveloper">Nhà phát triển</a>
         <div class="lang-switch" aria-label="Language">
@@ -39,7 +41,7 @@
         <details class="site-menu">
           <summary class="menu-toggle" aria-controls="site-navigation"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="visually-hidden" data-i18n="navMenu">Menu website</span></summary>
           <nav class="nav-links" id="site-navigation" aria-label="Menu website">
-            <a href="product.html" data-i18n="navProduct">Phần mềm</a>
+            <a href="product.html" data-i18n="navProduct">Phần mềm</a><a href="features.html" data-i18n="navFeatures">Tính năng</a>
             <a href="featured.html" data-i18n="navFeatured" data-featured-main-nav class="active" aria-current="page">Tác phẩm tiêu biểu</a>
             <a href="developer.html" data-i18n="navDeveloper">Nhà phát triển</a>
             <a href="donate.html" data-i18n="navSupport">Ủng hộ</a>
@@ -50,7 +52,7 @@
     </div>
   </header>
 
-  <main class="featured-page-main" id="featured-work-root"></main>
+  <main class="featured-page-main" id="featured-work-root"><section class="section" data-featured-fallback><div class="container"><h1>Tác phẩm tiêu biểu</h1><p>Lạc · Stop-motion</p></div></section></main>
 
   <footer class="footer kiln-footer" lang="en">
     <aside class="support-bar" aria-label="Support KILN"><div class="container support-bar-inner">
@@ -68,6 +70,7 @@
       </div>
     </div></div>
   </footer>
+  <script src="site-redesign.js?v=kiln-frame-lab-1" defer></script>
 </body>
 </html>
 

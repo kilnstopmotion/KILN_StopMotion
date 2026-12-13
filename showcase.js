@@ -13,6 +13,7 @@
   }
   translate();
   document.querySelectorAll('[data-lang]').forEach(button => button.addEventListener('click', () => requestAnimationFrame(translate)));
+  if (document.querySelector('link[href*="site-redesign.css"]')) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const stage = intro.querySelector('.showcase-stage');
   const logo = intro.querySelector('.showcase-logo-wrap');

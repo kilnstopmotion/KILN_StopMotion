@@ -1,0 +1,18 @@
+.folder-stage{position:relative;isolation:isolate;perspective:900px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:clamp(4px,3.2vw,42px);max-width:930px;padding:clamp(16px,4vw,38px);margin:clamp(28px,6vw,72px) auto 12px;border:1px solid #f3faff85;border-radius:28px;overflow:hidden;background:linear-gradient(125deg,#f7fbff 12%,#e1ecff 58%,#cedff9);min-height:clamp(145px,27vw,282px);box-shadow:0 20px 80px #070f2836}
+.folder-stage::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;background-image:radial-gradient(#6b86b6 1px,transparent 1px);background-size:20px 20px;mask-image:linear-gradient(#000,transparent 95%)}
+.folder-tracks{position:absolute;z-index:-1;inset:0;width:100%;height:100%;fill:none;stroke:#586f9c;stroke-width:1.5;opacity:.6}
+.folder-prop{display:grid;place-items:center;gap:8px;position:relative;min-width:0;filter:drop-shadow(0 9px 10px #202d5740)}
+.folder-prop img{display:block;width:min(100%,145px);height:auto;aspect-ratio:1;object-fit:contain}
+.folder-prop span{font:700 clamp(10px,1.4vw,13px)/1.2 Inter,system-ui,sans-serif;color:#263763}
+.folder-prop:nth-of-type(1){transform:translateY(-15px)}
+.folder-prop:nth-of-type(3){transform:translateY(15px)}
+@media(prefers-reduced-motion:no-preference){
+ .folder-stage.is-playing .folder-prop{animation:kiln-fold .78s cubic-bezier(.2,.84,.23,1.05) both;--lift:0}
+ .folder-stage.is-playing .folder-prop:nth-of-type(1){--lift:-15px;animation-delay:.04s}
+ .folder-stage.is-playing .folder-prop:nth-of-type(2){animation-delay:.24s}
+ .folder-stage.is-playing .folder-prop:nth-of-type(3){--lift:15px;animation-delay:.47s}
+ .folder-stage.is-playing .folder-tracks path{stroke-dasharray:1;animation:kiln-connect .51s ease both;animation-delay:.16s}
+ .folder-stage.is-playing .folder-tracks path+path{animation-delay:.42s}
+ @keyframes kiln-fold{0%{opacity:0;transform:translate3d(0,calc(var(--lift) + 22px),-55px) rotateY(-92deg) scale(.82)}62%{opacity:1;transform:translate3d(0,calc(var(--lift) - 5px),12px) rotateY(11deg) scale(1.04)}100%{opacity:1;transform:translateY(var(--lift)) rotateY(0)}}
+ @keyframes kiln-connect{from{stroke-dashoffset:1;opacity:0}to{stroke-dashoffset:0;opacity:1}}
+}

@@ -34,7 +34,8 @@
   const labels = sequenceFrames.map(frame => frame.label);
 
   function translate() {
-    const lang = localStorage.getItem('daa-lang') === 'en' ? 'en' : 'vi';
+    let lang = document.documentElement.lang === 'en' ? 'en' : 'vi';
+    try { lang = localStorage.getItem('daa-lang') === 'en' ? 'en' : 'vi'; } catch (_) { /* Use the page language without storage. */ }
     document.querySelectorAll('[data-motion-key]').forEach(el => { el.textContent = copy[lang][el.dataset.motionKey] || el.textContent; });
   }
 

@@ -52,7 +52,10 @@
     }
   };
 
-  const lang = () => localStorage.getItem('daa-lang') === 'en' ? 'en' : 'vi';
+  const lang = () => {
+    try { return localStorage.getItem('daa-lang') === 'en' ? 'en' : 'vi'; }
+    catch (_) { return document.documentElement.lang === 'en' ? 'en' : 'vi'; }
+  };
 
   function injectStyles() {
     if (document.getElementById('featured-work-styles')) return;

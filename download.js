@@ -40,29 +40,48 @@ document.addEventListener('DOMContentLoaded',()=>{
       row.append(links);list.append(row);
     });
   }
+
   const video=document.querySelector('.download-film');
   const backdrop=document.querySelector('.download-backdrop');
-  const source=video.dataset.videoSrc.trim();
-  let failed=false,loaded=false;
-  function translate(){
-    document.title=(lang==='en'?'Download':'Tải')+' DAAD StopMotion';
-    renderHistory();
+  const toggle=document.querySelector('[data-download-film-toggle]');
+  const source=video?.dataset.videoSrc?.trim();
+  let wanted=false;
+  let failed=false;
+  function label(){
+    if(!toggle)return;
+    const en=document.documentElement.lang==='en';
+    toggle.textContent=wanted?(en?'Pause background video':'Tạm dừng video nền'):(en?'Play background video':'Phát video nền');
+    toggle.setAttribute('aria-pressed',String(wanted));
   }
+  const translate=()=>{
+    document.title=(lang==='en'?'Download':'Tải')+' KILN StopMotion';
+    renderHistory();
+    label();
+  };
   new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   translate();
-  if(!source)return;
-  function play(){
-    if(!loaded){loaded=true;video.src=source;video.load();}
-    video.muted=true;
-    video.play().catch(translate);
-  }
-  function sync(){
-    if(document.hidden||failed)video.pause();
-    else play();
-  }
-  video.addEventListener('playing',()=>{backdrop.classList.add('has-video');translate();});
-  video.addEventListener('pause',translate);
-  video.addEventListener('error',()=>{failed=true;backdrop.classList.remove('has-video');});
+  if(!source||!toggle)return;
+  toggle.hidden=false;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const sync=()=>{
+    if(document.hidden||!wanted||failed){video.pause();return;}
+    if(!video.hasAttribute('src'))video.src=source;
+    video.play().catch(()=>{wanted=false;label();});
+  };
+  video.addEventListener('playing',()=>backdrop?.classList.add('has-video'));
+  video.addEventListener('error',()=>{
+    failed=true;
+    wanted=false;
+    toggle.hidden=true;
+    backdrop?.classList.remove('has-video');
+  });
+  toggle.addEventListener('click',()=>{
+    wanted=!wanted;
+    label();
+    sync();
+  });
   document.addEventListener('visibilitychange',sync);
-  sync();
+  reduced.addEventListener('change',()=>{
+    if(reduced.matches){wanted=false;label();sync();}
+  });
 });

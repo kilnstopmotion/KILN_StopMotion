@@ -5,8 +5,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#f2efe7" />
-  <meta name="description" content="DAAD StopMotion — phần mềm sản xuất stop-motion được phát triển bởi KILN." />
-  <title>DAAD StopMotion — by KILN</title>
+  <meta name="description" content="KILN StopMotion — phần mềm sản xuất stop-motion được phát triển bởi KILN." />
+  <title>KILN StopMotion</title>
   <link rel="icon" type="image/webp" href="assets/images/app/logo.webp" />
   <link rel="stylesheet" href="styles.css?v=20261006-brand" />
   <link rel="stylesheet" href="showcase.css?v=20260927-blue-intro" />
@@ -15,13 +15,16 @@
   <script src="reviews.js?v=20261007-3d" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="app.js?v=20261007-slogan" defer></script>
-  <script src="showcase.js?v=20260927-blue-intro" defer></script>
-  <script src="js/motion/motion-core.js" defer></script>
-  <script src="js/motion/motion-home.js?v=20261006-workflow2" defer></script>
+  <script src="app.js?v=kiln-frame-lab-1" defer></script>
+  <script src="showcase.js?v=kiln-frame-lab-1" defer></script>
+  <script src="js/motion/motion-core.js?v=kiln-frame-lab-1" defer></script>
+  <script src="js/motion/motion-home.js?v=kiln-frame-lab-1" defer></script>
   <link rel="stylesheet" href="support.css?v=20261005-credit">
-  <script src="support.js?v=20261006-brand" defer></script>
+  <script src="support.js?v=kiln-frame-lab-1" defer></script>
   <link rel="stylesheet" href="responsive.css?v=20261007-lang-refresh">
+  <link rel="stylesheet" href="site-fonts.css?v=kiln-frame-lab-1">
+  <link rel="stylesheet" href="site-redesign.css?v=kiln-frame-lab-1">
+  <link rel="stylesheet" href="site-folders.css?v=kiln-frame-lab-1">
 </head>
 <body data-page="home">
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
@@ -29,13 +32,13 @@
 
   <header class="site-header showcase-header">
     <div class="container nav">
-      <a class="brand" href="index.html" aria-label="DAAD StopMotion — Home"><img src="assets/images/app/logo.webp" alt="DAAD StopMotion" width="36" height="36"></a>
+      <a class="brand" href="index.html" aria-label="KILN StopMotion — Home"><img src="assets/images/app/logo.webp" alt="KILN StopMotion" width="36" height="36"></a>
       <div class="nav-actions">
         <a class="nav-cta" href="download.html"><span data-i18n="navDownload">Tải xuống</span><span class="arrow" aria-hidden="true">↓</span></a>
         <details class="site-menu">
           <summary class="menu-toggle" aria-controls="site-navigation"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="visually-hidden" data-i18n="navMenu">Menu website</span></summary>
           <nav class="nav-links" id="site-navigation" aria-label="Menu website">
-            <a href="product.html" data-i18n="navProduct">Phần mềm</a>
+            <a href="product.html" data-i18n="navProduct">Phần mềm</a><a href="features.html" data-i18n="navFeatures">Tính năng</a>
             <a href="featured.html" data-i18n="navFeatured" data-featured-main-nav>Tác phẩm tiêu biểu</a>
             <a href="developer.html" data-i18n="navDeveloper">Nhà phát triển</a>
             <a href="donate.html" data-i18n="navSupport">Ủng hộ</a>
@@ -47,7 +50,7 @@
   </header>
 
   <main>
-    <section class="showcase-intro" data-showcase-intro aria-label="DAAD StopMotion introduction">
+    <section class="showcase-intro" data-showcase-intro aria-label="KILN StopMotion introduction">
       <div class="showcase-stage">
         <div class="showcase-topline" aria-hidden="true">
           <span>KILN / FRAME-BY-FRAME STUDY</span>
@@ -57,8 +60,8 @@
 
         <div class="showcase-finale">
           <p class="showcase-finale-pre" data-showcase-key="finalePre">Xin hân hạnh giới thiệu</p>
-          <div class="showcase-logo-wrap"><img src="assets/images/app/logo.webp" alt="DAAD StopMotion logo" /></div>
-          <h1><span class="intro-title-line">DAAD</span><span class="intro-title-line showcase-em">StopMotion</span></h1>
+          <div class="showcase-logo-wrap"><img src="assets/images/app/logo.webp" alt="KILN StopMotion logo" /></div>
+          <h1><span class="intro-title-line">KILN</span><span class="intro-title-line showcase-em">StopMotion</span></h1>
           <p class="showcase-positioning" data-showcase-key="finaleCopy">Phần mềm giúp bạn chụp, xem trước và quản lý từng khung hình một cách dễ dàng và trực quan nhất.</p>
           <p class="showcase-philosophy">Keep your Identity. Liberate your Nature.</p>
           <div class="showcase-final-actions">
@@ -74,17 +77,17 @@
     <section id="trailer" class="cinema-section" aria-labelledby="trailer-title">
       <div class="container">
         <h2 class="cinema-title" id="trailer-title" lang="en" style="text-transform:none">coming soon</h2>
-        <video controls playsinline preload="metadata" aria-labelledby="trailer-title" style="display:block;width:100%;aspect-ratio:16/9;background:#111" src="assets/videos/KILN_v2_MAIN_16_9_web.mp4"></video>
+        <video id="teaser-video" controls playsinline preload="none" poster="assets/videos/kiln-trailer-poster.jpg" aria-labelledby="trailer-title" style="display:block;width:100%;aspect-ratio:16/9;background:#111" src="assets/videos/KILN_v2_MAIN_16_9_web.mp4"></video>
       </div>
     </section>
 
     <section class="cinema-section preview-chapter" aria-labelledby="preview-title" data-palette="blue">
       <div class="container"><span class="cinema-kicker">SOFTWARE / FRAME SEQUENCE</span><h2 class="cinema-title" id="preview-title" data-motion-key="previewTitle">Từ frame đến chuyển động.</h2><p class="cinema-lead" data-motion-key="previewCopy">Những công cụ quan trọng xuất hiện cùng nhau trong một không gian làm việc.</p>
-        <div class="preview-stage" aria-label="DAAD StopMotion software preview">
-          <figure class="preview-panel"><img src="assets/images/app/product-frame-1.webp" alt="DAAD StopMotion — software frame 1" loading="lazy"><figcaption>01 / CAPTURE</figcaption></figure>
-          <figure class="preview-panel"><img src="assets/images/app/product-frame-2.webp" alt="DAAD StopMotion — software frame 2" loading="lazy"><figcaption>02 / TIMELINE</figcaption></figure>
-          <figure class="preview-panel"><img src="assets/images/app/product-frame-3.webp" alt="DAAD StopMotion — software frame 3" loading="lazy"><figcaption>03 / REVIEW</figcaption></figure>
-          <figure class="preview-panel"><img src="assets/images/app/product-frame-4.webp" alt="DAAD StopMotion — software frame 4" loading="lazy"><figcaption>04 / MOTION</figcaption></figure>
+        <div class="preview-stage" aria-label="KILN StopMotion software preview">
+          <figure class="preview-panel"><img src="assets/images/app/product-frame-1.webp" alt="KILN StopMotion — software frame 1" loading="lazy"><figcaption>01 / CAPTURE</figcaption></figure>
+          <figure class="preview-panel"><img src="assets/images/app/product-frame-2.webp" alt="KILN StopMotion — software frame 2" loading="lazy"><figcaption>02 / TIMELINE</figcaption></figure>
+          <figure class="preview-panel"><img src="assets/images/app/product-frame-3.webp" alt="KILN StopMotion — software frame 3" loading="lazy"><figcaption>03 / REVIEW</figcaption></figure>
+          <figure class="preview-panel"><img src="assets/images/app/product-frame-4.webp" alt="KILN StopMotion — software frame 4" loading="lazy"><figcaption>04 / MOTION</figcaption></figure>
         </div><a class="cinema-link" href="product.html" data-motion-key="previewLink">Khám phá phần mềm →</a>
       </div>
     </section>
@@ -95,12 +98,22 @@
             <div class="sequence-film-band sequence-film-band--top" data-sequence-film><div class="sequence-film-run"></div></div>
             <div class="sequence-frame-window">
               <div class="sequence-media"></div><div class="sequence-reticle"></div><div class="sequence-frame-flash"></div>
-              <span class="sequence-count">01 / 05</span><strong class="sequence-current">ORGANIZE</strong><span class="sequence-film">FRAME BY FRAME / DAAD</span>
+              <span class="sequence-count">01 / 05</span><strong class="sequence-current">ORGANIZE</strong><span class="sequence-film">FRAME BY FRAME / KILN</span>
             </div>
             <div class="sequence-film-band sequence-film-band--bottom" data-sequence-film><div class="sequence-film-run"></div></div>
           </div>
           <ol class="sequence-steps"><li><span>01 / ORGANIZE</span><h3>Organize</h3><p data-motion-key="organizeCopy">Chuẩn bị project, sắp xếp shot, take và thư mục ảnh.</p></li><li><span>02 / CAPTURE</span><h3>Capture</h3><p data-motion-key="captureCopy">Kết nối camera và chụp từng khung hình vào timeline.</p></li><li><span>03 / ANIMATE</span><h3>Animate</h3><p data-motion-key="animateCopy">Kiểm soát timing và spacing từng frame.</p></li><li><span>04 / REVIEW/EDIT</span><h3>Review/Edit</h3><p data-motion-key="reviewCopy">Xem lại chuyển động, kiểm tra continuity và chỉnh sửa frame.</p></li><li><span>05 / EXPORT</span><h3>Export</h3><p data-motion-key="exportCopy">Có thể Xuất định dạng Video hoặc chuỗi ảnh JPG&amp;RAW</p></li></ol>
-        </div><a class="cinema-link" href="product.html#workflow" data-motion-key="workflowLink">Xem toàn bộ workflow →</a>
+        </div>
+        <figure class="folder-stage" data-folder-stage aria-hidden="true">
+          <svg class="folder-tracks" viewBox="0 0 900 260" preserveAspectRatio="none">
+            <path pathLength="1" d="M165 118H311Q333 118 333 140V154H450"/>
+            <path pathLength="1" d="M450 154H610Q631 154 631 176V191H735"/>
+          </svg>
+          <div class="folder-prop"><img loading="lazy" decoding="async" src="assets/images/brand/production.webp" alt="" width="240" height="240"><span>Production</span></div>
+          <div class="folder-prop"><img loading="lazy" decoding="async" src="assets/images/brand/scene.webp" alt="" width="240" height="240"><span>Scene</span></div>
+          <div class="folder-prop"><img loading="lazy" decoding="async" src="assets/images/brand/take.webp" alt="" width="240" height="240"><span>Take</span></div>
+        </figure>
+        <a class="cinema-link" href="product.html#workflow" data-motion-key="workflowLink">Xem toàn bộ workflow →</a>
       </div>
     </section>
 
@@ -129,7 +142,7 @@
         <div class="motion-reveal">
           <span class="eyebrow no-line">DEVELOPED BY</span>
           <h2>KILN</h2>
-          <p class="lead" style="font-size:19px" data-i18n="kilnCopy">KILN là nhóm phát triển đứng sau DAAD StopMotion. Phần mềm được xây từ trải nghiệm stop-motion, làm phim và mỹ thuật số thực tế thay vì từ một mẫu productivity chung chung.</p>
+          <p class="lead" style="font-size:19px" data-i18n="kilnCopy">KILN là nhóm phát triển đứng sau KILN StopMotion. Phần mềm được xây từ trải nghiệm stop-motion, làm phim và mỹ thuật số thực tế thay vì từ một mẫu productivity chung chung.</p>
           <div class="hero-actions"><a class="btn btn-secondary magnetic" href="developer.html"><span data-i18n="navDeveloper">Nhà phát triển</span><span class="arrow">→</span></a></div>
         </div>
         <div class="image-slot motion-mask team-photo-slot" data-tilt style="overflow:hidden;background:#11120f;border-style:solid"><img src="assets/images/team/hinhteam.webp" width="1000" height="792" alt="Ảnh nhóm KILN" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block"><span style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.52));pointer-events:none"></span><div style="position:absolute;left:20px;right:20px;bottom:18px;z-index:2;display:flex;justify-content:space-between;gap:16px;color:#f8f5ed;font:10px var(--mono);letter-spacing:.12em"><strong>KILN / TEAM</strong><span>FRAME K001</span></div><span class="image-cross x1"></span><span class="image-cross x2"></span></div>
@@ -153,6 +166,8 @@
       </div>
     </div></div>
   </footer>
+  <script src="site-redesign.js?v=kiln-frame-lab-1" defer></script>
+  <script src="site-folders.js?v=kiln-frame-lab-1" defer></script>
 </body>
 </html>
 

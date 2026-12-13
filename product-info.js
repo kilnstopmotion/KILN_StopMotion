@@ -11,12 +11,12 @@ Object.assign(I18N.vi,{
 
 
 
-  cameraKicker:"Kết nối camera",cameraTitle:"Các dòng Camera được hỗ trợ",cameraCopy:"Kết nối máy ảnh và bắt đầu chụp ngay trong DAAD StopMotion.",
+  cameraKicker:"Kết nối camera",cameraTitle:"Các dòng Camera được hỗ trợ",cameraCopy:"Kết nối máy ảnh và bắt đầu chụp ngay trong KILN StopMotion.",
 
-  outputKicker:"Xuất thành phẩm",outputTitle:"Từ preview tới material hậu kỳ.",outputCopy:"DAAD StopMotion tách rõ trải nghiệm Preview và dữ liệu nguồn. Các lớp hỗ trợ như Onion Skin, grid hay Chroma Preview không được ghi đè vào ảnh gốc.",
+  outputKicker:"Xuất thành phẩm",outputTitle:"Từ preview tới material hậu kỳ.",outputCopy:"KILN StopMotion tách rõ trải nghiệm Preview và dữ liệu nguồn. Các lớp hỗ trợ như Onion Skin, grid hay Chroma Preview không được ghi đè vào ảnh gốc.",
   renderTitle:"Video render",renderCopy:"Renderer hiện có lựa chọn tỷ lệ Gốc, 16:9, 9:16, 1:1, 4:3 và 2.39:1 cùng các mức 720p, 1080p, 4K và Max Setting.",sequenceTitle:"Render Ảnh",sequenceCopy:"Xuất bộ ảnh theo thứ tự frame, đánh số từ 0001 đến frame cuối, vào các folder JPG, RAW và BACKGROUND.",
 
-  productLead:"DAAD StopMotion đồng hành từ chụp ảnh, tạo chuyển động, xem lại, chụp lại / chỉnh sửa đến xuất thành phẩm.",
+  productLead:"KILN StopMotion đồng hành từ chụp ảnh, tạo chuyển động, xem lại, chụp lại / chỉnh sửa đến xuất thành phẩm.",
   toolOnionCopy:"Chồng các frame để so sánh vị trí và điều chỉnh chuyển động giữa từng lần chụp.",
 
   workflowTitle:"Từ khung hình đầu tiên đến thước phim hoàn chỉnh.",
@@ -43,12 +43,12 @@ Object.assign(I18N.en,{
 
 
 
-  cameraKicker:"Camera connection",cameraTitle:"Supported camera brands",cameraCopy:"Connect your camera and start capturing in DAAD StopMotion.",
+  cameraKicker:"Camera connection",cameraTitle:"Supported camera brands",cameraCopy:"Connect your camera and start capturing in KILN StopMotion.",
 
-  outputKicker:"Export",outputTitle:"From preview to post-production material.",outputCopy:"DAAD StopMotion keeps preview assistance separate from source data. Onion Skin, grids and Chroma Preview do not overwrite the original captured image.",
+  outputKicker:"Export",outputTitle:"From preview to post-production material.",outputCopy:"KILN StopMotion keeps preview assistance separate from source data. Onion Skin, grids and Chroma Preview do not overwrite the original captured image.",
   renderTitle:"Video render",renderCopy:"The current renderer offers Original, 16:9, 9:16, 1:1, 4:3 and 2.39:1 aspect choices, with 720p, 1080p, 4K and Max Setting resolution options.",sequenceTitle:"Image Render",sequenceCopy:"Export images in frame order, numbered from 0001 to the final frame, into JPG, RAW and BACKGROUND folders.",
 
-  productLead:"DAAD StopMotion takes you from capture and animation through review, retakes and editing to final export.",
+  productLead:"KILN StopMotion takes you from capture and animation through review, retakes and editing to final export.",
   toolOnionCopy:"Overlay frames to compare positions and adjust motion between captures.",
 
   workflowTitle:"From the first frame to the finished film.",
