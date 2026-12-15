@@ -4,99 +4,91 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,follow">
-<meta name="theme-color" content="#fff3db">
-<meta name="description" content="KILN StopMotion hẹn gặp lại bạn vào ngày 19.12.2026.">
+<meta name="theme-color" content="#fff4df">
+<meta name="description" content="KILN StopMotion hẹn gặp lại mọi người vào ngày 19.12.2026.">
 <title>KILN StopMotion · Hẹn gặp 19.12.2026</title>
 <link rel="icon" href="/assets/teaser/logo.webp">
 <style>
-:root{color-scheme:light;--paper:#fff3db;--ink:#3b210f;--muted:#6c462b;--accent:#a33d28;--line:#c49366;--dark:#432514;--cream:#fff8ea}
-*{box-sizing:border-box}
-body{margin:0;min-width:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #973f28;outline-offset:5px}
-.shell{width:min(1080px,calc(100% - 48px));margin:auto}
-.bar{min-height:70px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;font-weight:750;letter-spacing:.12em}
-.kicker{color:var(--accent)}
-.hero{min-height:calc(100svh - 70px);display:grid;place-items:center;isolation:isolate;position:relative;text-align:center;padding:68px 0 76px}
-.hero-inner{width:min(100%,750px);padding-inline:10px;position:relative;z-index:1}
-.frame{width:clamp(88px,11vw,124px);height:clamp(88px,11vw,124px);border-radius:26%;display:grid;place-items:center;margin:0 auto 24px;position:relative;background:#ffe5be;box-shadow:0 7px 0 #e9b27f,inset 0 0 0 1px #db9a6a;animation:project .9s cubic-bezier(.19,1,.22,1) both}
-.frame img{width:76%;height:76%;object-fit:contain}.wordmark{animation:arrival .55s .09s both;font-size:14px;letter-spacing:.23em;font-weight:850;margin:0 0 15px;}.frame::after{content:"✦";position:absolute;right:-18px;top:-17px;color:var(--accent);font-size:36px;line-height:1;animation:shine 1s .28s both}
-.hero-copy{animation:arrival .75s .17s both}.over{margin:0 0 10px;color:var(--accent);font-size:11px;font-weight:820;letter-spacing:.2em}
-h1{font-size:clamp(29px,5.8vw,66px);line-height:1.07;letter-spacing:-.055em;margin:0;text-wrap:balance}
-.date{display:block;color:var(--accent);font-size:clamp(47px,10vw,116px);letter-spacing:-.088em;line-height:.99;margin:.1em 0 .14em;font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap}
-.english{display:block;color:var(--muted);font-size:clamp(13px,2.4vw,17px);margin:20px 0 25px}
-.down{display:inline-flex;gap:8px;align-items:center;min-height:42px;color:var(--ink);font-size:13px;text-underline-offset:5px;font-weight:720}
-.corner{position:absolute;bottom:10%;width:clamp(82px,19vw,218px);padding:0;background:none;border:0;cursor:pointer;isolation:isolate}
-.corner.a{left:-8px;--angle:-9deg}.corner.b{right:-8px;--angle:8deg}
-.corner img{width:100%;height:auto;display:block;transform:rotate(var(--angle));transition:transform .3s cubic-bezier(.2,.9,.25,1.3);pointer-events:none}
-.corner:hover img,.corner:focus-visible img{transform:translateY(-9px) rotate(0deg) scale(1.04)}
-.corner.pop img{animation:boop .46s ease-out}
-.twinkle{position:absolute;color:var(--accent);font-size:clamp(24px,4vw,42px);pointer-events:none;z-index:-1;top:5%;left:13%}
-.booth{border-top:1px dashed var(--line);padding:52px 0 58px;display:grid;grid-template-columns:1fr 1.45fr;gap:44px;align-items:center;scroll-margin-top:16px}
-.booth h2{font-size:clamp(30px,5vw,51px);line-height:1.02;letter-spacing:-.045em;margin:0 0 14px}
-.booth p{margin:0;color:var(--muted);line-height:1.6}.booth .over{color:var(--accent);margin-bottom:9px}
-.collection{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:23px}
-.pick{border:1px solid #c69770;border-radius:14px;background:#ffe9cf;padding:4px;cursor:pointer;min-width:0;transition:transform .2s,background .2s}
-.pick:hover{transform:translateY(-3px)}.pick[aria-pressed="true"]{background:#efc08d;border-color:#8a492e}
-.pick img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;pointer-events:none}
-.card{background:var(--dark);color:var(--cream);border-radius:22px;padding:22px;box-shadow:0 6px 0 #c38a63;overflow:hidden;position:relative}
-.strip{display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 11px/1.3 ui-monospace,monospace;letter-spacing:.13em;color:#ffcd96;border-bottom:1px dashed #ad7953;padding-bottom:13px}
-.card-body{display:grid;grid-template-columns:1fr 110px;align-items:center;gap:9px;min-height:177px}
-.card h3{font-size:clamp(20px,3vw,30px);line-height:1.14;letter-spacing:-.035em;margin:13px 0 9px}
-.card p{color:#f7dbbb;font-size:14px;line-height:1.5;margin:0 0 10px}
-.illustration{width:100%;height:auto;color:#ffd096;align-self:center}
-.card.show .illustration{animation:arrival .38s both}
-.next{color:var(--cream);font-size:13px;font-weight:700;background:transparent;border:1px solid #d4a275;border-radius:999px;padding:8px 14px;cursor:pointer}
-.next:hover{background:#79432c}.next:focus-visible{outline-color:#ffe4a9}
-footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;padding:22px 0 24px;color:var(--muted);font-size:12px}
-.toast{min-height:1.3em;margin:0;color:var(--accent);font-size:13px;font-weight:700}
-@keyframes project{0%{opacity:0;transform:translateY(23px) scale(.68) rotate(-13deg)}67%{transform:translateY(-4px) scale(1.04) rotate(2deg)}100%{opacity:1;transform:none}}
-@keyframes shine{from{opacity:0;transform:scale(.3) rotate(-65deg)}to{opacity:1;transform:none}}
-@keyframes arrival{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
-@keyframes boop{0%,100%{transform:rotate(var(--angle))}40%{transform:translateY(-13px) scale(1.09) rotate(0deg)}75%{transform:translateY(0) scale(1.04,.95) rotate(var(--angle))}}
-@media(max-width:760px){.shell{width:calc(100% - 36px)}.hero{padding:42px 0 132px;min-height:max(580px,calc(100svh - 58px))}.corner{bottom:13px;width:clamp(84px,22vw,146px)}.corner.a{left:4%}.corner.b{right:4%}.booth{grid-template-columns:1fr;gap:23px;padding-top:39px}.collection{max-width:438px}.card-body{grid-template-columns:1fr 83px}.bar{min-height:58px}}
-@media(max-width:370px){.shell{width:calc(100% - 25px)}.date{font-size:43px}.card{padding:15px}.card-body{grid-template-columns:1fr 68px}.bar{font-size:10px}}
+:root{color-scheme:light;--paper:#fff4df;--ink:#382214;--muted:#714e38;--accent:#a03d2c;--line:#ddb98e;--intro:#f7ecda}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.shell{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+.bar,.bottom{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bar{min-height:68px;border-bottom:1px solid var(--line);font-size:.72rem;font-weight:760;letter-spacing:.16em}
+.bar span:last-child{color:var(--accent);text-align:right}
+.stage{display:grid;place-items:center;min-height:max(540px,calc(100svh - 122px));position:relative;isolation:isolate;text-align:center;padding:46px 0 100px}
+.message{position:relative;z-index:1;width:min(100%,700px);pointer-events:none}
+.brand{width:clamp(57px,7vw,78px);height:auto;display:block;margin:0 auto 25px;border-radius:23%}
+h1{margin:0;font-size:clamp(1.65rem,4.15vw,3.5rem);font-weight:750;letter-spacing:-.055em;line-height:1.12;text-wrap:balance}
+.when{margin:11px 0 0;display:flex;justify-content:center;align-items:baseline;gap:clamp(6px,1vw,14px);color:var(--muted);font-size:clamp(.78rem,1.65vw,1.13rem);white-space:nowrap}
+.date{color:var(--accent);font-weight:820;font-size:clamp(2.21rem,7.6vw,6.55rem);letter-spacing:-.077em;font-variant-numeric:tabular-nums;line-height:1.05}
+.english{margin:17px 0 0;color:var(--muted);font-size:clamp(.76rem,1.6vw,1rem)}
+.toast{margin:19px 0 0;min-height:1.5em;color:var(--accent);font-size:.82rem;font-weight:680}
+.chibi{position:absolute;bottom:12%;width:clamp(90px,16vw,183px);border:0;padding:0;background:transparent;cursor:pointer}
+.chibi:first-child{left:0;--rot:-8deg}.chibi:last-child{right:0;--rot:8deg}
+.chibi img{display:block;width:100%;height:auto;transform:rotate(var(--rot));transition:transform .28s cubic-bezier(.2,.8,.2,1.25);pointer-events:none}
+.chibi:hover img,.chibi:focus-visible img{transform:translateY(-8px) rotate(0) scale(1.04)}
+.chibi.pop img{animation:boop .4s ease-out}
+.bottom{min-height:54px;border-top:1px solid var(--line);font-size:.73rem;color:var(--muted)}
+.replay,.skip{border:1px solid var(--line);border-radius:999px;background:var(--paper);cursor:pointer;font-weight:650}
+.replay{font-size:.73rem;padding:6px 12px}.replay:hover,.skip:hover{border-color:var(--accent)}
+dialog.intro{border:0;padding:0;margin:0;background:var(--intro);color:var(--ink);width:100%;height:100%;max-width:none;max-height:none;overflow:hidden}
+dialog.intro[open]{display:grid;place-items:center}
+dialog.intro::backdrop{background:var(--intro)}
+.intro video{width:100%;height:100%;min-height:0;object-fit:contain;display:block}
+.skip{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));right:max(18px,env(safe-area-inset-right));z-index:2;font-size:.82rem;padding:8px 14px}
+html.intro-open{overflow:hidden}
+body.intro-done .message{animation:reveal .45s cubic-bezier(.2,.8,.3,1) both}
+@keyframes reveal{from{opacity:.15;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes boop{0%,100%{transform:rotate(var(--rot))}45%{transform:translateY(-10px) scale(1.08) rotate(0)}}
+@media(max-width:720px){.shell{width:calc(100% - 34px)}.stage{min-height:max(510px,calc(100svh - 104px));padding:25px 0 90px}.bar{min-height:56px}.bottom{min-height:48px}.brand{margin-bottom:20px}.chibi{bottom:4%;width:clamp(81px,21vw,127px)}.chibi:first-child{left:5%}.chibi:last-child{right:5%}}
+@media(max-width:360px){.shell{width:calc(100% - 26px)}.date{font-size:2rem}.when{gap:5px}.bar{font-size:.63rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="shell bar"><span>KILN STOPMOTION</span><span class="kicker">HẸN NGÀY RA MẮT</span></header>
-<main class="shell">
-<section class="hero" aria-labelledby="hello">
-<button class="corner a" type="button" data-hero="0" aria-label="Chào bé chibi bên trái"><span class="twinkle" aria-hidden="true">✧</span><img src="/assets/teaser/chibi-0.webp" width="440" height="440" alt=""></button>
-<div class="hero-inner">
-<div class="frame"><img src="/assets/teaser/logo.webp" width="128" height="128" alt="KILN"></div>
-<p class="wordmark">KILN</p><div class="hero-copy"><p class="over">ĐANG CHUẨN BỊ KHUNG HÌNH TIẾP THEO</p><h1 id="hello">Hẹn gặp lại mọi người vào ngày <time class="date" datetime="2026-12-19">19.12.2026</time> nhé!</h1>
-<span class="english" lang="en">See you on December 19, 2026!</span>
-<a class="down" href="#xuong">Ghé xưởng tí nha <span aria-hidden="true">↓</span></a>
-<p class="toast" id="greeting" role="status"></p></div>
-</div>
-<button class="corner b" type="button" data-hero="1" aria-label="Chào bé chibi bên phải"><span class="twinkle" aria-hidden="true">✦</span><img src="/assets/teaser/chibi-3.webp" width="440" height="440" alt=""></button>
+<header class="shell bar"><span>KILN STOPMOTION</span><span>HẸN NGÀY RA MẮT</span></header>
+<main class="shell stage" aria-labelledby="hello">
+<button class="chibi" type="button" aria-label="Chào bé chibi bên trái"><img src="/assets/teaser/chibi-0.webp" width="440" height="440" alt=""></button>
+<section class="message">
+<img class="brand" src="/assets/teaser/logo.webp" width="128" height="128" alt="KILN StopMotion">
+<h1 id="hello" tabindex="-1">Hẹn gặp lại mọi người</h1>
+<p class="when">vào ngày <time class="date" datetime="2026-12-19">19.12.2026</time> nhé!</p>
+<p class="english" lang="en">See you on December 19, 2026!</p>
+<p class="toast" id="greeting" role="status"></p>
 </section>
-<section class="booth" id="xuong" aria-labelledby="workshop">
-<div><p class="over">XƯỞNG STOP MOTION MINI</p><h2 id="workshop">Trong xưởng<br>có gì vui?</h2><p>Chạm vào một bé để lật thẻ và xem món đồ tụi mình dùng khi quay.</p>
-<div class="collection" role="group" aria-label="Chọn một thẻ stop motion">
-<button class="pick" type="button" data-fact="0" aria-pressed="true" aria-label="Thẻ máy ảnh"><img src="/assets/teaser/chibi-1.webp" width="440" height="440" loading="lazy" alt=""></button>
-<button class="pick" type="button" data-fact="1" aria-pressed="false" aria-label="Thẻ băng keo giấy"><img src="/assets/teaser/chibi-4.webp" width="440" height="440" loading="lazy" alt=""></button>
-<button class="pick" type="button" data-fact="2" aria-pressed="false" aria-label="Thẻ đèn bàn"><img src="/assets/teaser/chibi-2.webp" width="440" height="440" loading="lazy" alt=""></button>
-<button class="pick" type="button" data-fact="3" aria-pressed="false" aria-label="Thẻ giá đỡ"><img src="/assets/teaser/chibi-6.webp" width="440" height="440" loading="lazy" alt=""></button>
-</div></div>
-<article class="card" id="fact-card"><div class="strip"><span>SỔ TAY HẬU TRƯỜNG</span><span id="number">01 / 04</span></div>
-<div class="card-body"><div aria-live="polite" aria-atomic="true"><h3 id="fact-title">Máy ảnh: từng khung một</h3><p id="fact-copy">Chụp một tấm, nhích nhân vật một chút rồi chụp tiếp. Ở 12 khung hình/giây, 12 tấm ghép thành một giây chuyển động.</p></div>
-<svg class="illustration" viewBox="0 0 120 120" role="img" aria-label="Minh họa máy ảnh" id="prop" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 43h22l7-11h28l7 11h22v47H17z"/><circle cx="60" cy="65" r="16"/><circle cx="60" cy="65" r="8"/><path d="M85 52h7M27 35h7"/></svg></div>
-<button class="next" type="button" id="next">Thẻ tiếp theo <span aria-hidden="true">↗</span></button></article>
-</section>
+<button class="chibi" type="button" aria-label="Chào bé chibi bên phải"><img src="/assets/teaser/chibi-3.webp" width="440" height="440" alt=""></button>
 </main>
-<footer class="shell"><span>KILN StopMotion</span><span>Hẹn gặp lại · 19.12.2026</span></footer>
+<footer class="shell bottom"><span>KILN StopMotion</span><button type="button" class="replay" hidden>Xem lại intro</button></footer>
+<dialog class="intro" aria-label="Video giới thiệu KILN">
+<video muted playsinline preload="none" aria-hidden="true"></video>
+<button type="button" class="skip">Bỏ qua intro</button>
+</dialog>
 <script>
-(()=>{'use strict';const facts=[
-['Máy ảnh: từng khung một','Chụp một tấm, nhích nhân vật một chút rồi chụp tiếp. Ở 12 khung hình/giây, 12 tấm ghép thành một giây chuyển động.','máy ảnh','<path d="M17 43h22l7-11h28l7 11h22v47H17z"/><circle cx="60" cy="65" r="16"/><circle cx="60" cy="65" r="8"/><path d="M85 52h7M27 35h7"/>'],
-['Băng keo giấy: đánh dấu vị trí','Dán một mẩu nhỏ ngoài khung hình để đánh dấu chân máy hoặc vị trí đạo cụ. Nếu lỡ xê dịch, mình biết đặt nó lại ở đâu.','cuộn băng keo','<ellipse cx="53" cy="57" rx="34" ry="28" transform="rotate(-18 53 57)"/><ellipse cx="53" cy="57" rx="15" ry="12" transform="rotate(-18 53 57)"/><path d="M23 70l2 10c13 14 41 13 56-4l24 7 4-18-22-6"/>'],
-['Đèn bàn: giữ ánh sáng đều','Giữ đèn ở một chỗ trong suốt cảnh quay. Ánh sáng thay đổi giữa hai tấm sẽ dễ thành nhấp nháy khi phát lại.','đèn bàn','<path d="M20 97h78m-55-1L60 67 47 43l15-14m-9 12 24-23 19 20-22 21zM81 65l5 9m7-19 10 3m-28 17 1 10"/><circle cx="60" cy="67" r="5"/>'],
-['Giá đỡ: giữ nhân vật đang bay','Giá đỡ giữ mô hình lơ lửng qua từng khung. Quay thêm một tấm nền trống sẽ giúp xóa giá đỡ khi hậu kỳ.','giá đỡ mô hình','<path d="M15 99h62m-31-1V63l18-24 26 8m-24-9 4-15 18 1m1 0 10-4 9 10-9 12-9-3-7-10zM29 99l17-17 19 17"/><circle cx="46" cy="63" r="5"/>']
-];const picks=[...document.querySelectorAll('.pick')],card=document.querySelector('#fact-card'),prop=document.querySelector('#prop'),number=document.querySelector('#number'),title=document.querySelector('#fact-title'),copy=document.querySelector('#fact-copy'),greeting=document.querySelector('#greeting');let current=0;
-function activate(i){current=i;const [name,body,alt,svg]=facts[i];picks.forEach((p,k)=>p.setAttribute('aria-pressed',String(k===i)));number.textContent=String(i+1).padStart(2,'0')+' / 04';title.textContent=name;copy.textContent=body;prop.setAttribute('aria-label','Minh họa '+alt);prop.innerHTML=svg;card.classList.remove('show');requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.add('show')))}
-picks.forEach((p,i)=>p.addEventListener('click',()=>activate(i)));document.querySelector('#next').addEventListener('click',()=>activate((current+1)%facts.length));
-const messages=[['Xin chào! Hẹn gặp bạn ở buổi chiếu nha.','Chụp xong một khung nữa rồi nè!'],['Gửi bạn một trái tim giấy ♡','Hí hí, bạn tìm ra mình rồi!']];document.querySelectorAll('[data-hero]').forEach((b,i)=>{let n=0;b.addEventListener('click',()=>{greeting.textContent=messages[i][n++%2];b.classList.remove('pop');requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('pop')))})});
+(()=>{'use strict';
+const intro=document.querySelector('.intro'),video=intro.querySelector('video'),skip=intro.querySelector('.skip'),replay=document.querySelector('.replay'),title=document.querySelector('#hello');
+const key='kiln-intro-20261219-v2',reduce=matchMedia('(prefers-reduced-motion: reduce)');let limit,activatedByReplay=false;
+function finish(){if(intro.open)intro.close()}
+intro.addEventListener('close',()=>{clearTimeout(limit);video.pause();document.documentElement.classList.remove('intro-open');document.body.classList.add('intro-done');if(activatedByReplay)replay.focus();else if(document.activeElement===document.body)title.focus({preventScroll:true})});
+video.addEventListener('ended',finish);video.addEventListener('error',finish);
+skip.addEventListener('click',finish);
+function show(manual=false){
+ if(intro.open||!intro.showModal)return;
+ activatedByReplay=manual;
+ try{intro.showModal()}catch{return}
+ document.documentElement.classList.add('intro-open');
+ try{sessionStorage.setItem(key,'1')}catch{}
+ if(!video.getAttribute('src'))video.src='/assets/teaser/logo-intro.mp4';else video.currentTime=0;
+ video.muted=true;limit=setTimeout(finish,3300);
+ const p=video.play();if(p?.catch)p.catch(finish);
+}
+if(intro.showModal){
+ replay.hidden=false;replay.addEventListener('click',()=>show(true));
+ let seen=false;try{seen=sessionStorage.getItem(key)==='1'}catch{}
+ if(!seen&&!reduce.matches)show();
+}
+const messages=[['Xin chào! Hẹn gặp bạn ở buổi chiếu nha.','Chụp xong một khung nữa rồi nè!'],['Gửi bạn một trái tim giấy ♡','Hí hí, bạn tìm ra mình rồi!']];
+document.querySelectorAll('.chibi').forEach((b,i)=>{let n=0;b.addEventListener('click',()=>{document.querySelector('#greeting').textContent=messages[i][n++%2];b.classList.remove('pop');requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('pop')))})});
 })();
 </script>
 </body>
