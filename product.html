@@ -1,302 +1,60 @@
 <!doctype html>
-<html lang="vi">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f2efe7" />
-  <meta name="description" content="Khám phá workflow, công cụ stop-motion, camera integration, project workflow và output của KILN StopMotion." />
-  <title>Sản phẩm — KILN StopMotion</title>
-  <link rel="icon" type="image/webp" href="assets/images/app/logo.webp" />
-  <link rel="stylesheet" href="styles.css?v=20261006-brand" />
-  <link rel="stylesheet" href="product-info.css?v=20261005-workflow" />
-  <link rel="stylesheet" href="motion.css" />
-  <style>
+<html lang="vi" id="top"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080a14">
+<title data-en-title="Software · KILN StopMotion">Phần mềm · KILN StopMotion</title>
+<meta name="description" content="KILN StopMotion · Phần mềm. Chụp, so khung và xem lại từng chuyển động.">
+<link rel="icon" href="assets/images/app/logo.webp" type="image/webp">
+<script src="mode.js"></script>
+<link rel="stylesheet" href="site-fonts.css">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="prism.css">
+<link rel="stylesheet" href="edition.css">
+<script defer src="prism.js"></script>
+<script defer src="edition.js"></script>
+</head><body class="pr-desk edition page-product" data-page="product">
 
-    /* Keep the hero columns shrinkable: the stack must never expand the grid. */
-    .product-hero .story-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:56px}.product-hero .hero-copy{min-width:0}.product-hero-heading{grid-column:1/-1;min-width:0;text-align:center}.product-hero .product-hero-heading .editorial-title{margin:14px 0 0;font-size:clamp(14px,3.8vw,42px)!important;line-height:1.12;letter-spacing:.01em!important;text-wrap:nowrap!important}.product-hero .product-hero-heading .title-line{display:block;white-space:nowrap}
-
-    /* Photo Stack Carousel: one focused print + two visible prints behind it. */
-    .product-carousel-root{width:100%;max-width:680px;min-width:0;justify-self:end;position:relative;cursor:pointer;user-select:none;outline:none;touch-action:pan-y;isolation:isolate}.product-carousel-root:focus-visible{outline:3px solid rgba(230,93,34,.3);outline-offset:8px}.product-carousel-motion,.product-carousel-tilt,.product-carousel-viewport,.product-carousel-track{width:100%;max-width:100%;min-width:0;position:relative}.product-carousel-motion{will-change:transform}.product-carousel-tilt{transform-style:preserve-3d;will-change:transform}.product-carousel-viewport{overflow:visible;padding:18px 0 46px;margin:-18px 0 -46px}.product-carousel-track{min-height:430px}.product-frame-card{position:absolute;left:0;top:0;width:calc(100% - 68px);max-width:612px;min-width:0;margin:0;box-sizing:border-box;cursor:pointer;transform-origin:50% 52%;backface-visibility:hidden;will-change:transform,opacity,box-shadow}.product-frame-card .preview-screen{aspect-ratio:16/9;min-height:0;width:100%;display:grid;place-items:center;position:relative;background:#11120f;overflow:hidden}.product-frame-card .frame-meta{z-index:5}.product-frame-card .photo-caption{align-items:center}.product-frame-card .photo-caption span:last-child{color:var(--orange-dark);font-weight:800}.product-frame-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1}.product-frame-placeholder{position:relative;z-index:0;text-align:center;padding:24px;color:#8b8e86}.product-frame-placeholder strong{display:block;font:800 13px var(--mono);letter-spacing:.14em;color:#aaa99f}.product-frame-placeholder small{display:block;margin-top:10px;font:10px var(--mono);letter-spacing:.08em;color:#74766f}.product-slide-label{position:absolute;left:16px;bottom:14px;z-index:3;padding:6px 8px;background:rgba(17,18,15,.76);border:1px solid rgba(248,245,237,.16);color:var(--cream);font:800 9px var(--mono);letter-spacing:.14em;backdrop-filter:blur(8px)}.product-frame-card .scan-line{z-index:4;pointer-events:none}.product-carousel-hint{display:inline-flex;align-items:center;gap:7px}.product-carousel-hint:after{content:"→";transition:transform .22s var(--ease)}.product-carousel-root:hover .product-carousel-hint:after{transform:translateX(4px)}.product-carousel-root.is-moving{cursor:grabbing}.product-frame-card.stack-top{box-shadow:0 30px 60px rgba(46,39,26,.2)}.product-frame-card.stack-back-1{box-shadow:0 22px 46px rgba(46,39,26,.14)}.product-frame-card.stack-back-2{box-shadow:0 16px 34px rgba(46,39,26,.1)}.product-carousel-status{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
-
-    @media(max-width:1180px){.product-hero .story-grid{gap:42px}.product-carousel-root{max-width:620px}.product-frame-card{width:calc(100% - 60px);max-width:560px}}
-    @media(max-width:980px){.product-hero .story-grid,.product-motion-grid{grid-template-columns:1fr}.product-motion-visual{position:relative;top:auto;height:55vh;min-height:380px}.product-steps{padding:12px 0}.product-carousel-root{max-width:760px;justify-self:center;margin-top:30px}.product-frame-card{width:calc(100% - 64px);max-width:696px}}
-    @media(max-width:720px){.product-carousel-root{max-width:100%}.product-frame-card{width:calc(100% - 34px);max-width:none;padding:34px 12px 14px}.product-frame-card .frame-meta{left:12px;right:12px}.product-frame-card .photo-caption{gap:10px;font-size:8px}.product-carousel-track{min-height:340px}}
-    @media(prefers-reduced-motion:reduce){.product-carousel-motion,.product-carousel-tilt{transform:none!important}}
-  </style>
-  <link rel="stylesheet" href="product-workflow.css?v=20261007-output">
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="app.js?v=kiln-frame-lab-1" defer></script>
-  <script src="product-info.js?v=kiln-frame-lab-1" defer></script>
-  <script src="js/motion/motion-core.js?v=kiln-frame-lab-1" defer></script>
-  <script src="js/motion/motion-product.js?v=kiln-frame-lab-1" defer></script>
-  <link rel="stylesheet" href="support.css?v=20261005-credit">
-  <script src="support.js?v=kiln-frame-lab-1" defer></script>
-  <link rel="stylesheet" href="responsive.css?v=20261007-lang-refresh">
-  <link rel="stylesheet" href="site-fonts.css?v=kiln-frame-lab-1">
-  <link rel="stylesheet" href="site-redesign.css?v=kiln-frame-lab-1">
-  <link rel="stylesheet" href="site-pixel-cursor.css?v=kiln-frame-lab-2">
-</head>
-<body data-page="product">
-  <div class="scroll-progress" aria-hidden="true"><span></span></div>
-  <div class="cursor-frame" aria-hidden="true"><span>FRAME</span><b>021</b></div>
-  <header class="site-header">
-    <div class="container nav">
-      <a class="brand" href="index.html" aria-label="KILN StopMotion — Home"><img src="assets/images/app/logo.webp" alt="KILN StopMotion" width="36" height="36"><span class="brand-name">KILN StopMotion</span></a>
-      <nav class="nav-links desktop-nav" aria-label="Main navigation">
-        <a href="product.html" data-i18n="navProduct" class="active" aria-current="page">Phần mềm</a><a href="features.html" data-i18n="navFeatures">Tính năng</a>
-        <a href="featured.html" data-i18n="navFeatured" data-featured-main-nav>Tác phẩm tiêu biểu</a>
-        <a href="developer.html" data-i18n="navDeveloper">Nhà phát triển</a>
-        <div class="lang-switch" aria-label="Language">
-          <button type="button" data-lang="vi" lang="vi" aria-label="Tiếng Việt">VI</button>
-          <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
-        </div>
-      </nav>
-      <div class="nav-actions">
-        <a class="nav-cta" href="download.html"><span data-i18n="navDownload">Tải xuống</span><span class="arrow" aria-hidden="true">↓</span></a>
-        <details class="site-menu">
-          <summary class="menu-toggle" aria-controls="site-navigation"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="visually-hidden" data-i18n="navMenu">Menu website</span></summary>
-          <nav class="nav-links" id="site-navigation" aria-label="Menu website">
-            <a href="product.html" data-i18n="navProduct" class="active" aria-current="page">Phần mềm</a><a href="features.html" data-i18n="navFeatures">Tính năng</a>
-            <a href="featured.html" data-i18n="navFeatured" data-featured-main-nav>Tác phẩm tiêu biểu</a>
-            <a href="developer.html" data-i18n="navDeveloper">Nhà phát triển</a>
-            <a href="donate.html" data-i18n="navSupport">Ủng hộ</a>
-            <div class="menu-language"><span data-i18n="navLanguage">Ngôn ngữ</span><div class="lang-switch"><button type="button" data-lang="vi" lang="vi" aria-label="Tiếng Việt">VI</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div></div>
-          </nav>
-        </details>
-      </div>
-    </div>
-  </header>
-  <main>
-    <section class="motion-hero product-hero"><div class="container story-grid"><div class="product-hero-heading"><span class="eyebrow">KILN StopMotion / PRODUCT</span><h1 class="editorial-title"><span class="title-line" data-i18n="productHero">WORKFLOW TRỰC QUAN, DỄ SỬ DỤNG</span></h1></div><div class="hero-copy"><p class="lead" data-i18n="productLead">KILN StopMotion đồng hành từ chụp ảnh, tạo chuyển động, xem lại, chụp lại / chỉnh sửa đến xuất thành phẩm.</p><div class="hero-actions"><a class="btn btn-primary magnetic" href="download.html"><span data-i18n="heroDownload">Tải KILN StopMotion bản Beta</span><span class="arrow">→</span></a></div></div>
-
-      <div class="product-carousel-root" data-product-carousel role="region" aria-roledescription="carousel" aria-label="KILN StopMotion product frames" tabindex="0">
-        <div class="product-carousel-motion motion-photo">
-          <div class="product-carousel-tilt" data-tilt>
-            <div class="product-carousel-viewport" data-product-viewport>
-              <div class="product-carousel-track" data-product-track>
-                <article class="photo-frame product-frame-card" data-product-slide="1" role="group" aria-roledescription="slide" aria-label="Frame 1 of 4">
-                  <div class="frame-meta"><span>FRAME 1</span><span>PRODUCT</span><span>1 / 4</span></div>
-                  <div class="preview-screen">
-                    <div class="product-frame-placeholder"><strong>FRAME 1</strong><small>assets/images/app/product-frame-1.webp</small></div>
-                    <img class="product-frame-image" src="assets/images/app/product-frame-1.webp" alt="KILN StopMotion — Frame 1" onerror="this.style.display='none'">
-                    <span class="product-slide-label">FRAME 1</span><span class="scan-line" aria-hidden="true"></span>
-                  </div>
-                  <div class="photo-caption"><span>16:9 / PRODUCT FRAMES</span><span class="product-carousel-hint">CLICK / NEXT FRAME</span></div>
-                </article>
-
-                <article class="photo-frame product-frame-card" data-product-slide="2" role="group" aria-roledescription="slide" aria-label="Frame 2 of 4">
-                  <div class="frame-meta"><span>FRAME 2</span><span>PRODUCT</span><span>2 / 4</span></div>
-                  <div class="preview-screen">
-                    <div class="product-frame-placeholder"><strong>FRAME 2</strong><small>assets/images/app/product-frame-2.webp</small></div>
-                    <img class="product-frame-image" src="assets/images/app/product-frame-2.webp" alt="KILN StopMotion — Frame 2" onerror="this.style.display='none'">
-                    <span class="product-slide-label">FRAME 2</span><span class="scan-line" aria-hidden="true"></span>
-                  </div>
-                  <div class="photo-caption"><span>16:9 / PRODUCT FRAMES</span><span class="product-carousel-hint">CLICK / NEXT FRAME</span></div>
-                </article>
-
-                <article class="photo-frame product-frame-card" data-product-slide="3" role="group" aria-roledescription="slide" aria-label="Frame 3 of 4">
-                  <div class="frame-meta"><span>FRAME 3</span><span>PRODUCT</span><span>3 / 4</span></div>
-                  <div class="preview-screen">
-                    <div class="product-frame-placeholder"><strong>FRAME 3</strong><small>assets/images/app/product-frame-3.webp</small></div>
-                    <img class="product-frame-image" src="assets/images/app/product-frame-3.webp" alt="KILN StopMotion — Frame 3" onerror="this.style.display='none'">
-                    <span class="product-slide-label">FRAME 3</span><span class="scan-line" aria-hidden="true"></span>
-                  </div>
-                  <div class="photo-caption"><span>16:9 / PRODUCT FRAMES</span><span class="product-carousel-hint">CLICK / NEXT FRAME</span></div>
-                </article>
-
-                <article class="photo-frame product-frame-card" data-product-slide="4" role="group" aria-roledescription="slide" aria-label="Frame 4 of 4">
-                  <div class="frame-meta"><span>FRAME 4</span><span>PRODUCT</span><span>4 / 4</span></div>
-                  <div class="preview-screen">
-                    <div class="product-frame-placeholder"><strong>FRAME 4</strong><small>assets/images/app/product-frame-4.webp</small></div>
-                    <img class="product-frame-image" src="assets/images/app/product-frame-4.webp" alt="KILN StopMotion — Frame 4" onerror="this.style.display='none'">
-                    <span class="product-slide-label">FRAME 4</span><span class="scan-line" aria-hidden="true"></span>
-                  </div>
-                  <div class="photo-caption"><span>16:9 / PRODUCT FRAMES</span><span class="product-carousel-hint">CLICK / NEXT FRAME</span></div>
-                </article>
-              </div>
-            </div>
-          </div>
-        </div>
-        <span class="product-carousel-status" data-product-status aria-live="polite">Frame 1 of 4</span>
-      </div>
-    </div></section>
-
-    <div class="product-subnav-wrap">
-      <nav class="container product-subnav" aria-label="Product sections">
-        <a href="#workflow" data-i18n="productNavWorkflow">Workflow</a>
-        <a href="#workspace" data-i18n="productNavWorkspace">Công cụ</a>
-        <a href="#camera" data-i18n="productNavCamera">Camera</a>
-        <a href="#output" data-i18n="productNavOutput">Xuất thành phẩm</a>
-      </nav>
-    </div>
-
-<section class="section workflow-section" id="workflow"><div class="container"><header class="workflow-heading"><span class="section-kicker" data-i18n="workflow">Quy trình</span><h2 data-i18n="workflowTitle">Từ khung hình đầu tiên đến thước phim hoàn chỉnh.</h2><p data-i18n="workflowIntro">Năm bước liền mạch trong cùng một không gian làm việc.</p></header><ol class="workflow-track"><li class="workflow-node" style="--step:0"><div class="workflow-step-head"><span class="workflow-number">01</span><h3>Capture</h3></div><p data-i18n="workflowStep1">Chụp từng khung hình.</p><span class="workflow-arrow" aria-hidden="true">→</span></li><li class="workflow-node" style="--step:1"><div class="workflow-step-head"><span class="workflow-number">02</span><h3>Animate</h3></div><p data-i18n="workflowStep2">Điều chỉnh nhịp và chuyển động.</p><span class="workflow-arrow" aria-hidden="true">→</span></li><li class="workflow-node" style="--step:2"><div class="workflow-step-head"><span class="workflow-number">03</span><h3>Review</h3></div><p data-i18n="workflowStep3">Xem lại để kiểm tra chuyển động.</p><span class="workflow-arrow" aria-hidden="true">→</span></li><li class="workflow-node" style="--step:3"><div class="workflow-step-head"><span class="workflow-number">04</span><h3>Retake/Edit</h3></div><p data-i18n="workflowStep4">Chụp lại hoặc chỉnh sửa frame.</p><span class="workflow-arrow" aria-hidden="true">→</span></li><li class="workflow-node" style="--step:4"><div class="workflow-step-head"><span class="workflow-number">05</span><h3>Export</h3></div><p data-i18n="workflowStep5">Xuất video và bộ ảnh hậu kỳ.</p></li></ol></div></section>
-
-    <section class="section product-info-section" id="workspace">
-      <div class="container">
-        <div class="section-head motion-reveal">
-          <div class="product-info-intro"><span class="section-kicker" data-i18n="insideKicker">Bên trong workflow</span><h2 data-i18n="insideTitle">Bộ công cụ sản xuất stop-motion.</h2></div>
-          <p class="section-copy" data-i18n="insideCopy">Chụp, chỉnh sửa, xem lại và hoàn thiện từng khung hình trong cùng một không gian làm việc.</p>
-        </div>
-        <div class="product-capability-grid motion-stagger">
-          <article class="card product-capability" data-frame="01"><div class="capability-meta"><span>01 / CAPTURE</span><span>CAMERA</span></div><h3 data-i18n="toolCameraTitle">Camera Capture</h3><p data-i18n="toolCameraCopy">Kết nối máy ảnh, theo dõi Live View và đưa ảnh chụp trực tiếp vào timeline.</p><div class="capability-tags"><span>LIVE VIEW</span><span>CAPTURE</span><span>EXPOSURE</span><span>ONION</span></div><a class="app-shot " href="assets/images/workflow/capture.webp" data-app-shot><img src="assets/images/workflow/capture.webp" alt="KILN StopMotion — Camera Capture" width="1554" height="882" loading="lazy"><span class="shot-expand" aria-hidden="true">↗</span></a></article>
-          <article class="card product-capability" data-frame="02"><div class="capability-meta"><span>02 / EDIT</span><span>FRAMES</span></div><h3 data-i18n="toolTimelineTitle">Timeline &amp; Frame</h3><p data-i18n="toolTimelineCopy">Sắp xếp, nhân bản, điều chỉnh Hold và chỉnh sửa từng frame ngay trên timeline.</p><div class="capability-tags"><span>REORDER</span><span>HOLD</span><span>UNDO</span><span>RECOVERY</span></div><a class="app-shot " href="assets/images/workflow/edit.webp" data-app-shot><img src="assets/images/workflow/edit.webp" alt="KILN StopMotion — Timeline &amp; Frame" width="1554" height="882" loading="lazy"><span class="shot-expand" aria-hidden="true">↗</span></a></article>
-          <article class="card product-capability" data-frame="03"><div class="capability-meta"><span>03 / PLAN</span><span>X-SHEET</span></div><h3 data-i18n="toolXsheetTitle">X-Sheet</h3><p data-i18n="toolXsheetCopy">Theo dõi frame, exposure và ghi chú để kiểm soát nhịp chuyển động của từng shot.</p><div class="capability-tags"><span>EXPOSURE</span><span>NOTES</span><span>ROWS</span><span>PLANNING</span></div><a class="app-shot " href="assets/images/workflow/animate.webp" data-app-shot><img src="assets/images/workflow/animate.webp" alt="KILN StopMotion — X-Sheet" width="1554" height="882" loading="lazy"><span class="shot-expand" aria-hidden="true">↗</span></a></article>
-          <article class="card product-capability" data-frame="04"><div class="capability-meta"><span>04 / ANALYZE</span><span>PREVIEW</span></div><h3 data-i18n="toolAnalysisTitle">Preview Tools</h3><p data-i18n="toolAnalysisCopy">Xem thử ghép nền bằng Chroma Key và kiểm tra độ sáng với Flicker Detection.</p><div class="capability-tags"><span>CHROMA</span><span>FLICKER</span><span>ANNOTATION</span><span>NON-DESTRUCTIVE</span></div><a class="app-shot " href="assets/images/workflow/tools.webp" data-app-shot><img src="assets/images/workflow/tools.webp" alt="KILN StopMotion — Preview Tools" width="1554" height="882" loading="lazy"><span class="shot-expand" aria-hidden="true">↗</span></a></article>
-          <article class="card product-capability" data-frame="05"><div class="capability-meta"><span>05 / ANIMATE</span><span>ONION SKIN</span></div><h3>Onion Skin</h3><p data-i18n="toolOnionCopy">Chồng các frame để so sánh vị trí và điều chỉnh chuyển động giữa từng lần chụp.</p><a class="app-shot " href="assets/images/workflow/onion.webp" data-app-shot><img src="assets/images/workflow/onion.webp" alt="KILN StopMotion — Onion Skin" width="1554" height="882" loading="lazy"><span class="shot-expand" aria-hidden="true">↗</span></a></article>
-<article class="card product-capability motion-guide-card" data-frame="06"><div class="capability-meta"><span>06 / PLAN</span><span>MOTION GUIDE</span></div><h3 data-i18n="toolGuideTitle">Motion Guide</h3><p data-i18n="toolGuideCopy">Vẽ đường chuyển động, chia vị trí theo frame và điều chỉnh nhịp nhanh–chậm. Xem thử quỹ đạo và đặt frame đích trước khi chụp.</p><div class="capability-tags"><span>PATH</span><span>SPACING</span><span>PREVIEW</span></div><a class="app-shot" href="assets/images/workflow/motion-guide.webp" data-app-shot><img src="assets/images/workflow/motion-guide.webp" alt="Motion Guide — toàn bộ bảng điều khiển và đường chuyển động mẫu" width="1554" height="882" loading="lazy"><span class="shot-expand" aria-hidden="true">↗</span></a></article>
+<a class="p-skip" href="#p-main" data-pr-en="Skip to the content">Tới nội dung</a>
+    <header id="prism-header" class="prism-header">
+      <div class="p-wide">
+        <a class="prism-brand" href="index.html" aria-label="KILN StopMotion"><img src="assets/images/app/logo.webp" alt="" width="36" height="36"><strong>KILN<span> StopMotion</span></strong></a>
+        <nav id="prism-nav" aria-label="Menu"><a data-p="product" aria-current="page" href="product.html"><span data-pr-en="Software">Phần mềm</span></a><a data-p="features" href="features.html"><span data-pr-en="Features">Tính năng</span></a><a data-p="lab" href="lab.html"><span data-pr-en="Frame lab">Xưởng thử</span></a><a data-p="featured" href="featured.html"><span data-pr-en="Films">Tác phẩm</span></a></nav>
+        <div class="pr-tools">
+          <button id="prism-theme" type="button" aria-label="Chế độ tối" aria-pressed="false" hidden>
+            <svg aria-hidden="true" class="pi sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.25"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.45 1.45M17.65 17.65l1.45 1.45M4.9 19.1l1.45-1.45M17.65 6.35l1.45-1.45"/></svg>
+            <svg aria-hidden="true" class="pi moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.7 14.35A9.2 9.2 0 0 1 9.65 3.3 9.1 9.1 0 1 0 20.7 14.35Z"/></svg>
+          </button>
+          <button id="prism-lite" type="button" aria-pressed="false" aria-label="Chế độ nhẹ" data-pr-al="Lite mode"><svg viewBox="0 0 24 24" class="pi pi-lite" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3C16 6 8 4 4.5 9.5S5 20.5 11 20C19 19 21 10 21 3ZM3 22 15 10"/></svg><span data-pr-en="Lite">Nhẹ</span></button>
+          <button id="prism-lang" type="button" aria-label="Switch to English"><svg viewBox="0 0 24 24" class="pi pi-lang" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 4-5 14 0 18 5-4 5-14 0-18Z"/></svg><span>EN</span></button>
+          <a class="pr-action" href="download.html" aria-label="Tải xuống" data-pr-al="Download"><span data-pr-en="Download">Tải xuống</span><svg viewBox="0 0 24 24" class="pi pi-down" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+          <button id="prism-menu" aria-label="Menu" aria-controls="prism-nav" aria-expanded="false"><svg viewBox="0 0 24 24" class="pi pi-menu" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg><svg viewBox="0 0 24 24" class="pi pi-close" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button>
         </div>
       </div>
-    </section>
+    </header><div id="p-main" tabindex="-1"></div>
 
-<section class="section dark-section camera-section" id="camera"><div class="container"><header class="camera-heading"><span class="section-kicker" data-i18n="cameraKicker">Kết nối camera</span><h2 data-i18n="cameraTitle">Các dòng Camera được hỗ trợ</h2></header><div class="camera-brands" aria-label="Sony, Canon, Nikon"><span>SONY</span><span>Canon</span><span>Nikon</span></div><a class="app-shot camera-overview" href="assets/images/workflow/camera.webp" data-app-shot><img src="assets/images/workflow/camera.webp" alt="KILN StopMotion — Sony, Canon, Nikon" width="1554" height="882" loading="lazy"><span class="shot-expand" aria-hidden="true">↗</span></a></div></section>
 
-    <section class="section product-info-section" id="output">
-      <div class="container">
-        <div class="section-head motion-reveal"><div><span class="section-kicker" data-i18n="outputKicker">Xuất thành phẩm</span><h2 data-i18n="outputTitle">Từ preview tới material hậu kỳ.</h2></div><p class="section-copy" data-i18n="outputCopy">KILN StopMotion tách rõ trải nghiệm Preview và dữ liệu nguồn. Các lớp hỗ trợ như Onion Skin, grid hay Chroma Preview không được ghi đè vào ảnh gốc.</p></div>
-        <div class="output-grid motion-stagger">
-          <article class="output-card"><div class="output-copy"><span class="step-no">VIDEO / RENDER</span><h3 data-i18n="renderTitle">Video render</h3><p data-i18n="renderCopy">Renderer hiện có lựa chọn tỷ lệ Gốc, 16:9, 9:16, 1:1, 4:3 và 2.39:1 cùng các mức 720p, 1080p, 4K và Max Setting.</p></div><a class="app-shot output-media" href="assets/images/workflow/export.webp" data-app-shot><img src="assets/images/workflow/export.webp" alt="KILN StopMotion — Render Video" width="1554" height="882" loading="lazy"><span class="shot-expand" aria-hidden="true">↗</span></a></article>
-          <article class="output-card"><div class="output-copy"><span class="step-no">IMAGE / RENDER</span><h3 data-i18n="sequenceTitle">Render Ảnh</h3><p data-i18n="sequenceCopy">Xuất bộ ảnh theo thứ tự frame, đánh số từ 0001 đến frame cuối, vào các folder JPG, RAW và BACKGROUND.</p></div><div class="output-media"><img class="export-folders" src="assets/images/workflow/export-folders.svg" alt="Background / JPG / RAW" width="960" height="390" loading="lazy"></div></article>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer class="footer kiln-footer" lang="en">
-    <aside class="support-bar" aria-label="Support KILN"><div class="container support-bar-inner">
-      <p>Support software development:</p>
-      <a class="support-button support-cta" href="donate.html">
-        <span class="support-label">SUPPORT KILN</span><span class="support-arrow" aria-hidden="true">↗</span>
-        <span class="support-stars" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i></span>
-      </a>
-    </div></aside>
-    <div class="footer-signoff"><div class="container footer-signoff-inner">
-      <p class="footer-slogan">Keep your Identity. Liberate your Nature</p>
-      <div class="footer-attribution">
-        <p class="footer-credits">Developed by Trieu Phi · Artwork by Nguyn &amp; Nho &amp; Linh <span class="footer-credit-motion">· Motion by dkhoa</span></p>
-        <p class="footer-copyright">© 2026 KILN. All rights reserved.</p>
-      </div>
-    </div></div>
-  </footer>
-
-  <script>
-    document.addEventListener('DOMContentLoaded',()=>{
-      const root=document.querySelector('[data-product-carousel]');
-      const viewport=root?.querySelector('[data-product-viewport]');
-      const track=root?.querySelector('[data-product-track]');
-      const status=root?.querySelector('[data-product-status]');
-      if(!root||!viewport||!track)return;
-
-      const cards=[...track.querySelectorAll('[data-product-slide]')];
-      const total=cards.length;
-      if(total<2)return;
-
-      const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
-      let order=cards.map((_,i)=>i);
-      let moving=false;
-
-      const stackPoses=()=>{
-        const narrow=root.clientWidth<520;
-        return [
-          {x:0,y:0,r:0,s:1,o:1,z:40,cls:'stack-top'},
-          {x:narrow?18:34,y:narrow?14:20,r:4.8,s:.968,o:.97,z:30,cls:'stack-back-1'},
-          {x:narrow?34:66,y:narrow?28:40,r:-5.8,s:.935,o:.9,z:20,cls:'stack-back-2'},
-          {x:narrow?46:86,y:narrow?38:54,r:7.5,s:.91,o:0,z:10,cls:''}
-        ];
-      };
-
-      const clearStackClasses=card=>card.classList.remove('stack-top','stack-back-1','stack-back-2');
-
-      function updateState(announce=true){
-        const current=order[0];
-        cards.forEach((card,i)=>card.setAttribute('aria-hidden',i===current?'false':'true'));
-        root.setAttribute('aria-label',`KILN StopMotion product frames. Frame ${current+1} of ${total}.`);
-        if(status&&announce)status.textContent=`Frame ${current+1} of ${total}`;
-      }
-
-      function sizeStage(){
-        const topCard=cards[order[0]]||cards[0];
-        const cardHeight=topCard.getBoundingClientRect().height||topCard.offsetHeight||0;
-        const extra=root.clientWidth<520?52:72;
-        if(cardHeight)track.style.height=`${Math.ceil(cardHeight+extra)}px`;
-      }
-
-      function applyPose(card,pose){
-        clearStackClasses(card);
-        if(pose.cls)card.classList.add(pose.cls);
-        const vars={x:pose.x,y:pose.y,rotation:pose.r,scale:pose.s,opacity:pose.o,zIndex:pose.z,pointerEvents:pose.z===40?'auto':'none',display:'block'};
-        if(window.gsap)gsap.set(card,vars);
-        else{
-          card.style.transform=`translate3d(${pose.x}px,${pose.y}px,0) rotate(${pose.r}deg) scale(${pose.s})`;
-          card.style.opacity=String(pose.o);
-          card.style.zIndex=String(pose.z);
-          card.style.pointerEvents=pose.z===40?'auto':'none';
-          card.style.display='block';
-        }
-      }
-
-      function renderStack(){
-        const poses=stackPoses();
-        order.forEach((cardIndex,depth)=>applyPose(cards[cardIndex],poses[Math.min(depth,poses.length-1)]));
-        sizeStage();
-        updateState(false);
-      }
-
-      function finishNext(nextOrder){
-        order=nextOrder;
-        renderStack();
-        moving=false;
-        root.classList.remove('is-moving');
-        updateState(true);
-      }
-
-      function nextFrame(){
-        if(moving)return;
-        const nextOrder=[order[1],order[2],order[3],order[0]];
-
-        if(reduce.matches||!window.gsap){
-          finishNext(nextOrder);
-          return;
-        }
-
-        moving=true;
-        root.classList.add('is-moving');
-        const poses=stackPoses();
-        const current=cards[order[0]],second=cards[order[1]],third=cards[order[2]],fourth=cards[order[3]];
-        [current,second,third,fourth].forEach(clearStackClasses);
-
-        gsap.set(fourth,{display:'block',x:poses[3].x,y:poses[3].y,rotation:poses[3].r,scale:poses[3].s,opacity:0,zIndex:10,pointerEvents:'none'});
-
-        const flyX=root.clientWidth<520?-110:-165;
-        const flyY=root.clientWidth<520?-18:-28;
-        const tl=gsap.timeline({defaults:{ease:'power3.inOut'},onComplete:()=>finishNext(nextOrder)});
-
-        /* Lift the top print, then throw it to the left while the stack rises beneath it. */
-        tl.to(current,{duration:.16,y:-8,rotation:-2,scale:1.015,boxShadow:'0 36px 70px rgba(46,39,26,.24)',ease:'power2.out'},0)
-          .to(current,{duration:.5,x:flyX,y:flyY,rotation:-12,scale:.985,opacity:0,ease:'power3.in'},.12)
-          .to(second,{duration:.62,x:poses[0].x,y:poses[0].y,rotation:poses[0].r,scale:poses[0].s,opacity:1,zIndex:40,boxShadow:'0 30px 60px rgba(46,39,26,.2)'},.08)
-          .to(third,{duration:.64,x:poses[1].x,y:poses[1].y,rotation:poses[1].r,scale:poses[1].s,opacity:poses[1].o,zIndex:30,boxShadow:'0 22px 46px rgba(46,39,26,.14)'},.11)
-          .to(fourth,{duration:.66,x:poses[2].x,y:poses[2].y,rotation:poses[2].r,scale:poses[2].s,opacity:poses[2].o,zIndex:20,boxShadow:'0 16px 34px rgba(46,39,26,.1)'},.16);
-      }
-
-      root.addEventListener('click',nextFrame);
-      root.addEventListener('keydown',e=>{
-        if(e.key==='ArrowRight'||e.key==='Enter'||e.key===' '){e.preventDefault();nextFrame()}
-      });
-
-      const resize=()=>{if(!moving)renderStack()};
-      if('ResizeObserver'in window)new ResizeObserver(resize).observe(root);
-      else window.addEventListener('resize',resize,{passive:true});
-
-      cards.forEach(card=>{
-        const img=card.querySelector('img');
-        if(img&&!img.complete)img.addEventListener('load',resize,{once:true});
-      });
-
-      renderStack();
-    });
-  </script>
-  <script src="site-redesign.js?v=kiln-frame-lab-1" defer></script>
-</body>
-</html>
-
+<main id="main">
+<header class="page-head inner"><div><div class="slate"><b>01</b><i></i><span data-pr-en="Software">Phần mềm</span></div><h1><span data-pr-en="From stills to motion.">Từ ảnh tĩnh đến chuyển động.</span></h1></div><p><span data-pr-en="Adjust a pose, check it on the timeline and shoot the next frame. Five steps in one workspace.">Thay đổi một tư thế, kiểm tra ngay trên timeline rồi chụp tiếp. Năm bước trong một không gian làm việc.</span></p></header><section id="workflow" class="inner product-walk"><div class="walk five" data-switch>
+<div class="walk-left"><div class="walk-choices" id="workflow-tabs" role="tablist" aria-orientation="vertical" aria-label="Quy trình" data-pr-al="Workflow"><button type="button" id="workflow-tabs-0" role="tab" aria-selected="true" aria-controls="workflow-tabs-panel" tabindex="0" data-image-src="assets/images/workflow/project-browser.webp" data-vi="Tạo Production, Scene và Take để mỗi lần quay có một bộ ảnh riêng." data-en-copy="Organize a production into scenes and takes so every take has its own image sequence."><span class="num">01</span><span data-pr-en="Organize">Sắp cảnh</span><i aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></i></button><button type="button" id="workflow-tabs-1" role="tab" aria-selected="false" aria-controls="workflow-tabs-panel" tabindex="-1" data-image-src="assets/images/workflow/capture.webp" data-vi="Với máy tương thích, kiểm tra Live View rồi chụp vào timeline. Màn hình kết nối bên cạnh là hình minh họa." data-en-copy="Check Live View on a supported camera and capture directly to the timeline. The connection shown is an illustration."><span class="num">02</span><span data-pr-en="Capture">Chụp</span><i aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></i></button><button type="button" id="workflow-tabs-2" role="tab" aria-selected="false" aria-controls="workflow-tabs-panel" tabindex="-1" data-image-src="assets/images/workflow/studio-sheet.png" data-vi="Dùng X-Sheet để định số khung giữ cho từng dáng và ghi chú điểm cần điều chỉnh." data-en-copy="Set the hold for each pose on the X-Sheet and note any changes."><span class="num">03</span><span data-pr-en="Timing">Đặt nhịp</span><i aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></i></button><button type="button" id="workflow-tabs-3" role="tab" aria-selected="false" aria-controls="workflow-tabs-panel" tabindex="-1" data-image-src="assets/images/workflow/studio-compare.png" data-vi="Phát lại cảnh, đối chiếu các khung rồi chụp lại đúng tư thế cần sửa." data-en-copy="Play the shot, compare poses and retake just the frame that needs a correction."><span class="num">04</span><span data-pr-en="Review">Xem và sửa</span><i aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></i></button><button type="button" id="workflow-tabs-4" role="tab" aria-selected="false" aria-controls="workflow-tabs-panel" tabindex="-1" data-image-src="assets/images/workflow/export.webp" data-vi="Kiểm tra lần cuối ở tốc độ phát mong muốn, rồi xuất video hoặc chuỗi ảnh cho khâu hậu kỳ." data-en-copy="Preview the shot at the target speed, then export a movie or an image sequence for post-production."><span class="num">05</span><span data-pr-en="Export">Xuất phim</span><i aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></i></button></div>
+<p class="walk-copy" aria-live="polite"><span data-pr-en="Organize a production into scenes and takes so every take has its own image sequence.">Tạo Production, Scene và Take để mỗi lần quay có một bộ ảnh riêng.</span></p></div>
+<div class="walk-view" id="workflow-tabs-panel" role="tabpanel" aria-labelledby="workflow-tabs-0" tabindex="0">
+<button class="ui-image" type="button" data-image="assets/images/workflow/project-browser.webp" aria-label="Mở ảnh giao diện lớn" data-pr-al="View full workspace screenshot"><img src="assets/images/workflow/project-browser.webp" width="1554" height="882" alt="KILN StopMotion · Sắp cảnh" data-en-alt="KILN StopMotion · Organize"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></span></button>
+<div class="view-credit"><span>KILN StopMotion</span><span data-count>01 / 05</span></div></div></div></section>
+<section class="chap ivory" id="workspace"><div class="inner toolkit">
+<div><div class="slate"><b>A</b><i></i><span data-pr-en="Tools">Công cụ</span></div><h2><span data-pr-en="On the set.">Ngay trên bàn quay.</span></h2><a class="kl-link" href="features.html#lab"><span data-pr-en="Try all 8 tools">Thử 8 tính năng</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+<div class="tools-list"><a href="lab.html#onion"><b>Onion Skin</b><p><span data-pr-en="Overlay the previous pose to judge each small move.">Chồng dáng cũ lên dáng mới để căn từng bước di chuyển.</span></p><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="features.html?mode=guide#lab"><b>Motion Guide</b><p><span data-pr-en="Plan the path, stops and distance between poses.">Đánh dấu đường đi, các điểm dừng và khoảng cách giữa hai tư thế.</span></p><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="features.html?mode=xsheet#lab"><b>X-Sheet</b><p><span data-pr-en="Hold one pose for longer without taking extra pictures.">Đổi thời gian giữ một dáng mà không cần chụp thêm ảnh.</span></p><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="features.html?mode=preview#lab"><b>Preview Tools</b><p><span data-pr-en="Compare frames, check for flicker or preview a background before export.">Kiểm tra khung trước, nhận biết chỗ nhấp sáng hoặc thử ghép nền trước khi xuất.</span></p><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div></section><section id="camera" class="chap inner setup"><div><div class="slate"><b>B</b><i></i><span data-pr-en="Connection">Kết nối</span></div><h2><span data-pr-en="Your camera.">Máy ảnh của bạn.</span></h2>
+<p><span data-pr-en="Camera support, Live View and controls depend on the Sony, Canon or Nikon model and operating system. Test your setup before a shoot.">Kết nối, Live View và điều khiển từ máy tính phụ thuộc vào từng mẫu Sony, Canon hoặc Nikon và hệ điều hành. Hãy thử trước khi quay.</span></p>
+<a class="kl-link" href="features.html?mode=camera#lab"><span data-pr-en="Try the camera demo">Xem mô phỏng máy ảnh</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+<div id="output"><div class="slate"><b>C</b><i></i><span data-pr-en="Export">Xuất thành phẩm</span></div><h2><span data-pr-en="Video or stills.">Video hoặc chuỗi ảnh.</span></h2>
+<p><span data-pr-en="Keep the original aspect ratio or choose landscape, portrait or square. Export numbered stills for post-production. Preview guides do not overwrite your source images.">Xuất video theo tỷ lệ gốc, ngang, dọc hoặc vuông. Nếu cần hậu kỳ, xuất chuỗi ảnh đánh số. Các lớp hỗ trợ xem trước không ghi lên ảnh gốc.</span></p>
+<a class="kl-link" href="download.html"><span data-pr-en="Get the Windows build">Tải bản Windows</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></section>
+</main><dialog id="prism-dialog" aria-label="Xem ảnh lớn" data-pr-al="View full screenshot"><button type="button" aria-label="Đóng" data-pr-al="Close"><svg viewBox="0 0 24 24" class="pi pi-close" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button><img alt="KILN StopMotion"></dialog>
+<footer class="ink-footer" id="pr-connect"><div class="inner">
+<div class="foot-grid">
+  <div class="foot-sign"><a href="index.html"><img src="assets/images/app/logo.webp" width="40" height="40" alt=""><b>KILN</b> StopMotion</a><p>Keep your Identity. Liberate your Nature.</p></div>
+  <div><b><span data-pr-en="Software">Phần mềm</span></b><a href="product.html"><span data-pr-en="Workflow">Quy trình</span></a><a href="features.html#lab"><span data-pr-en="Interactive demos">Thử tính năng</span></a><a href="download.html"><span data-pr-en="Downloads">Tải xuống</span></a></div>
+  <div><b><span data-pr-en="About KILN">Về KILN</span></b><a href="developer.html"><span data-pr-en="Meet the team">Nhóm phát triển</span></a><a href="donate.html"><span data-pr-en="Support">Ủng hộ</span></a><a href="featured.html"><span data-pr-en="Films">Tác phẩm</span></a></div>
+  <div><b><span data-pr-en="Contact">Liên hệ</span></b><a href="mailto:kilnstopmotion@gmail.com">kilnstopmotion@gmail.com</a><a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/KILNstopmotion">Facebook ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/kilnstopmotion/KILN_StopMotion">GitHub ↗</a></div></div>
+<div class="foot-notes"><span>© 2026 KILN</span><span>Developed by Trieu Phi · Artwork by Nguyn, Nho &amp; Linh · Motion by dkhoa</span><a href="#top"><span data-pr-en="Back to top ↑">Đầu trang ↑</span></a></div>
+</div></footer>
+</body></html>

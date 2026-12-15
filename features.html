@@ -1,111 +1,40 @@
 <!doctype html>
-<html lang="vi">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7faff">
-  <meta name="description" content="Thử 8 tính năng của KILN StopMotion ngay trên trình duyệt, từ chụp bằng điện thoại Android đến căn nhịp và xem trước đoạn phim.">
-  <title>Tính năng | KILN StopMotion</title>
-  <link rel="icon" type="image/webp" href="assets/images/app/logo.webp">
-  <link rel="stylesheet" href="site-fonts.css">
-  <link rel="stylesheet" href="features.css">
-  <script defer src="features.js"></script>
-  <link rel="stylesheet" href="site-pixel-cursor.css?v=kiln-frame-lab-2">
-</head>
-<body data-page="features">
-  <a class="skip" href="#lab" data-en="Skip to the demos">Đến phần dùng thử</a>
-  <header class="site-header">
-    <div class="wrap mast">
-      <a class="brand" href="index.html"><img src="assets/images/app/logo.webp" width="36" height="36" alt="">KILN StopMotion</a>
-      <nav id="navigation" aria-label="Menu" data-en-label="Main navigation">
-        <a href="product.html" data-en="Software">Phần mềm</a>
-        <a href="features.html" aria-current="page" data-en="Features">Tính năng</a>
-        <a href="featured.html" data-en="Featured work">Tác phẩm tiêu biểu</a>
-        <a href="developer.html" data-en="Developer">Nhà phát triển</a>
-        <a href="donate.html" data-en="Support">Ủng hộ</a>
-        <a class="mobile-download" href="download.html" data-en="Download">Tải xuống</a>
-      </nav>
-      <div class="language" role="group" aria-label="Ngôn ngữ" data-en-label="Language">
-        <button data-lang="vi" lang="vi" aria-pressed="true" aria-label="Tiếng Việt">VI</button>
-        <button data-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button>
-      </div>
-      <a class="pill download" href="download.html"><span data-en="Download">Tải xuống</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v14m-6-6 6 6 6-6M5 21h14"/></svg></a>
-      <button id="menu" aria-controls="navigation" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button>
-    </div>
-  </header>
+<html lang="vi" id="top"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080a14">
+<title data-en-title="Features · KILN StopMotion">Tính năng · KILN StopMotion</title>
+<meta name="description" content="KILN StopMotion · Tính năng. Chụp, so khung và xem lại từng chuyển động.">
+<link rel="icon" href="assets/images/app/logo.webp" type="image/webp">
+<script src="mode.js"></script>
+<link rel="stylesheet" href="site-fonts.css">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="features.css">
+<link rel="stylesheet" href="prism.css">
+<link rel="stylesheet" href="edition.css">
+<script defer src="prism.js"></script>
+<script defer src="edition.js"></script>
+<script defer src="features.js"></script>
+</head><body class="pr-desk edition page-features" data-page="features">
 
-  <main>
-    <section class="hero" aria-labelledby="intro">
-      <div class="wrap hero-layout">
-        <div class="intro">
-          <div class="eyebrow"><span class="rec"></span><span data-en="Features">Tính năng</span><i></i> KILN StopMotion</div>
-          <h1 id="intro"><span data-en="Try making">Thử làm phim</span><br><em>stop-motion.</em></h1>
-          <p data-en="Move a model, capture each pose and watch it come to life. Explore eight tools right here, no camera needed.">Dịch mô hình, chụp từng dáng rồi xem chuyển động. Thử 8 công cụ ngay trên trình duyệt, không cần máy ảnh.</p>
-          <div class="actions">
-            <a class="pill" href="#lab"><span data-en="Try it now">Thử ngay</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
-            <a class="text-link" href="product.html"><span data-en="See the app">Xem phần mềm</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-          </div>
-        </div>
-        <div class="space">
-          <div class="rings" aria-hidden="true"></div>
-          <div id="heroRig">
-            <div class="hero-laptop">
-              <img width="1554" height="882" src="assets/images/workflow/animate.webp" alt="Giao diện KILN StopMotion: cửa sổ xem trước và các khung hình." data-en-alt="KILN StopMotion workspace showing the preview and timeline." fetchpriority="high">
-              <i></i>
-            </div>
-            <div class="hero-phone" aria-hidden="true">
-              <div class="glass"><small><i></i> KILN <span>Remote</span></small><div class="phone-display"></div><div class="meter"></div><div class="keyset"><b>◂</b><b>▶</b><b>▸</b></div></div>
-            </div>
-            <div class="hero-camera" aria-hidden="true">
-              <div class="prism"></div><div class="dial"></div>
-              <div class="housing"><i></i><b>KILN</b><span></span></div>
-              <div class="lens"><div class="coating"></div></div>
-            </div>
-          </div>
+<a class="p-skip" href="#p-main" data-pr-en="Skip to the content">Tới nội dung</a>
+    <header id="prism-header" class="prism-header">
+      <div class="p-wide">
+        <a class="prism-brand" href="index.html" aria-label="KILN StopMotion"><img src="assets/images/app/logo.webp" alt="" width="36" height="36"><strong>KILN<span> StopMotion</span></strong></a>
+        <nav id="prism-nav" aria-label="Menu"><a data-p="product" href="product.html"><span data-pr-en="Software">Phần mềm</span></a><a data-p="features" aria-current="page" href="features.html"><span data-pr-en="Features">Tính năng</span></a><a data-p="lab" href="lab.html"><span data-pr-en="Frame lab">Xưởng thử</span></a><a data-p="featured" href="featured.html"><span data-pr-en="Films">Tác phẩm</span></a></nav>
+        <div class="pr-tools">
+          <button id="prism-theme" type="button" aria-label="Chế độ tối" aria-pressed="false" hidden>
+            <svg aria-hidden="true" class="pi sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.25"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.45 1.45M17.65 17.65l1.45 1.45M4.9 19.1l1.45-1.45M17.65 6.35l1.45-1.45"/></svg>
+            <svg aria-hidden="true" class="pi moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.7 14.35A9.2 9.2 0 0 1 9.65 3.3 9.1 9.1 0 1 0 20.7 14.35Z"/></svg>
+          </button>
+          <button id="prism-lite" type="button" aria-pressed="false" aria-label="Chế độ nhẹ" data-pr-al="Lite mode"><svg viewBox="0 0 24 24" class="pi pi-lite" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3C16 6 8 4 4.5 9.5S5 20.5 11 20C19 19 21 10 21 3ZM3 22 15 10"/></svg><span data-pr-en="Lite">Nhẹ</span></button>
+          <button id="prism-lang" type="button" aria-label="Switch to English"><svg viewBox="0 0 24 24" class="pi pi-lang" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 4-5 14 0 18 5-4 5-14 0-18Z"/></svg><span>EN</span></button>
+          <a class="pr-action" href="download.html" aria-label="Tải xuống" data-pr-al="Download"><span data-pr-en="Download">Tải xuống</span><svg viewBox="0 0 24 24" class="pi pi-down" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+          <button id="prism-menu" aria-label="Menu" aria-controls="prism-nav" aria-expanded="false"><svg viewBox="0 0 24 24" class="pi pi-menu" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg><svg viewBox="0 0 24 24" class="pi pi-close" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button>
         </div>
       </div>
-    </section>
+    </header><div id="p-main" tabindex="-1"></div>
 
-    <section class="wrap lab" id="lab" aria-labelledby="labHeading">
-      <div class="lab-head">
-        <h2 id="labHeading" data-en="The animation desk">Bàn quay tương tác</h2>
-        <p><span class="demo-mark"></span><span data-en="Simulation only. No access to your devices or files.">Mô phỏng, không truy cập thiết bị hay tệp thật.</span></p>
-      </div>
-      <noscript><p>Hãy bật JavaScript để thử các tính năng hoặc <a href="product.html">xem giới thiệu phần mềm</a>.</p></noscript>
-      <div class="desk" hidden>
-        <div class="mode-list" role="tablist" aria-label="Tính năng" data-en-label="Features" aria-orientation="vertical"></div>
-        <div class="panel" id="panel" role="tabpanel" tabindex="0">
-          <div class="heading">
-            <div>
-              <h3 id="topic"></h3>
-              <p id="instructions"></p>
-            </div>
-            <button id="reset" aria-label="Làm lại" data-en-label="Reset demo" title="Làm lại">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></svg>
-            </button>
-          </div>
-          <div class="stage" aria-hidden="true" id="stage"></div>
-          <div class="controls" id="controls"></div>
-          <p id="note" role="status" aria-atomic="true"></p>
-          <div class="stepper">
-            <button id="back"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><span data-en="Back">Trước</span></button>
-            <span id="index"></span>
-            <button id="forward"><span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg></button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <a class="brand" href="index.html"><img src="assets/images/app/logo.webp" alt="" width="32" height="32">KILN StopMotion</a>
-      <a class="text-link" href="download.html"><span data-en="Download KILN StopMotion">Tải KILN StopMotion</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-    </div>
-  </footer>
-
-  <!-- Shared original paper set. All demos reuse the same frame composition. -->
-  <svg width="0" height="0" class="assets" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<svg width="0" height="0" class="assets" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#67b8f1"/><stop offset="1" stop-color="#f7f7df"/></linearGradient>
       <linearGradient id="ridge" x2=".8" y2="1"><stop stop-color="#6996d0"/><stop offset="1" stop-color="#315a99"/></linearGradient>
@@ -141,5 +70,41 @@
       </g>
     </defs>
   </svg>
-</body>
-</html>
+<main id="main">
+<header class="page-head inner"><div><div class="slate"><b>02</b><i></i><span data-pr-en="Features">Tính năng</span></div><h1><span data-pr-en="The animation desk.">Bàn quay tương tác.</span></h1></div><p><span data-pr-en="Explore eight tools with a model in your browser. The simulation never accesses your files or camera.">Thử 8 công cụ với mô hình ngay trong trình duyệt. Đây là mô phỏng, không truy cập tệp hay máy ảnh của bạn.</span></p></header><div class="feature-well"><section class="wrap lab" id="lab" aria-labelledby="labHeading">
+      <h2 class="sr-only" id="labHeading" data-pr-en="Tools">Công cụ</h2>
+      <noscript><p>Hãy bật JavaScript để thử các tính năng hoặc <a href="product.html">xem giới thiệu phần mềm</a>.</p></noscript>
+      <div class="desk" hidden>
+        <div class="mode-list" role="tablist" aria-label="Tính năng" data-en-label="Features" aria-orientation="vertical"></div>
+        <div class="panel" id="panel" role="tabpanel" tabindex="0">
+          <div class="heading">
+            <div>
+              <h3 id="topic"></h3>
+              <p id="instructions"></p>
+            </div>
+            <button id="reset" aria-label="Làm lại" data-en-label="Reset demo" title="Làm lại">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></svg>
+            </button>
+          </div>
+          <div class="stage" aria-hidden="true" id="stage"></div>
+          <div class="controls" id="controls"></div>
+          <p id="note" role="status" aria-atomic="true"></p>
+          <div class="stepper">
+            <button id="back"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><span data-en="Back">Trước</span></button>
+            <span id="index"></span>
+            <button id="forward"><span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div><div class="inner next"><a class="kl-link" href="lab.html"><span data-pr-en="Compare motion timing">So sánh nhịp chuyển động</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+</main><dialog id="prism-dialog" aria-label="Xem ảnh lớn" data-pr-al="View full screenshot"><button type="button" aria-label="Đóng" data-pr-al="Close"><svg viewBox="0 0 24 24" class="pi pi-close" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button><img alt="KILN StopMotion"></dialog>
+<footer class="ink-footer" id="pr-connect"><div class="inner">
+<div class="foot-grid">
+  <div class="foot-sign"><a href="index.html"><img src="assets/images/app/logo.webp" width="40" height="40" alt=""><b>KILN</b> StopMotion</a><p>Keep your Identity. Liberate your Nature.</p></div>
+  <div><b><span data-pr-en="Software">Phần mềm</span></b><a href="product.html"><span data-pr-en="Workflow">Quy trình</span></a><a href="features.html#lab"><span data-pr-en="Interactive demos">Thử tính năng</span></a><a href="download.html"><span data-pr-en="Downloads">Tải xuống</span></a></div>
+  <div><b><span data-pr-en="About KILN">Về KILN</span></b><a href="developer.html"><span data-pr-en="Meet the team">Nhóm phát triển</span></a><a href="donate.html"><span data-pr-en="Support">Ủng hộ</span></a><a href="featured.html"><span data-pr-en="Films">Tác phẩm</span></a></div>
+  <div><b><span data-pr-en="Contact">Liên hệ</span></b><a href="mailto:kilnstopmotion@gmail.com">kilnstopmotion@gmail.com</a><a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/KILNstopmotion">Facebook ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/kilnstopmotion/KILN_StopMotion">GitHub ↗</a></div></div>
+<div class="foot-notes"><span>© 2026 KILN</span><span>Developed by Trieu Phi · Artwork by Nguyn, Nho &amp; Linh · Motion by dkhoa</span><a href="#top"><span data-pr-en="Back to top ↑">Đầu trang ↑</span></a></div>
+</div></footer>
+</body></html>
