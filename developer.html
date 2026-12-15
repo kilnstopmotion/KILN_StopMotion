@@ -1,49 +1,101 @@
 <!doctype html>
-<html lang="vi" id="top"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080a14">
-<title data-en-title="Team · KILN StopMotion">Nhóm KILN · KILN StopMotion</title>
-<meta name="description" content="KILN StopMotion · Nhóm KILN. Chụp, so khung và xem lại từng chuyển động.">
-<link rel="icon" href="assets/images/app/logo.webp" type="image/webp">
-<script src="mode.js"></script>
-<link rel="stylesheet" href="site-fonts.css">
-<link rel="stylesheet" href="studio.css">
-<link rel="stylesheet" href="prism.css">
-<link rel="stylesheet" href="edition.css">
-<script defer src="prism.js"></script>
-<script defer src="edition.js"></script>
-</head><body class="pr-desk edition page-developer" data-page="developer">
-
-<a class="p-skip" href="#p-main" data-pr-en="Skip to the content">Tới nội dung</a>
-    <header id="prism-header" class="prism-header">
-      <div class="p-wide">
-        <a class="prism-brand" href="index.html" aria-label="KILN StopMotion"><img src="assets/images/app/logo.webp" alt="" width="36" height="36"><strong>KILN<span> StopMotion</span></strong></a>
-        <nav id="prism-nav" aria-label="Menu"><a data-p="product" href="product.html"><span data-pr-en="Software">Phần mềm</span></a><a data-p="features" href="features.html"><span data-pr-en="Features">Tính năng</span></a><a data-p="lab" href="lab.html"><span data-pr-en="Frame lab">Xưởng thử</span></a><a data-p="featured" href="featured.html"><span data-pr-en="Films">Tác phẩm</span></a></nav>
-        <div class="pr-tools">
-          <button id="prism-theme" type="button" aria-label="Chế độ tối" aria-pressed="false" hidden>
-            <svg aria-hidden="true" class="pi sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.25"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.45 1.45M17.65 17.65l1.45 1.45M4.9 19.1l1.45-1.45M17.65 6.35l1.45-1.45"/></svg>
-            <svg aria-hidden="true" class="pi moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.7 14.35A9.2 9.2 0 0 1 9.65 3.3 9.1 9.1 0 1 0 20.7 14.35Z"/></svg>
-          </button>
-          <button id="prism-lite" type="button" aria-pressed="false" aria-label="Chế độ nhẹ" data-pr-al="Lite mode"><svg viewBox="0 0 24 24" class="pi pi-lite" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3C16 6 8 4 4.5 9.5S5 20.5 11 20C19 19 21 10 21 3ZM3 22 15 10"/></svg><span data-pr-en="Lite">Nhẹ</span></button>
-          <button id="prism-lang" type="button" aria-label="Switch to English"><svg viewBox="0 0 24 24" class="pi pi-lang" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 4-5 14 0 18 5-4 5-14 0-18Z"/></svg><span>EN</span></button>
-          <a class="pr-action" href="download.html" aria-label="Tải xuống" data-pr-al="Download"><span data-pr-en="Download">Tải xuống</span><svg viewBox="0 0 24 24" class="pi pi-down" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
-          <button id="prism-menu" aria-label="Menu" aria-controls="prism-nav" aria-expanded="false"><svg viewBox="0 0 24 24" class="pi pi-menu" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg><svg viewBox="0 0 24 24" class="pi pi-close" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f2efe7" />
+  <meta name="description" content="KILN — nhóm phát triển đứng sau KILN StopMotion." />
+  <title>Nhà phát triển — KILN StopMotion</title>
+  <link rel="icon" type="image/webp" href="assets/images/app/logo.webp" />
+  <link rel="stylesheet" href="styles.css?v=20261006-brand" />
+  <link rel="stylesheet" href="motion.css" />
+  <link rel="stylesheet" href="developer-team.css?v=20261007-team" />
+  <script src="developer-team.js?v=20261007-team" defer></script>
+  <style>
+    .creator-contact{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .creator-contact-link{display:inline-flex;align-items:center;gap:9px;min-height:38px;padding:8px 11px;border:1px solid rgba(21,21,18,.18);background:rgba(255,255,255,.18);color:var(--ink-soft);font:700 11px var(--mono);letter-spacing:.015em;transition:transform .22s var(--ease),border-color .22s var(--ease),background .22s var(--ease),color .22s var(--ease)}
+    .creator-contact-link svg{width:17px;height:17px;flex:0 0 auto;transition:transform .22s var(--ease)}
+    .creator-contact-link:hover{transform:translateY(-2px);border-color:rgba(230,93,34,.62);background:rgba(255,255,255,.42);color:var(--orange-dark)}
+    .creator-contact-link:hover svg{transform:scale(1.08)}
+    .creator-contact-link.email{font-family:var(--sans);font-weight:600;letter-spacing:0}
+    @media(max-width:720px){.creator-contact{align-items:stretch}.creator-contact-link{width:100%;justify-content:flex-start}.creator-contact-link.email{overflow-wrap:anywhere}}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="app.js?v=kiln-frame-lab-1" defer></script>
+  <script src="js/motion/motion-core.js?v=kiln-frame-lab-1" defer></script>
+  <script src="js/motion/motion-dev.js" defer></script>
+  <link rel="stylesheet" href="support.css?v=20261005-credit">
+  <script src="support.js?v=kiln-frame-lab-1" defer></script>
+  <link rel="stylesheet" href="responsive.css?v=20261007-lang-refresh">
+  <link rel="stylesheet" href="site-fonts.css?v=kiln-frame-lab-1">
+  <link rel="stylesheet" href="site-redesign.css?v=kiln-frame-lab-1">
+  <link rel="stylesheet" href="site-pixel-cursor.css?v=kiln-frame-lab-2">
+</head>
+<body data-page="developer">
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <div class="cursor-frame" aria-hidden="true"><span>FRAME</span><b>K01</b></div>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="KILN StopMotion — Home"><img src="assets/images/app/logo.webp" alt="KILN StopMotion" width="36" height="36"><span class="brand-name">KILN StopMotion</span></a>
+      <nav class="nav-links desktop-nav" aria-label="Main navigation">
+        <a href="product.html" data-i18n="navProduct">Phần mềm</a><a href="features.html" data-i18n="navFeatures">Tính năng</a>
+        <a href="featured.html" data-i18n="navFeatured" data-featured-main-nav>Tác phẩm tiêu biểu</a>
+        <a href="developer.html" data-i18n="navDeveloper" class="active" aria-current="page">Nhà phát triển</a>
+        <div class="lang-switch" aria-label="Language">
+          <button type="button" data-lang="vi" lang="vi" aria-label="Tiếng Việt">VI</button>
+          <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
         </div>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-cta" href="download.html"><span data-i18n="navDownload">Tải xuống</span><span class="arrow" aria-hidden="true">↓</span></a>
+        <details class="site-menu">
+          <summary class="menu-toggle" aria-controls="site-navigation"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="visually-hidden" data-i18n="navMenu">Menu website</span></summary>
+          <nav class="nav-links" id="site-navigation" aria-label="Menu website">
+            <a href="product.html" data-i18n="navProduct">Phần mềm</a><a href="features.html" data-i18n="navFeatures">Tính năng</a>
+            <a href="featured.html" data-i18n="navFeatured" data-featured-main-nav>Tác phẩm tiêu biểu</a>
+            <a href="developer.html" data-i18n="navDeveloper" class="active" aria-current="page">Nhà phát triển</a>
+            <a href="donate.html" data-i18n="navSupport">Ủng hộ</a>
+            <div class="menu-language"><span data-i18n="navLanguage">Ngôn ngữ</span><div class="lang-switch"><button type="button" data-lang="vi" lang="vi" aria-label="Tiếng Việt">VI</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div></div>
+          </nav>
+        </details>
       </div>
-    </header><div id="p-main" tabindex="-1"></div>
+    </div>
+  </header>
+  <main>
+    <section class="motion-hero developer-hero"><div class="container story-grid"><div class="hero-copy"><span class="eyebrow">KILN / DEVELOPER</span><h1 class="editorial-title" style="font-size:clamp(58px,7vw,98px)"><span class="title-line" data-i18n="devHero">Được làm bởi chính những người cần công cụ này.</span></h1><p class="lead" data-i18n="devLead">KILN StopMotion được phát triển bởi KILN — một nhóm sáng tạo nhỏ tập trung vào những công cụ thực tế cho sản xuất frame-by-frame.</p></div><div class="photo-frame motion-photo" data-tilt><div class="frame-meta" data-depth=".35"><span>FRAME K001</span><span>KILN</span><span>TAKE 01</span></div><div class="preview-screen team-photo-screen" data-depth="1" style="min-height:460px"><img src="assets/images/team/hinhteam.webp" width="1000" height="792" alt="Ảnh nhóm KILN" loading="eager" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block"><span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.03),rgba(0,0,0,.22));pointer-events:none"></span><span class="scan-line"></span></div><div class="photo-caption" data-depth=".45"><span>KILN / TEAM PHOTO</span><span>FORMERLY KILN MOTION</span></div></div></div></section>
 
+    <section class="section"><div class="container story-grid"><div class="motion-reveal"><span class="eyebrow" data-i18n="behind">Đằng sau KILN StopMotion</span><h2>KILN</h2><p class="lead" style="font-size:19px" data-i18n="kilnCopy">KILN là nhóm phát triển đứng sau KILN StopMotion. Phần mềm được xây từ trải nghiệm stop-motion, làm phim và mỹ thuật số thực tế thay vì từ một mẫu productivity chung chung.</p></div><div class="motion-reveal"><span class="section-kicker" data-i18n="history">Lịch sử dự án</span><div class="timeline" style="margin-top:16px"><div class="timeline-item"><strong>KILN Motion</strong><span class="release-date">Origin / Early development</span></div><div class="timeline-item"><strong>DAAD StopMotion</strong><span class="release-date">Former product name</span></div><div class="timeline-item"><strong>5.0.0</strong><span class="release-date">First official Windows release</span></div></div></div></div></section>
 
-<main id="main">
-<header class="page-head inner"><div><div class="slate"><b>06</b><i></i><span data-pr-en="The KILN team">Nhóm KILN</span></div><h1><span data-pr-en="From our animation desk.">Từ bàn quay của chúng mình.</span></h1></div><p><span data-pr-en="KILN StopMotion grew out of a practical need: to review a shot while the model and the lights were still in place.">KILN StopMotion bắt đầu từ một nhu cầu thực tế: xem lại chuyển động ngay khi mô hình và ánh sáng vẫn còn ở đúng vị trí.</span></p></header><div class="team-intro inner"><img src="assets/images/team/hinhteam.webp" alt="KILN" width="1000" height="792">
-<div><div class="slate"><b>A</b><i></i><span data-pr-en="Our story">Hành trình</span></div><h2><span data-pr-en="Meet KILN">Nhóm KILN</span></h2><p><span data-pr-en="From early KILN Motion experiments through the DAAD StopMotion name, our team has continued building for frame-by-frame filmmakers.">Từ những thử nghiệm đầu tiên với KILN Motion, qua tên gọi DAAD StopMotion, nhóm tiếp tục xây bộ công cụ cho người làm phim từng khung hình.</span></p><a class="kl-link" href="mailto:kilnstopmotion@gmail.com"><span data-pr-en="Get in touch">Gửi lời nhắn</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div><section class="chap ivory"><div class="inner"><div class="slate"><b>B</b><i></i><span data-pr-en="People">Đội ngũ</span></div><div class="people"><figure><img src="assets/images/team/Dev.webp" loading="lazy" width="600" height="686" alt=""><figcaption>Lê Triệu Phi</figcaption></figure><figure><img src="assets/images/team/khoa-primary.webp" loading="lazy" width="600" height="686" alt=""><figcaption>Nguyễn Đăng Khoaa</figcaption></figure><figure><img src="assets/images/team/nguyen-primary.webp" loading="lazy" width="600" height="686" alt=""><figcaption>Phan Thảo Nguynn</figcaption></figure><figure><img src="assets/images/team/nho-primary.webp" loading="lazy" width="600" height="686" alt=""><figcaption>Lâm Lê Mỹ Như</figcaption></figure><figure><img src="assets/images/team/linh-primary.webp" loading="lazy" width="600" height="686" alt=""><figcaption>Nguyễn Ngọc Khánh Linhh</figcaption></figure></div>
-<div class="creator"><p><b>Lê Triệu Phi</b> · <span data-pr-en="Product direction, design and development.">Định hướng, thiết kế và phát triển phần mềm.</span></p><a class="kl-link" href="https://www.facebook.com/hachihichino/"><span data-pr-en="Facebook">Facebook</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="kl-link" href="mailto:letrieuphi.hachi.contact@gmail.com"><span data-pr-en="Email">Email</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div></section>
-</main><dialog id="prism-dialog" aria-label="Xem ảnh lớn" data-pr-al="View full screenshot"><button type="button" aria-label="Đóng" data-pr-al="Close"><svg viewBox="0 0 24 24" class="pi pi-close" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button><img alt="KILN StopMotion"></dialog>
-<footer class="ink-footer" id="pr-connect"><div class="inner">
-<div class="foot-grid">
-  <div class="foot-sign"><a href="index.html"><img src="assets/images/app/logo.webp" width="40" height="40" alt=""><b>KILN</b> StopMotion</a><p>Keep your Identity. Liberate your Nature.</p></div>
-  <div><b><span data-pr-en="Software">Phần mềm</span></b><a href="product.html"><span data-pr-en="Workflow">Quy trình</span></a><a href="features.html#lab"><span data-pr-en="Interactive demos">Thử tính năng</span></a><a href="download.html"><span data-pr-en="Downloads">Tải xuống</span></a></div>
-  <div><b><span data-pr-en="About KILN">Về KILN</span></b><a href="developer.html"><span data-pr-en="Meet the team">Nhóm phát triển</span></a><a href="donate.html"><span data-pr-en="Support">Ủng hộ</span></a><a href="featured.html"><span data-pr-en="Films">Tác phẩm</span></a></div>
-  <div><b><span data-pr-en="Contact">Liên hệ</span></b><a href="mailto:kilnstopmotion@gmail.com">kilnstopmotion@gmail.com</a><a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/KILNstopmotion">Facebook ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/kilnstopmotion/KILN_StopMotion">GitHub ↗</a></div></div>
-<div class="foot-notes"><span>© 2026 KILN</span><span>Developed by Trieu Phi · Artwork by Nguyn, Nho &amp; Linh · Motion by dkhoa</span><a href="#top"><span data-pr-en="Back to top ↑">Đầu trang ↑</span></a></div>
-</div></footer>
-</body></html>
+    <section class="type-sequence dev-type" data-type-section><div class="container type-stage"><div class="type-meta"><span>KILN / NOTE</span><span>HAND / FRAME / STORY</span><span>2026</span></div><div class="type-copy"><p class="type-line" data-type-key="typeLine1">Keep your Identity.</p><p class="type-line" data-type-key="typeLine2">Liberate your Nature. </p><p class="type-line accent-line" data-type-key="typeLine3">Rồi thêm một frame nữa.</p></div><div class="typing-cursor">|</div></div></section>
+
+    <section class="section"><div class="container"><div class="section-head motion-reveal"><div><span class="section-kicker">CREATOR / FRAME 001</span><h2 data-i18n="creator">Creator &amp; Developer</h2></div><p class="section-copy" data-i18n="creatorCopy">Định hướng sản phẩm, thiết kế và phát triển KILN StopMotion.</p></div><div class="card developer-card motion-reveal"><div class="avatar-slot" style="overflow:hidden;border-style:solid;background:#11120f"><img src="assets/images/team/Dev.webp" alt="Lê Triệu Phi" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div><div><h3>Lê Triệu Phi</h3><p data-i18n="creatorCopy">Định hướng sản phẩm, thiết kế và phát triển KILN StopMotion.</p><div class="creator-contact" aria-label="Liên hệ của Lê Triệu Phi"><a class="creator-contact-link" href="https://www.facebook.com/hachihichino/" target="_blank" rel="noopener noreferrer" aria-label="Facebook của Lê Triệu Phi" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8.2h2.8l.42-3.2H13.5V8.56c0-.93.26-1.56 1.6-1.56h1.7V4.14c-.3-.04-1.34-.14-2.55-.14C11.73 4 10 5.54 10 8.37v2.23H7.2v3.2H10V22h3.5Z"/></svg><span>Facebook</span></a><a class="creator-contact-link email" href="mailto:letrieuphi.hachi.contact@gmail.com" aria-label="Gửi email cho Lê Triệu Phi" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 6.5h17v11h-17zM4.5 7.5 12 13l7.5-5.5"/></svg><span>letrieuphi.hachi.contact@gmail.com</span></a></div></div></div></div></section>
+    <section class="team-credits" aria-label="KILN team">
+      <ul class="team-credits-row">
+        <li class="team-member" style="--member:0"><figure><div class="team-portrait"><img src="assets/images/team/khoa-primary.webp" alt="Nguyễn Đăng Khoaa" width="600" height="686" loading="lazy" decoding="async"></div><figcaption>Nguyễn Đăng Khoaa</figcaption></figure></li>
+        <li class="team-member" style="--member:1"><figure><div class="team-portrait"><img src="assets/images/team/nguyen-primary.webp" alt="Phan Thảo Nguynn" width="600" height="686" loading="lazy" decoding="async"></div><figcaption>Phan Thảo Nguynn</figcaption></figure></li>
+        <li class="team-member" style="--member:2"><figure><div class="team-portrait"><img src="assets/images/team/nho-primary.webp" alt="Lâm Lê Mỹ Như" width="600" height="686" loading="lazy" decoding="async"></div><figcaption>Lâm Lê Mỹ Như</figcaption></figure></li>
+        <li class="team-member" style="--member:3"><figure><div class="team-portrait"><img src="assets/images/team/linh-primary.webp" alt="Nguyễn Ngọc Khánh Linhh" width="600" height="686" loading="lazy" decoding="async"></div><figcaption>Nguyễn Ngọc Khánh Linhh</figcaption></figure></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="footer kiln-footer" lang="en">
+    <aside class="support-bar" aria-label="Support KILN"><div class="container support-bar-inner">
+      <p>Support software development:</p>
+      <a class="support-button support-cta" href="donate.html">
+        <span class="support-label">SUPPORT KILN</span><span class="support-arrow" aria-hidden="true">↗</span>
+        <span class="support-stars" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i></span>
+      </a>
+    </div></aside>
+    <div class="footer-signoff"><div class="container footer-signoff-inner">
+      <p class="footer-slogan">Keep your Identity. Liberate your Nature</p>
+      <div class="footer-attribution">
+        <p class="footer-credits">Developed by Trieu Phi · Artwork by Nguyn &amp; Nho &amp; Linh <span class="footer-credit-motion">· Motion by dkhoa</span></p>
+        <p class="footer-copyright">© 2026 KILN. All rights reserved.</p>
+      </div>
+    </div></div>
+  </footer>
+  <script src="site-redesign.js?v=kiln-frame-lab-1" defer></script>
+</body>
+</html>
+

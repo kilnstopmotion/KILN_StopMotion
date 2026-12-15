@@ -5,7 +5,7 @@
   const all = selector => Array.from(document.querySelectorAll(selector));
   const pad = number => String(number).padStart(2, '0');
   const choose = (vi, en) => lang === 'vi' ? vi : en;
-  const reduce = window.prMotion(true);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = matchMedia('(max-width: 800px)');
   const menu = $('#menu');
   const navigation = $('#navigation');
@@ -14,7 +14,62 @@
   const strip = $('.mode-list');
   const panel = $('#panel');
   let lang = 'vi';
-  try { if (window.prLang === 'en') lang = 'en'; } catch { /* Storage may be unavailable. */ }
+  try { if (localStorage.getItem('daa-lang') === 'en') lang = 'en'; } catch { /* Storage may be unavailable. */ }
+
+  function closeMenu() {
+    menu.setAttribute('aria-expanded', 'false');
+    navigation.classList.remove('open');
+  }
+  menu.addEventListener('click', () => {
+    const open = navigation.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(open));
+    if (open) navigation.querySelector('a').focus();
+  });
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target) && !navigation.contains(event.target)) closeMenu();
+  });
+  document.addEventListener('focusin', event => {
+    if (!menu.contains(event.target) && !navigation.contains(event.target)) closeMenu();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && navigation.classList.contains('open')) {
+      closeMenu();
+      menu.focus();
+    }
+  });
+
+  // A shallow dolly move is confined to the header illustration. The tools never move under the pointer.
+  const space = $('.space');
+  const rig = $('#heroRig');
+  let pointerX = 0, pointerY = 0, pending = false;
+  function positionRig() {
+    pending = false;
+    if (reduce.matches) {
+      rig.removeAttribute('style');
+      return;
+    }
+    const bounds = space.getBoundingClientRect();
+    const depth = Math.min(1, Math.max(0, (100 - bounds.top) / bounds.height));
+    rig.style.setProperty('--rx', (pointerY * -5 + depth * 6) + 'deg');
+    rig.style.setProperty('--ry', (pointerX * 8 + depth * -9) + 'deg');
+    rig.style.setProperty('--z', (depth * 44) + 'px');
+    rig.style.setProperty('--dy', (depth * 30) + 'px');
+  }
+  function queueRig() {
+    if (!pending) { requestAnimationFrame(positionRig); pending = true; }
+  }
+  space.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || reduce.matches) return;
+    const rect = space.getBoundingClientRect();
+    pointerX = (event.clientX - rect.left) / rect.width - 0.5;
+    pointerY = (event.clientY - rect.top) / rect.height - 0.5;
+    queueRig();
+  });
+  space.addEventListener('pointerleave', () => { pointerX = pointerY = 0; queueRig(); });
+  window.addEventListener('scroll', queueRig, {passive: true});
+  window.addEventListener('resize', queueRig);
+  reduce.addEventListener('change', queueRig);
+  queueRig();
 
   const demos = {
     remote: {
@@ -470,7 +525,6 @@
     try { localStorage.setItem('daa-lang', lang); } catch { /* This visit still has the selected language. */ }
     setLanguage();
   }));
-  const wanted=new URLSearchParams(location.search).get("mode"); if(keys.includes(wanted)) mode=wanted;
   state = fresh();
   setLanguage();
   $('.desk').hidden = false;
