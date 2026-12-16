@@ -14,7 +14,7 @@ Official GitHub Pages site for **KILN StopMotion**, developed by **KILN** (forme
 
 ## Motion and accessibility
 
-`site-redesign.css` and `site-redesign.js` provide the new shared look and depth effects. The existing workflow and media interactions remain available. Scrolling uses the browser's native behavior. Motion has a reduced-motion fallback and neither video on the home or download page starts without a viewer action.
+`site-redesign.css` and `site-redesign.js` provide the new shared look and depth effects. The existing workflow and media interactions remain available. Scrolling uses the browser's native behavior. Motion has a reduced-motion fallback and product videos still require a viewer action. The 1.5s muted logo intro plays once per tab on the first ordinary homepage visit. Phones load the 9:16 edit; desktop loads the original 16:9 web cut. Skip or Escape goes straight to the page. Reduced motion, data saver, hash links and history restores bypass playback.
 
 For local review, serve the repository root with an HTTP server and check all seven pages on desktop and mobile. Also check VI/EN, keyboard navigation, current and archive download links, and reduced motion. GSAP continues to be optional for the pre-existing effects.
 

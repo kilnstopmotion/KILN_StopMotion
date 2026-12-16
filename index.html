@@ -29,8 +29,89 @@
   <link rel="stylesheet" href="site-pixel-cursor.css?v=kiln-frame-lab-2">
   <link rel="stylesheet" href="scroll-studio.css?v=kiln-frame-lab-2">
   <link rel="stylesheet" href="lac-scrub.css?v=kiln-frame-lab-2">
+  <style>
+    /* First visit only. The page is never hidden if script or media fails. */
+    #kiln-opening:not([open]) { display: none; }
+    #kiln-opening[open] {
+      position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+      display: grid; place-items: center; margin: 0; padding: 0; border: 0; overflow: hidden;
+      background: #f8eddb; overscroll-behavior: contain;
+    }
+    #kiln-opening::backdrop { background: transparent; }
+    #kiln-opening video {
+      position: absolute; inset: 0; margin: auto; width: 100%; height: 100%; object-fit: cover;
+      max-height: 84vw; max-width: 220vh; opacity: 0; pointer-events: none;
+    }
+    #kiln-opening[data-portrait] video { max-height: 232vw; max-width: 135vh; }
+    #kiln-opening:not([data-playing]) {
+      background: #f8eddb url("assets/images/app/logo.webp") center / min(19vw, 110px) no-repeat;
+    }
+    #kiln-opening[data-playing] video { opacity: 1; }
+    #kiln-opening button {
+      position: absolute; bottom: max(18px, env(safe-area-inset-bottom)); right: max(18px, env(safe-area-inset-right));
+      border: 1px solid #18234240; border-radius: 28px; min-height: 44px; padding: 0 18px;
+      background: #fffcf5e6; color: #182342; font: 600 14px/1.25 system-ui, sans-serif; cursor: pointer;
+    }
+    #kiln-opening button:focus-visible { outline: 3px solid #0063de; outline-offset: 3px; }
+  </style>
 </head>
 <body data-page="home">
+  <dialog id="kiln-opening" aria-label="KILN StopMotion">
+    <video muted playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
+    <button type="button">Bỏ qua</button>
+  </dialog>
+  <script>
+    (() => {
+      const opening = document.getElementById('kiln-opening');
+      const key = 'kiln-opening-v1';
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      if (!opening.showModal || location.hash || reduce.matches || navigator.connection?.saveData ||
+          performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+      try { if (sessionStorage.getItem(key)) return; } catch { return; }
+
+      const video = opening.querySelector('video');
+      const skip = opening.querySelector('button');
+      try { if (localStorage.getItem('daa-lang') === 'en') skip.textContent = 'Skip'; } catch {}
+      // Pick one file once, even if the phone rotates during playback.
+      const portrait = matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 540px), (pointer: coarse) and (orientation: portrait)').matches;
+      opening.toggleAttribute('data-portrait', portrait);
+      let timer;
+      function finish() {
+        if (!opening.isConnected) return;
+        clearTimeout(timer);
+        window.removeEventListener('pagehide', finish);
+        reduce.removeEventListener?.('change', finish);
+        if (opening.open) opening.close();
+        opening.remove();
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+      }
+      skip.onclick = finish;
+      opening.oncancel = finish;
+      opening.addEventListener('wheel', finish, { once: true, passive: true });
+      video.onerror = finish;
+      video.onended = () => {
+        if (!opening.animate) return finish();
+        opening.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: 'forwards' }).onfinish = finish;
+      };
+      video.addEventListener('playing', () => {
+        opening.setAttribute('data-playing', '');
+        clearTimeout(timer);
+        timer = setTimeout(finish, 2200);
+      }, { once: true });
+      window.addEventListener('pagehide', finish);
+      reduce.addEventListener?.('change', finish);
+      try {
+        opening.showModal();
+        try { sessionStorage.setItem(key, '1'); } catch {}
+        timer = setTimeout(finish, 1200);
+        video.muted = true;
+        video.src = portrait ? 'assets/videos/kiln-intro-9x16.mp4' : 'assets/videos/kiln-intro-16x9.mp4';
+        video.play().catch(finish);
+      } catch { finish(); }
+    })();
+  </script>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <div class="cursor-frame" aria-hidden="true"><span>FRAME</span><b>001</b></div>
 
