@@ -138,9 +138,6 @@
 }
 .remote-download .file-size { color: #c5d8f4; }
 .remote-download .download-primary:hover { background: #23426b; }
-.download-install-note li { padding-block: 3px; }
-.download-install-note ul { list-style: none; padding: 0; margin: 16px 0; }
-.download-install-note code { display: block; color: #bcd9ff; font: 13px/1.6 var(--mono); user-select: all; }
 @media (max-width: 760px) {
   .download-hero { min-height: 0; padding: 36px 0 86px; }
   .download-content { width: min(calc(100% - 36px), 550px); }

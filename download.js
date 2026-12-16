@@ -1,30 +1,16 @@
 Object.assign(I18N.vi, {
-  "downloadNoteTitle": "Lưu ý khi tải và cài đặt",
-  "downloadNoteIntro": "Nếu hệ điều hành hoặc phần mềm bảo vệ hiện cảnh báo khi mở bộ cài, hãy dừng lại và giữ nguyên các tính năng bảo vệ.",
-  "downloadNoteStep1": "Dùng liên kết từ website KILN hoặc GitHub Releases chính thức.",
-  "downloadNoteStep2": "Đối chiếu SHA-256 của tệp tải về với mã bên dưới hoặc trong bản phát hành GitHub tương ứng.",
-  "downloadNoteReport": "Nếu mã không khớp hoặc cảnh báo vẫn xuất hiện, không chạy bộ cài. Báo lại cho nhóm KILN để kiểm tra.",
   "downloadWindowsCTA": "Tải cho Windows",
   "downloadMacCTA": "Tải cho Mac chip M",
   "downloadIntelCTA": "Tải cho Mac Intel",
   "downloadRemoteCTA": "Tải APK",
-  "downloadMacCheck": "Xem loại chip trong menu Apple > Giới thiệu về máy Mac này.",
-  "downloadMacNote": "Hai bản macOS chưa được ký bằng Apple Developer ID và chưa thử trên máy Mac thật.",
   "metaDownload": "Tải KILN StopMotion cho Windows và macOS, cùng KILN Remote cho Android.",
   "downloadHistoryEmpty": "Chưa có phiên bản trước."
 });
 Object.assign(I18N.en, {
-  "downloadNoteTitle": "Download and installation note",
-  "downloadNoteIntro": "If your operating system or security software flags the installer, stop and leave all protections enabled.",
-  "downloadNoteStep1": "Use links from the KILN website or its official GitHub Releases.",
-  "downloadNoteStep2": "Compare the download’s SHA-256 with the checksum below or in the corresponding GitHub release.",
-  "downloadNoteReport": "If the checksum differs or the warning persists, don’t run the installer. Report it to the KILN team.",
   "downloadWindowsCTA": "Download for Windows",
   "downloadMacCTA": "Get for M-series Mac",
   "downloadIntelCTA": "Get for Intel Mac",
   "downloadRemoteCTA": "Download APK",
-  "downloadMacCheck": "Find your Mac’s chip in the Apple menu > About This Mac.",
-  "downloadMacNote": "Neither macOS build has been signed with Apple Developer ID or tested on physical Mac hardware.",
   "metaDownload": "Download KILN StopMotion for Windows and macOS, and KILN Remote for Android.",
   "downloadHistoryEmpty": "No previous versions yet."
 });
