@@ -11,11 +11,9 @@
   <link rel="stylesheet" href="styles.css?v=20261006-brand" />
   <link rel="stylesheet" href="showcase.css?v=20260927-blue-intro" />
   <link rel="stylesheet" href="motion.css?v=20260916-film" />
-  <link rel="stylesheet" href="reviews.css?v=20261007-3d" />
-  <script src="reviews.js?v=20261007-3d" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="app.js?v=kiln-frame-lab-1" defer></script>
+  <script src="app.js?v=kiln-tribute-1" defer></script>
   <script src="showcase.js?v=kiln-frame-lab-1" defer></script>
   <script src="js/motion/motion-core.js?v=kiln-frame-lab-1" defer></script>
   <script src="scroll-studio.js?v=kiln-frame-lab-2" defer></script>
@@ -30,6 +28,7 @@
   <link rel="stylesheet" href="site-pixel-cursor.css?v=kiln-frame-lab-2">
   <link rel="stylesheet" href="scroll-studio.css?v=kiln-frame-lab-2">
   <link rel="stylesheet" href="lac-scrub.css?v=kiln-frame-lab-2">
+  <link rel="stylesheet" href="thanks.css?v=kiln-tribute-1">
 </head>
 <body data-page="home">
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
@@ -152,24 +151,52 @@
       </div>
     </section>
 
-    <section class="reviews-section" id="reviews" aria-labelledby="reviews-title">
-      <div class="container reviews-heading">
-        <span class="reviews-kicker">COMMUNITY / FRAME BY FRAME</span>
-        <h2 id="reviews-title" data-review-copy="title">Một công cụ.<br><em>Nhiều góc nhìn.</em></h2>
-        <p data-review-copy="lead">Những lời chia sẻ từ người làm chuyển động.</p>
-        <span class="reviews-sample" data-review-copy="sample">BẢN MẪU · 5 hồ sơ và nhận xét minh họa, chưa phải đánh giá thực tế.</span>
-      </div>
-      <div class="reviews-carousel" role="region" aria-roledescription="carousel" aria-label="Review của người dùng">
-        <div class="reviews-stage" tabindex="0" aria-label="Dùng phím mũi tên trái hoặc phải để chọn review"></div>
-        <div class="reviews-controls">
-          <button class="reviews-arrow" type="button" data-review-prev aria-label="Review trước">←</button>
-          <div class="reviews-pagination" aria-label="Chọn review"></div>
-          <button class="reviews-arrow" type="button" data-review-next aria-label="Review tiếp theo">→</button>
+    <section class="kiln-thanks" id="tri-an" aria-labelledby="thanks-title" tabindex="-1">
+      <div class="container">
+        <div class="thanks-switch">
+          <a href="#tri-an" aria-current="location">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21C8 17.8 1.8 13.6 1.8 7.8a5.75 5.75 0 0 1 10.2-3.6A5.75 5.75 0 0 1 22.2 7.8C22.2 13.6 16 17.8 12 21Z"/></svg>
+            <span data-i18n="navThanks">Tri ân</span>
+          </a>
+          <button type="button" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>
+            <span data-i18n="reviewsLocked">Nhận xét</span><span class="visually-hidden" data-i18n="lockState">Đã khóa</span>
+          </button>
         </div>
-        <p class="reviews-hint" data-review-copy="hint">Kéo hoặc vuốt để khám phá · Chọn một góc nhìn</p>
-        <p class="reviews-status" aria-live="polite" aria-atomic="true"></p>
+        <div class="thanks-inner">
+          <div class="thanks-intro">
+            <svg class="thanks-art" viewBox="0 0 230 148" width="230" height="148" aria-hidden="true">
+              <ellipse cx="108" cy="134" rx="79" ry="6" fill="#2447aa" opacity=".09"/>
+              <g transform="rotate(-7 110 83)">
+                <rect x="45" y="52" width="126" height="80" rx="12" fill="#132753"/>
+                <rect x="45" y="52" width="126" height="74" rx="11" fill="#265ad6"/>
+                <path d="M45 52h126v19H45Z" fill="#183262"/>
+                <path fill="#fcfdff" d="m60 52 13 19h15L75 52zm36 0 13 19h15l-13-19zm36 0 13 19h15l-13-19z"/>
+                <g transform="rotate(-12 46 52)">
+                  <rect x="45" y="33" width="126" height="19" rx="4" fill="#183262"/>
+                  <path fill="#fcfdff" d="m60 52 13-19h15L75 52zm36 0 13-19h15l-13 19zm36 0 13-19h15l-13 19z"/>
+                </g>
+                <circle cx="54" cy="53" r="6.5" fill="#95c3ff" stroke="#183262" stroke-width="3"/>
+                <path fill="#fff" d="M77 101H59a2 2 0 0 1 0-4h18a2 2 0 0 1 0 4zm80 0h-18a2 2 0 0 1 0-4h18a2 2 0 0 1 0 4z" opacity=".6"/>
+                <path d="M108 116c-12-9-22-14-22-25 0-11 15-16 22-6 7-10 22-5 22 6 0 11-10 16-22 25Z" fill="#ff5768" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+              </g>
+              <path fill="#f5a823" d="M195 21q2 17 16 19-14 2-16 18-2-16-16-18 14-2 16-19ZM26 72q2 10 11 12-9 2-11 12-2-10-11-12 9-2 11-12Z"/>
+              <path fill="#5389ee" d="M21 24q2 9 10 11-8 2-10 11-2-9-10-11 8-2 10-11Zm181 58q2 8 9 10-7 2-9 10-2-8-9-10 7-2 9-10Z"/>
+            </svg>
+            <h2 id="thanks-title"><span data-i18n="thanksTitle">Cảm ơn bạn</span><br><span data-i18n="thanksSub">đã cùng KILN làm phim.</span></h2>
+          </div>
+          <div class="thanks-notes">
+            <article>
+              <h3 data-i18n="thanksSponsors">Nhà tài trợ</h3>
+              <p data-i18n="thanksSponsorText">Cảm ơn các nhà tài trợ đã giúp nhóm có thêm thời gian thử nghiệm và hoàn thiện KILN StopMotion.</p>
+            </article>
+            <article>
+              <h3 data-i18n="thanksCommunity">Những người hỗ trợ</h3>
+              <p data-i18n="thanksCommunityText">Cảm ơn bạn đã dùng thử, báo lỗi và chia sẻ cách bạn làm phim. Từng góp ý giúp nhóm biết nên sửa gì cho lần quay tiếp theo.</p>
+            </article>
+          </div>
+        </div>
       </div>
-      <noscript><p class="container">Bật JavaScript để xem 5 review mẫu và sử dụng thao tác vuốt.</p></noscript>
     </section>
 
 <section class="section kiln-section">

@@ -47,6 +47,23 @@ const I18N={
   }
 };
 
+Object.assign(I18N.vi, {
+  navThanks: "Tri ân", reviewsLocked: "Nhận xét", lockState: "Đã khóa",
+  thanksTitle: "Cảm ơn bạn", thanksSub: "đã cùng KILN làm phim.",
+  thanksSponsors: "Nhà tài trợ",
+  thanksSponsorText: "Cảm ơn các nhà tài trợ đã giúp nhóm có thêm thời gian thử nghiệm và hoàn thiện KILN StopMotion.",
+  thanksCommunity: "Những người hỗ trợ",
+  thanksCommunityText: "Cảm ơn bạn đã dùng thử, báo lỗi và chia sẻ cách bạn làm phim. Từng góp ý giúp nhóm biết nên sửa gì cho lần quay tiếp theo."
+});
+Object.assign(I18N.en, {
+  navThanks: "Thanks", reviewsLocked: "Reviews", lockState: "Locked",
+  thanksTitle: "Thank you", thanksSub: "for making films with KILN.",
+  thanksSponsors: "Our sponsors",
+  thanksSponsorText: "Your support gives our team more time to test and refine KILN StopMotion. Thank you.",
+  thanksCommunity: "Our supporters",
+  thanksCommunityText: "Thank you for testing KILN, reporting bugs and showing us how you make films. Your feedback helps us decide what to improve for your next shoot."
+});
+
 let lang="vi";
 try { if(localStorage.getItem("daa-lang")==="en") lang="en"; } catch (_) { /* Storage may be unavailable. */ }
 let typewriterRefresh=()=>{};
@@ -320,6 +337,14 @@ function initGSAP(){
 function init(){
   upgradeResponsiveNavigation();
   ensureFeaturedMainNav();
+  document.querySelectorAll(".site-header nav").forEach(nav => {
+    const developer = nav.querySelector('[data-i18n="navDeveloper"]');
+    if (!developer || nav.querySelector('[data-i18n="navThanks"]')) return;
+    const thanks = document.createElement("a");
+    thanks.href = document.body.dataset.page === "home" ? "#tri-an" : "index.html#tri-an";
+    thanks.dataset.i18n = "navThanks";
+    developer.after(thanks);
+  });
   applyI18n();
   syncFeaturedMainNav();
   initNavigation();

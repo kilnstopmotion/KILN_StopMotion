@@ -1,0 +1,61 @@
+/* The review control is a disabled label only. No review data ships with this page. */
+.kiln-thanks {
+  padding: clamp(48px, 5.5vw, 84px) 0 clamp(60px, 7vw, 102px);
+  color: var(--ink);
+  background: radial-gradient(ellipse at 24% 58%, #dcecff, transparent 60%), #f4f8ff;
+  border-block: 1px solid #dbe8fa;
+}
+.kiln-thanks:focus { outline: none; }
+.thanks-switch {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px;
+  margin: 0 auto clamp(36px, 4vw, 58px);
+  border-radius: 99px;
+  border: 1px solid #d4e2f7;
+  background: #fff;
+}
+.thanks-switch > :is(a, button) {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 9px clamp(14px, 2vw, 27px);
+  border-radius: 99px;
+  border: 0;
+  font: 700 14px/1.3 var(--sans);
+  white-space: nowrap;
+  text-decoration: none;
+  letter-spacing: -.012em;
+}
+.thanks-switch a { color: #fff; background: var(--orange); }
+.thanks-switch a:hover { background: var(--orange-dark); color: white; }
+.thanks-switch button:disabled { background: none; color: #61708a; opacity: 1; cursor: not-allowed; }
+.thanks-inner {
+  max-width: 1060px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  align-items: center;
+  gap: clamp(36px, 6vw, 90px);
+}
+.thanks-art { width: clamp(146px, 15vw, 205px); height: auto; display: block; margin: 0 auto 14px; }
+.thanks-intro { text-align: center; }
+.kiln-thanks h2 { font: 750 clamp(29px, 3vw, 46px)/1.13 var(--sans); letter-spacing: -.047em; margin: 0; }
+.kiln-thanks h2 span:last-child { color: var(--orange); }
+.thanks-notes article { position: relative; padding-left: 30px; }
+.thanks-notes article + article { border-top: 1px solid #ccdcef; margin-top: 26px; padding-top: 26px; }
+.thanks-notes h3 { font: 720 clamp(20px, 1.65vw, 25px)/1.35 var(--sans); letter-spacing: -.035em; margin: 0; }
+.thanks-notes h3::before { content: "✦"; color: #cf7b06; position: absolute; left: 0; font-size: .94em; }
+.thanks-notes article + article h3::before { color: var(--orange); }
+.thanks-notes p { font: 450 clamp(15px, 1.17vw, 18px)/1.65 var(--sans); margin: 8px 0 0; color: var(--ink-soft); }
+@media (max-width: 760px) {
+  .thanks-inner { grid-template-columns: minmax(0, 1fr); max-width: 510px; }
+  .thanks-notes article + article { margin-top: 20px; padding-top: 20px; }
+  .kiln-thanks h2 { font-size: clamp(27px, 7vw, 35px); }
+}
+@media (max-width: 345px) {
+  .thanks-switch > :is(a, button) { padding-inline: 9px; font-size: 13px; }
+}
