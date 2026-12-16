@@ -4,22 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tải KILN StopMotion</title>
-  <meta name="description" content="Tải KILN StopMotion cho Windows và Mac Intel, cùng ứng dụng đồng hành KILN Remote cho Android.">
+  <meta name="description" content="Tải KILN StopMotion cho Windows và macOS, cùng KILN Remote cho Android.">
   <link rel="icon" href="assets/images/app/logo.webp">
   <link rel="stylesheet" href="styles.css?v=20261006-brand">
   <link rel="stylesheet" href="support.css?v=20261005-credit">
   <link rel="stylesheet" href="download.css?v=20261007-install-note">
   <script src="app.js?v=kiln-frame-lab-1" defer></script>
   <script src="support.js?v=kiln-frame-lab-1" defer></script>
-  <script src="download.js?v=kiln-downloads-20261216" defer></script>
+  <script src="download.js?v=release-20261217" defer></script>
   <link rel="stylesheet" href="responsive.css?v=20261007-lang-refresh">
   <link rel="stylesheet" href="site-fonts.css?v=kiln-frame-lab-1">
   <link rel="stylesheet" href="site-redesign.css?v=kiln-frame-lab-1">
   <link rel="stylesheet" href="site-pixel-cursor.css?v=kiln-frame-lab-2">
-  <link rel="stylesheet" href="download-platforms.css?v=kiln-platforms-2">
-  <style>
-    html:not(:lang(en)) .kiln-intel-en, html:lang(en) .kiln-intel-vi { display: none; }
-  </style>
+  <link rel="stylesheet" href="download-platforms.css?v=release-20261217">
 </head>
 <body data-page="download">
 <header class="site-header">
@@ -56,39 +53,60 @@
       <video class="download-film" data-video-src="assets/videos/download-1005.mp4" poster="assets/videos/download-1005-poster.jpg" muted loop playsinline preload="none" tabindex="-1"></video>
     </div>
     <div class="download-content">
-      <p class="download-eyebrow"><span class="download-index">01 /</span> <span data-i18n="navDownload">Tải xuống</span></p>
-      <h1 id="download-title"><span>KILN</span> <span>StopMotion</span></h1>
-      <p class="download-tagline" lang="en">Keep Your Identiy. Find your Nature</p>
+      <p class="download-eyebrow" data-i18n="navDownload">Tải xuống</p>
+      <h1 id="download-title"><span>KILN</span> <span>StopMotion</span><small class="build-version">v6.0.0</small></h1>
       <div class="download-options">
         <article class="download-option" data-download-os="windows" aria-labelledby="os-windows">
-          <svg class="download-mark" viewBox="0 0 24 24" aria-hidden="true" width="28" height="28" fill="currentColor">
+          <div class="download-head">
+            <div class="package-icon" aria-hidden="true"><svg class="download-mark" viewBox="0 0 24 24" aria-hidden="true" width="28" height="28" fill="currentColor">
             <path d="M1 1h10.3v10.3H1zM12.7 1H23v10.3H12.7zM1 12.7h10.3V23H1zM12.7 12.7H23V23H12.7z"/>
-          </svg>
-          <h2 id="os-windows">Windows x64</h2>
-          <p id="status-windows">6.0.0 · EXE · 267 MiB<br><span data-i18n="downloadUnsigned">Chưa ký số</span></p>
-          <a class="download-primary" href="https://drive.google.com/file/d/1y48xw7_wGi94CkV7nsqPiZnwEMwyD_3B/view?usp=drivesdk" data-download-primary aria-labelledby="windows-action os-windows" aria-describedby="status-windows">
-            <span id="windows-action" data-i18n="downloadAction">Tải phần mềm</span>
-            <span class="download-arrow" aria-hidden="true">↗</span>
-          </a>
+          </svg></div>
+            <div>
+              <h2 id="os-windows">Windows</h2>
+              <p class="system-required" id="system-windows">Windows 10 / 11 · x64 · EXE</p>
+            </div>
+          </div>
+          <p class="download-status" id="status-windows"><span class="build-badge" data-i18n="downloadUnsigned">Chưa ký số</span><span data-i18n="downloadWinNote">Windows có thể cảnh báo khi mở bộ cài.</span></p>
+          <a class="download-primary" href="https://github.com/kilnstopmotion/KILN-Downloads/releases/download/v6.0.0/KILN-StopMotion-6.0.0-Setup-x64.exe" aria-describedby="system-windows status-windows" data-download-primary><span class="action-title"><svg class="dl-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-i18n="downloadWindowsCTA">Tải cho Windows</span></span><span class="file-size">267 MiB</span></a>
+        </article>
+        <article class="download-option" data-download-os="macos-arm64" aria-labelledby="os-apple">
+          <div class="download-head">
+            <div class="package-icon" aria-hidden="true"><svg class="download-mark" viewBox="0 0 24 24" aria-hidden="true" width="28" height="28" fill="currentColor">
+            <path d="M17.05.5c.12 1.4-.55 2.96-1.42 3.95-.91 1.06-2.35 1.88-3.78 1.76-.18-1.39.55-2.95 1.4-3.87C14.15 1.32 15.7.58 17.05.5ZM21 8.34a5.33 5.33 0 0 0-2.56 4.49c.04 3.54 3.07 4.74 3.11 4.75-.02.1-.48 1.68-1.59 3.3-.95 1.36-1.95 2.69-3.49 2.71-1.51.03-2.02-.88-3.78-.88s-2.32.86-3.78.91c-1.49.06-2.66-1.42-3.62-2.79-1.96-2.78-3.48-7.93-1.47-11.4a5.6 5.6 0 0 1 4.74-2.88c1.48-.04 2.9.95 3.79.95.88 0 2.56-1.17 4.34-1.04.74.03 2.86.29 4.31 1.88Z"/>
+          </svg></div>
+            <div>
+              <h2 id="os-apple">Apple Silicon</h2>
+              <p class="system-required" id="system-apple">macOS 15.1+ · DMG</p>
+            </div>
+          </div>
+          <p class="download-status" id="status-apple"><span class="build-badge build-badge-m">arm64</span><span data-i18n="downloadMacHint">Chọn bản này nếu máy Mac dùng chip dòng M.</span></p>
+          <a class="download-primary" href="https://github.com/kilnstopmotion/KILN-Downloads/releases/download/v6.0.0/KILN-StopMotion-6.0.0-macOS-arm64.dmg" aria-describedby="system-apple status-apple"><span class="action-title"><svg class="dl-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-i18n="downloadMacCTA">Tải cho Mac chip M</span></span><span class="file-size">231 MiB</span></a>
         </article>
         <article class="download-option" data-download-os="macos" aria-labelledby="os-macos">
-          <svg class="download-mark" viewBox="0 0 24 24" aria-hidden="true" width="28" height="28" fill="currentColor">
+          <div class="download-head">
+            <div class="package-icon" aria-hidden="true"><svg class="download-mark" viewBox="0 0 24 24" aria-hidden="true" width="28" height="28" fill="currentColor">
             <path d="M17.05.5c.12 1.4-.55 2.96-1.42 3.95-.91 1.06-2.35 1.88-3.78 1.76-.18-1.39.55-2.95 1.4-3.87C14.15 1.32 15.7.58 17.05.5ZM21 8.34a5.33 5.33 0 0 0-2.56 4.49c.04 3.54 3.07 4.74 3.11 4.75-.02.1-.48 1.68-1.59 3.3-.95 1.36-1.95 2.69-3.49 2.71-1.51.03-2.02-.88-3.78-.88s-2.32.86-3.78.91c-1.49.06-2.66-1.42-3.62-2.79-1.96-2.78-3.48-7.93-1.47-11.4a5.6 5.6 0 0 1 4.74-2.88c1.48-.04 2.9.95 3.79.95.88 0 2.56-1.17 4.34-1.04.74.03 2.86.29 4.31 1.88Z"/>
-          </svg>
-          <h2 id="os-macos">macOS Intel</h2>
-          <p id="status-macos">6.0.0 · DMG · macOS 15.1+<br><span class="kiln-intel-vi" lang="vi">Thử nghiệm · Chưa xác minh tương thích Sony</span><span class="kiln-intel-en" lang="en">Experimental · Sony compatibility unverified</span></p>
-          <a class="download-primary" href="https://drive.google.com/file/d/1TbkvcbtQRPerDUNQ6qGYO816enbjB5wJ/view?usp=drivesdk" aria-labelledby="macos-intel-action os-macos" aria-describedby="status-macos"><span id="macos-intel-action" data-i18n="downloadMac">Tải cho macOS</span><span class="download-arrow" aria-hidden="true">↗</span></a>
-        </article>
-        <article class="download-option" data-download-os="android" aria-labelledby="os-android">
-          <svg class="download-mark" viewBox="0 0 24 24" aria-hidden="true" width="28" height="28" fill="currentColor">
-            <path fill-rule="evenodd" d="M1 18.5a11 11.5 0 0 1 22 0ZM7 15a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm10 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/>
-            <path d="m5 4 3 5m11-5-3 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-          </svg>
-          <h2 id="os-android">Android</h2>
-          <p id="status-android">KILN Remote 0.9.3 · APK<br><span data-i18n="downloadAndroidCompanion">Ứng dụng đồng hành · Android 10+</span></p>
-          <a class="download-primary" href="https://drive.google.com/file/d/1yuSBvuecykWwB7QY7lmUvsUHL_TnAZWD/view?usp=drivesdk" aria-labelledby="android-action os-android" aria-describedby="status-android"><span id="android-action" data-i18n="downloadAPK">Tải APK</span><span class="download-arrow" aria-hidden="true">↗</span></a>
+          </svg></div>
+            <div>
+              <h2 id="os-macos">Mac Intel</h2>
+              <p class="system-required" id="system-macos">macOS 15.1+ · x64 · DMG</p>
+            </div>
+          </div>
+          <p class="download-status" id="status-macos"><span class="build-badge" data-i18n="downloadExperimental">Thử nghiệm</span><span data-i18n="downloadSony">Chưa xác minh tương thích với máy ảnh Sony.</span></p>
+          <a class="download-primary" href="https://github.com/kilnstopmotion/KILN-Downloads/releases/download/v6.0.0/KILN-StopMotion-6.0.0-macOS-x64.dmg" aria-describedby="system-macos status-macos"><span class="action-title"><svg class="dl-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-i18n="downloadIntelCTA">Tải cho Mac Intel</span></span><span class="file-size">239 MiB</span></a>
         </article>
       </div>
+      <article class="remote-download" data-download-os="android" aria-labelledby="os-android">
+        <div class="package-icon" aria-hidden="true"><svg class="download-mark" viewBox="0 0 24 24" aria-hidden="true" width="28" height="28" fill="currentColor">
+            <path fill-rule="evenodd" d="M1 18.5a11 11.5 0 0 1 22 0ZM7 15a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm10 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/>
+            <path d="m5 4 3 5m11-5-3 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg></div>
+        <div class="remote-info">
+          <h2 id="os-android">KILN Remote <span class="companion" data-i18n="downloadCompanion">Ứng dụng đồng hành</span></h2>
+          <p id="status-android" class="system-required">Android 10+ · v0.9.3 · APK</p>
+        </div>
+        <a class="download-primary" href="https://github.com/kilnstopmotion/KILN-Downloads/releases/download/v6.0.0/KILN-Remote-0.9.3-Android.apk" aria-describedby="os-android status-android"><span class="action-title"><svg class="dl-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-i18n="downloadRemoteCTA">Tải APK</span></span><span class="file-size">69 MiB</span></a>
+      </article>
     </div>
     <button class="download-film-toggle" type="button" hidden data-download-film-toggle aria-pressed="false">Phát video nền</button>
     <div class="download-frame-note" aria-hidden="true"><span></span> FRAME BY FRAME</div>
@@ -98,7 +116,7 @@
       <summary><span data-i18n="previous">Các phiên bản trước</span><span class="history-chevron" aria-hidden="true">⌄</span></summary>
       <div class="download-history-list" data-download-history><p data-i18n="downloadHistoryEmpty">Chưa có phiên bản trước.</p></div>
     </details>
-    <aside class="download-install-note" aria-labelledby="download-note-title"><h2 id="download-note-title" data-i18n="downloadNoteTitle">Lưu ý khi tải và cài đặt</h2><p data-i18n="downloadNoteIntro">Nếu Windows hoặc phần mềm bảo vệ báo cảnh báo khi mở bộ cài, hãy dừng lại và giữ nguyên các tính năng bảo vệ.</p><ol><li data-i18n="downloadNoteStep1">Dùng liên kết từ website KILN hoặc GitHub Releases chính thức.</li><li data-i18n="downloadNoteStep2">Đối chiếu SHA-256 của tệp tải về với mã bên dưới hoặc trong bản phát hành GitHub tương ứng.</li></ol><ul><li>Windows x64 (6.0.0): <code style="overflow-wrap:anywhere">517a2e14389087fb16341b487bf0bcd45c57952e1e063cc23d5b2e0367c3783f</code></li><li>macOS Intel (6.0.0): <code style="overflow-wrap:anywhere">ff4fa8351c2b28e7fa22fcc3aee09905453131b036a8f422ef8048d49ca69273</code></li><li>KILN Remote (0.9.3): <code style="overflow-wrap:anywhere">ae78abf3cea2646071858d98dc1313350a167fe7b208f9a3854c575210488fee</code></li></ul><p data-i18n="downloadNoteReport">Nếu mã không khớp hoặc cảnh báo vẫn xuất hiện, không chạy bộ cài. Báo lại cho nhóm KILN để kiểm tra.</p></aside>
+    <aside class="download-install-note" aria-labelledby="download-note-title"><h2 id="download-note-title" data-i18n="downloadNoteTitle">Lưu ý khi tải và cài đặt</h2><p data-i18n="downloadMacCheck">Xem loại chip trong menu Apple > Giới thiệu về máy Mac này.</p><p data-i18n="downloadMacNote">Hai bản macOS chưa được ký bằng Apple Developer ID và chưa thử trên máy Mac thật.</p><p data-i18n="downloadNoteIntro">Nếu hệ điều hành hoặc phần mềm bảo vệ hiện cảnh báo khi mở bộ cài, hãy dừng lại và giữ nguyên các tính năng bảo vệ.</p><ol><li data-i18n="downloadNoteStep1">Dùng liên kết từ website KILN hoặc GitHub Releases chính thức.</li><li data-i18n="downloadNoteStep2">Đối chiếu SHA-256 của tệp tải về với mã bên dưới hoặc trong bản phát hành GitHub tương ứng.</li></ol><ul><li>Windows x64 (6.0.0): <code style="overflow-wrap:anywhere">517a2e14389087fb16341b487bf0bcd45c57952e1e063cc23d5b2e0367c3783f</code></li><li>macOS Apple Silicon (6.0.0): <code style="overflow-wrap:anywhere">95bc9f8612e5ce938d0193f6a9406759481bed56c72ceff32fa6a19ae4db2b21</code></li><li>macOS Intel (6.0.0): <code style="overflow-wrap:anywhere">ff4fa8351c2b28e7fa22fcc3aee09905453131b036a8f422ef8048d49ca69273</code></li><li>KILN Remote (0.9.3): <code style="overflow-wrap:anywhere">ae78abf3cea2646071858d98dc1313350a167fe7b208f9a3854c575210488fee</code></li></ul><p data-i18n="downloadNoteReport">Nếu mã không khớp hoặc cảnh báo vẫn xuất hiện, không chạy bộ cài. Báo lại cho nhóm KILN để kiểm tra.</p></aside>
   </section>
 </main>
 <footer class="footer kiln-footer" lang="en">
