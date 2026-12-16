@@ -48,7 +48,7 @@ const I18N={
 };
 
 Object.assign(I18N.vi, {
-  navThanks: "Tri ân", reviewsLocked: "Nhận xét", lockState: "Đã khóa",
+  navThanks: "Tri ân", reviewsTitle: "Một công cụ.", reviewsAccent: "Nhiều góc nhìn.", reviewsLead: "Những lời chia sẻ từ người làm chuyển động.", lockState: "Đã khóa",
   thanksTitle: "Cảm ơn bạn", thanksSub: "đã cùng KILN làm phim.",
   thanksSponsors: "Nhà tài trợ",
   thanksSponsorText: "Cảm ơn các nhà tài trợ đã giúp nhóm có thêm thời gian thử nghiệm và hoàn thiện KILN StopMotion.",
@@ -56,7 +56,7 @@ Object.assign(I18N.vi, {
   thanksCommunityText: "Cảm ơn bạn đã dùng thử, báo lỗi và chia sẻ cách bạn làm phim. Từng góp ý giúp nhóm biết nên sửa gì cho lần quay tiếp theo."
 });
 Object.assign(I18N.en, {
-  navThanks: "Thanks", reviewsLocked: "Reviews", lockState: "Locked",
+  navThanks: "Thanks", reviewsTitle: "One tool.", reviewsAccent: "Many perspectives.", reviewsLead: "A few words from the people behind the motion.", lockState: "Locked",
   thanksTitle: "Thank you", thanksSub: "for making films with KILN.",
   thanksSponsors: "Our sponsors",
   thanksSponsorText: "Your support gives our team more time to test and refine KILN StopMotion. Thank you.",
@@ -337,14 +337,6 @@ function initGSAP(){
 function init(){
   upgradeResponsiveNavigation();
   ensureFeaturedMainNav();
-  document.querySelectorAll(".site-header nav").forEach(nav => {
-    const developer = nav.querySelector('[data-i18n="navDeveloper"]');
-    if (!developer || nav.querySelector('[data-i18n="navThanks"]')) return;
-    const thanks = document.createElement("a");
-    thanks.href = document.body.dataset.page === "home" ? "#tri-an" : "index.html#tri-an";
-    thanks.dataset.i18n = "navThanks";
-    developer.after(thanks);
-  });
   applyI18n();
   syncFeaturedMainNav();
   initNavigation();
