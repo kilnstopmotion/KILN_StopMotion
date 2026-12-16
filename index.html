@@ -1,95 +1,219 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,follow">
-<meta name="theme-color" content="#fff4df">
-<meta name="description" content="KILN StopMotion hẹn gặp lại mọi người vào ngày 19.12.2026.">
-<title>KILN StopMotion · Hẹn gặp 19.12.2026</title>
-<link rel="icon" href="/assets/teaser/logo.webp">
-<style>
-:root{color-scheme:light;--paper:#fff4df;--ink:#382214;--muted:#714e38;--accent:#a03d2c;--line:#ddb98e;--intro:#f7ecda}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
-.shell{width:min(1120px,calc(100% - 48px));margin-inline:auto}
-.bar,.bottom{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.bar{min-height:68px;border-bottom:1px solid var(--line);font-size:.72rem;font-weight:760;letter-spacing:.16em}
-.bar span:last-child{color:var(--accent);text-align:right}
-.stage{display:grid;place-items:center;min-height:max(540px,calc(100svh - 122px));position:relative;isolation:isolate;text-align:center;padding:46px 0 100px}
-.message{position:relative;z-index:1;width:min(100%,700px);pointer-events:none}
-.brand{width:clamp(57px,7vw,78px);height:auto;display:block;margin:0 auto 25px;border-radius:23%}
-h1{margin:0;font-size:clamp(1.65rem,4.15vw,3.5rem);font-weight:750;letter-spacing:-.055em;line-height:1.12;text-wrap:balance}
-.when{margin:11px 0 0;display:flex;justify-content:center;align-items:baseline;gap:clamp(6px,1vw,14px);color:var(--muted);font-size:clamp(.78rem,1.65vw,1.13rem);white-space:nowrap}
-.date{color:var(--accent);font-weight:820;font-size:clamp(2.21rem,7.6vw,6.55rem);letter-spacing:-.077em;font-variant-numeric:tabular-nums;line-height:1.05}
-.english{margin:17px 0 0;color:var(--muted);font-size:clamp(.76rem,1.6vw,1rem)}
-.toast{margin:19px 0 0;min-height:1.5em;color:var(--accent);font-size:.82rem;font-weight:680}
-.chibi{position:absolute;bottom:12%;width:clamp(90px,16vw,183px);border:0;padding:0;background:transparent;cursor:pointer}
-.chibi:first-child{left:0;--rot:-8deg}.chibi:last-child{right:0;--rot:8deg}
-.chibi img{display:block;width:100%;height:auto;transform:rotate(var(--rot));transition:transform .28s cubic-bezier(.2,.8,.2,1.25);pointer-events:none}
-.chibi:hover img,.chibi:focus-visible img{transform:translateY(-8px) rotate(0) scale(1.04)}
-.chibi.pop img{animation:boop .4s ease-out}
-.bottom{min-height:54px;border-top:1px solid var(--line);font-size:.73rem;color:var(--muted)}
-.replay,.skip{border:1px solid var(--line);border-radius:999px;background:var(--paper);cursor:pointer;font-weight:650}
-.replay{font-size:.73rem;padding:6px 12px}.replay:hover,.skip:hover{border-color:var(--accent)}
-dialog.intro{border:0;padding:0;margin:0;background:var(--intro);color:var(--ink);width:100%;height:100%;max-width:none;max-height:none;overflow:hidden}
-dialog.intro[open]{display:grid;place-items:center}
-dialog.intro::backdrop{background:var(--intro)}
-.intro video{width:100%;height:100%;min-height:0;object-fit:contain;display:block}
-.skip{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));right:max(18px,env(safe-area-inset-right));z-index:2;font-size:.82rem;padding:8px 14px}
-html.intro-open{overflow:hidden}
-body.intro-done .message{animation:reveal .45s cubic-bezier(.2,.8,.3,1) both}
-@keyframes reveal{from{opacity:.15;transform:translateY(7px)}to{opacity:1;transform:none}}
-@keyframes boop{0%,100%{transform:rotate(var(--rot))}45%{transform:translateY(-10px) scale(1.08) rotate(0)}}
-@media(max-width:720px){.shell{width:calc(100% - 34px)}.stage{min-height:max(510px,calc(100svh - 104px));padding:25px 0 90px}.bar{min-height:56px}.bottom{min-height:48px}.brand{margin-bottom:20px}.chibi{bottom:4%;width:clamp(81px,21vw,127px)}.chibi:first-child{left:5%}.chibi:last-child{right:5%}}
-@media(max-width:360px){.shell{width:calc(100% - 26px)}.date{font-size:2rem}.when{gap:5px}.bar{font-size:.63rem}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+  <script>if(location.hash === "#download") location.replace("download.html" + location.search);</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f2efe7" />
+  <meta name="description" content="KILN StopMotion — phần mềm sản xuất stop-motion được phát triển bởi KILN." />
+  <title>KILN StopMotion</title>
+  <link rel="icon" type="image/webp" href="assets/images/app/logo.webp" />
+  <link rel="stylesheet" href="styles.css?v=20261006-brand" />
+  <link rel="stylesheet" href="showcase.css?v=20260927-blue-intro" />
+  <link rel="stylesheet" href="motion.css?v=20260916-film" />
+  <link rel="stylesheet" href="reviews.css?v=20261007-3d" />
+  <script src="reviews.js?v=20261007-3d" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="app.js?v=kiln-frame-lab-1" defer></script>
+  <script src="showcase.js?v=kiln-frame-lab-1" defer></script>
+  <script src="js/motion/motion-core.js?v=kiln-frame-lab-1" defer></script>
+  <script src="scroll-studio.js?v=kiln-frame-lab-2" defer></script>
+  <script src="lac-scrub.js?v=kiln-frame-lab-2" defer></script>
+  <script src="shot-planner.js?v=kiln-frame-lab-2" defer></script>
+  <script src="js/motion/motion-home.js?v=kiln-frame-lab-2" defer></script>
+  <link rel="stylesheet" href="support.css?v=20261005-credit">
+  <script src="support.js?v=kiln-frame-lab-1" defer></script>
+  <link rel="stylesheet" href="responsive.css?v=20261007-lang-refresh">
+  <link rel="stylesheet" href="site-fonts.css?v=kiln-frame-lab-1">
+  <link rel="stylesheet" href="site-redesign.css?v=kiln-frame-lab-2">
+  <link rel="stylesheet" href="site-folders.css?v=kiln-frame-lab-1">
+  <link rel="stylesheet" href="site-pixel-cursor.css?v=kiln-frame-lab-2">
+  <link rel="stylesheet" href="scroll-studio.css?v=kiln-frame-lab-2">
+  <link rel="stylesheet" href="lac-scrub.css?v=kiln-frame-lab-2">
+  <link rel="stylesheet" href="shot-planner.css?v=kiln-frame-lab-2">
 </head>
-<body>
-<header class="shell bar"><span>KILN STOPMOTION</span><span>HẸN NGÀY RA MẮT</span></header>
-<main class="shell stage" aria-labelledby="hello">
-<button class="chibi" type="button" aria-label="Chào bé chibi bên trái"><img src="/assets/teaser/chibi-0.webp" width="440" height="440" alt=""></button>
-<section class="message">
-<img class="brand" src="/assets/teaser/logo.webp" width="128" height="128" alt="KILN StopMotion">
-<h1 id="hello" tabindex="-1">Hẹn gặp lại mọi người</h1>
-<p class="when">vào ngày <time class="date" datetime="2026-12-19">19.12.2026</time> nhé!</p>
-<p class="english" lang="en">See you on December 19, 2026!</p>
-<p class="toast" id="greeting" role="status"></p>
-</section>
-<button class="chibi" type="button" aria-label="Chào bé chibi bên phải"><img src="/assets/teaser/chibi-3.webp" width="440" height="440" alt=""></button>
-</main>
-<footer class="shell bottom"><span>KILN StopMotion</span><button type="button" class="replay" hidden>Xem lại intro</button></footer>
-<dialog class="intro" aria-label="Video giới thiệu KILN">
-<video muted playsinline preload="none" aria-hidden="true"></video>
-<button type="button" class="skip">Bỏ qua intro</button>
-</dialog>
-<script>
-(()=>{'use strict';
-const intro=document.querySelector('.intro'),video=intro.querySelector('video'),skip=intro.querySelector('.skip'),replay=document.querySelector('.replay'),title=document.querySelector('#hello');
-const key='kiln-intro-20261219-v2',reduce=matchMedia('(prefers-reduced-motion: reduce)');let limit,activatedByReplay=false;
-function finish(){if(intro.open)intro.close()}
-intro.addEventListener('close',()=>{clearTimeout(limit);video.pause();document.documentElement.classList.remove('intro-open');document.body.classList.add('intro-done');if(activatedByReplay)replay.focus();else if(document.activeElement===document.body)title.focus({preventScroll:true})});
-video.addEventListener('ended',finish);video.addEventListener('error',finish);
-skip.addEventListener('click',finish);
-function show(manual=false){
- if(intro.open||!intro.showModal)return;
- activatedByReplay=manual;
- try{intro.showModal()}catch{return}
- document.documentElement.classList.add('intro-open');
- try{sessionStorage.setItem(key,'1')}catch{}
- if(!video.getAttribute('src'))video.src='/assets/teaser/logo-intro.mp4';else video.currentTime=0;
- video.muted=true;limit=setTimeout(finish,3300);
- const p=video.play();if(p?.catch)p.catch(finish);
-}
-if(intro.showModal){
- replay.hidden=false;replay.addEventListener('click',()=>show(true));
- let seen=false;try{seen=sessionStorage.getItem(key)==='1'}catch{}
- if(!seen&&!reduce.matches)show();
-}
-const messages=[['Xin chào! Hẹn gặp bạn ở buổi chiếu nha.','Chụp xong một khung nữa rồi nè!'],['Gửi bạn một trái tim giấy ♡','Hí hí, bạn tìm ra mình rồi!']];
-document.querySelectorAll('.chibi').forEach((b,i)=>{let n=0;b.addEventListener('click',()=>{document.querySelector('#greeting').textContent=messages[i][n++%2];b.classList.remove('pop');requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('pop')))})});
-})();
-</script>
+<body data-page="home">
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <div class="cursor-frame" aria-hidden="true"><span>FRAME</span><b>001</b></div>
+
+  <header class="site-header showcase-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="KILN StopMotion — Home"><img src="assets/images/app/logo.webp" alt="KILN StopMotion" width="36" height="36"></a>
+      <div class="nav-actions">
+        <a class="nav-cta" href="download.html"><span data-i18n="navDownload">Tải xuống</span><span class="arrow" aria-hidden="true">↓</span></a>
+        <details class="site-menu">
+          <summary class="menu-toggle" aria-controls="site-navigation"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="visually-hidden" data-i18n="navMenu">Menu website</span></summary>
+          <nav class="nav-links" id="site-navigation" aria-label="Menu website">
+            <a href="product.html" data-i18n="navProduct">Phần mềm</a><a href="features.html" data-i18n="navFeatures">Tính năng</a>
+            <a href="featured.html" data-i18n="navFeatured" data-featured-main-nav>Tác phẩm tiêu biểu</a>
+            <a href="developer.html" data-i18n="navDeveloper">Nhà phát triển</a>
+            <a href="donate.html" data-i18n="navSupport">Ủng hộ</a>
+            <div class="menu-language"><span data-i18n="navLanguage">Ngôn ngữ</span><div class="lang-switch"><button type="button" data-lang="vi" lang="vi" aria-label="Tiếng Việt">VI</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div></div>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="showcase-intro" data-showcase-intro aria-label="KILN StopMotion introduction">
+      <div class="showcase-stage">
+        <div class="showcase-topline" aria-hidden="true">
+          <span>KILN / FRAME-BY-FRAME STUDY</span>
+          <span>A LITTLE MOTION. A NEW WORLD.</span>
+          <span class="showcase-frame-readout">FRAME <b data-showcase-frame>001</b></span>
+        </div>
+
+        <div class="showcase-finale">
+          <p class="showcase-finale-pre" data-showcase-key="finalePre">Xin hân hạnh giới thiệu</p>
+          <div class="showcase-logo-wrap"><img src="assets/images/app/logo.webp" alt="KILN StopMotion logo" /></div>
+          <h1><span class="intro-title-line">KILN</span><span class="intro-title-line showcase-em">StopMotion</span></h1>
+          <p class="showcase-positioning" data-showcase-key="finaleCopy">Phần mềm giúp bạn chụp, xem trước và quản lý từng khung hình một cách dễ dàng và trực quan nhất.</p>
+          <p class="showcase-philosophy">Keep your Identity. Liberate your Nature.</p>
+          <div class="showcase-final-actions">
+            <a class="btn btn-primary magnetic" href="product.html"><span data-showcase-key="explore">Khám phá phần mềm</span><span class="arrow">→</span></a>
+            <a class="btn btn-secondary magnetic" href="download.html"><span data-showcase-key="download">Tải xuống</span><span class="arrow">↓</span></a>
+          </div>
+        </div>
+
+        <div class="intro-color-field" aria-hidden="true"><div class="intro-ribbon"></div><div class="intro-ribbon intro-ribbon-secondary"></div></div><div class="intro-halo" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="lac-shot" id="lac-shot" aria-labelledby="lac-title" data-lac-scrub
+      data-count="48" data-columns="8" data-rows="6" data-fps="12"
+      data-atlas="assets/images/featured/lac-scroll-atlas.webp">
+      <div class="lac-stage">
+        <div class="lac-layout">
+          <div class="lac-caption">
+            <p class="lac-format"><span lang="en">Stop motion</span><span data-lac-rate>12 FPS</span></p>
+            <h2 id="lac-title" lang="vi">Lạc</h2>
+            <p class="lac-hint" id="lac-hint" hidden>Cuộn xuống để xem, cuộn lên để tua ngược.</p>
+            <div class="lac-readout" aria-hidden="true" hidden>
+              <span data-lac-label>Khung hình</span>
+              <span><b data-lac-count>01</b><span class="lac-divide">/</span><span data-lac-total>48</span></span>
+            </div>
+          </div>
+          <div class="lac-player">
+            <div class="lac-screen">
+              <img src="assets/images/featured/lac-scroll-poster.webp" loading="lazy" decoding="async"
+                alt="Cận cảnh nhân vật tóc đỏ trong phim stop motion Lạc." width="960" height="540">
+              <canvas class="lac-cell" aria-hidden="true" hidden></canvas>
+            </div>
+            <div class="lac-transport" hidden>
+              <button data-lac-prev type="button" aria-label="Khung hình trước">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v10M16 5l-8 5 8 5z"/></svg>
+              </button>
+              <div class="lac-strip">
+                <canvas width="1152" height="72" aria-hidden="true"></canvas>
+                <span class="lac-playhead" aria-hidden="true"></span>
+                <input aria-label="Chọn khung hình trong phim Lạc" aria-describedby="lac-hint" type="range" min="1" max="48" value="1" step="1">
+              </div>
+              <button data-lac-next type="button" aria-label="Khung hình tiếp theo">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5v10M4 5l8 5-8 5z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div id="shot-planner"></div>
+    <section id="trailer" class="cinema-section" aria-labelledby="trailer-title">
+      <div class="container">
+        <h2 class="cinema-title" id="trailer-title" lang="en" style="text-transform:none">coming soon</h2>
+        <video id="teaser-video" controls playsinline preload="none" poster="assets/videos/kiln-trailer-poster.jpg" aria-labelledby="trailer-title" style="display:block;width:100%;aspect-ratio:16/9;background:#111" src="assets/videos/KILN_v2_MAIN_16_9_web.mp4"></video>
+      </div>
+    </section>
+
+    <section class="cinema-section preview-chapter" aria-labelledby="preview-title" data-palette="blue">
+      <div class="container"><span class="cinema-kicker">SOFTWARE / FRAME SEQUENCE</span><h2 class="cinema-title" id="preview-title" data-motion-key="previewTitle">Từ frame đến chuyển động.</h2><p class="cinema-lead" data-motion-key="previewCopy">Những công cụ quan trọng xuất hiện cùng nhau trong một không gian làm việc.</p>
+        <div class="preview-stage" aria-label="KILN StopMotion software preview">
+          <figure class="preview-panel"><img src="assets/images/app/product-frame-1.webp" alt="KILN StopMotion — software frame 1" loading="lazy"><figcaption>01 / CAPTURE</figcaption></figure>
+          <figure class="preview-panel"><img src="assets/images/app/product-frame-2.webp" alt="KILN StopMotion — software frame 2" loading="lazy"><figcaption>02 / TIMELINE</figcaption></figure>
+          <figure class="preview-panel"><img src="assets/images/app/product-frame-3.webp" alt="KILN StopMotion — software frame 3" loading="lazy"><figcaption>03 / REVIEW</figcaption></figure>
+          <figure class="preview-panel"><img src="assets/images/app/product-frame-4.webp" alt="KILN StopMotion — software frame 4" loading="lazy"><figcaption>04 / MOTION</figcaption></figure>
+        </div><a class="cinema-link" href="product.html" data-motion-key="previewLink">Khám phá phần mềm →</a>
+      </div>
+    </section>
+
+    <section class="cinema-section sequence-chapter" aria-labelledby="sequence-title" data-palette="dark">
+      <div class="container"><span class="cinema-kicker">FRAME / WORKFLOW</span><h2 class="cinema-title" id="sequence-title" data-motion-key="sequenceTitle">Một nhịp làm việc xuyên suốt.</h2><p class="cinema-lead" data-motion-key="sequenceCopy">Organize → Capture → Animate → Review/Edit → Export.</p>
+        <div class="sequence-stage"><div class="sequence-visual" aria-hidden="true">
+            <div class="sequence-film-band sequence-film-band--top" data-sequence-film><div class="sequence-film-run"></div></div>
+            <div class="sequence-frame-window">
+              <div class="sequence-media"></div><div class="sequence-reticle"></div><div class="sequence-frame-flash"></div>
+              <span class="sequence-count">01 / 05</span><strong class="sequence-current">ORGANIZE</strong><span class="sequence-film">FRAME BY FRAME / KILN</span>
+            </div>
+            <div class="sequence-film-band sequence-film-band--bottom" data-sequence-film><div class="sequence-film-run"></div></div>
+          </div>
+          <ol class="sequence-steps"><li><span>01 / ORGANIZE</span><h3>Organize</h3><p data-motion-key="organizeCopy">Chuẩn bị project, sắp xếp shot, take và thư mục ảnh.</p></li><li><span>02 / CAPTURE</span><h3>Capture</h3><p data-motion-key="captureCopy">Kết nối camera và chụp từng khung hình vào timeline.</p></li><li><span>03 / ANIMATE</span><h3>Animate</h3><p data-motion-key="animateCopy">Kiểm soát timing và spacing từng frame.</p></li><li><span>04 / REVIEW/EDIT</span><h3>Review/Edit</h3><p data-motion-key="reviewCopy">Xem lại chuyển động, kiểm tra continuity và chỉnh sửa frame.</p></li><li><span>05 / EXPORT</span><h3>Export</h3><p data-motion-key="exportCopy">Có thể Xuất định dạng Video hoặc chuỗi ảnh JPG&amp;RAW</p></li></ol>
+        </div>
+        <figure class="folder-stage" data-folder-stage aria-hidden="true">
+          <svg class="folder-tracks" viewBox="0 0 900 260" preserveAspectRatio="none">
+            <path pathLength="1" d="M165 118H311Q333 118 333 140V154H450"/>
+            <path pathLength="1" d="M450 154H610Q631 154 631 176V191H735"/>
+          </svg>
+          <div class="folder-prop"><img loading="lazy" decoding="async" src="assets/images/brand/production.webp" alt="" width="240" height="240"><span>Production</span></div>
+          <div class="folder-prop"><img loading="lazy" decoding="async" src="assets/images/brand/scene.webp" alt="" width="240" height="240"><span>Scene</span></div>
+          <div class="folder-prop"><img loading="lazy" decoding="async" src="assets/images/brand/take.webp" alt="" width="240" height="240"><span>Take</span></div>
+        </figure>
+        <a class="cinema-link" href="product.html#workflow" data-motion-key="workflowLink">Xem toàn bộ workflow →</a>
+      </div>
+    </section>
+
+    <section class="reviews-section" id="reviews" aria-labelledby="reviews-title">
+      <div class="container reviews-heading">
+        <span class="reviews-kicker">COMMUNITY / FRAME BY FRAME</span>
+        <h2 id="reviews-title" data-review-copy="title">Một công cụ.<br><em>Nhiều góc nhìn.</em></h2>
+        <p data-review-copy="lead">Những lời chia sẻ từ người làm chuyển động.</p>
+        <span class="reviews-sample" data-review-copy="sample">BẢN MẪU · 5 hồ sơ và nhận xét minh họa, chưa phải đánh giá thực tế.</span>
+      </div>
+      <div class="reviews-carousel" role="region" aria-roledescription="carousel" aria-label="Review của người dùng">
+        <div class="reviews-stage" tabindex="0" aria-label="Dùng phím mũi tên trái hoặc phải để chọn review"></div>
+        <div class="reviews-controls">
+          <button class="reviews-arrow" type="button" data-review-prev aria-label="Review trước">←</button>
+          <div class="reviews-pagination" aria-label="Chọn review"></div>
+          <button class="reviews-arrow" type="button" data-review-next aria-label="Review tiếp theo">→</button>
+        </div>
+        <p class="reviews-hint" data-review-copy="hint">Kéo hoặc vuốt để khám phá · Chọn một góc nhìn</p>
+        <p class="reviews-status" aria-live="polite" aria-atomic="true"></p>
+      </div>
+      <noscript><p class="container">Bật JavaScript để xem 5 review mẫu và sử dụng thao tác vuốt.</p></noscript>
+    </section>
+
+<section class="section kiln-section">
+      <div class="container story-grid">
+        <div class="motion-reveal">
+          <span class="eyebrow no-line">DEVELOPED BY</span>
+          <h2>KILN</h2>
+          <p class="lead" style="font-size:19px" data-i18n="kilnCopy">KILN là nhóm phát triển đứng sau KILN StopMotion. Phần mềm được xây từ trải nghiệm stop-motion, làm phim và mỹ thuật số thực tế thay vì từ một mẫu productivity chung chung.</p>
+          <div class="hero-actions"><a class="btn btn-secondary magnetic" href="developer.html"><span data-i18n="navDeveloper">Nhà phát triển</span><span class="arrow">→</span></a></div>
+        </div>
+        <div class="image-slot motion-mask team-photo-slot" data-tilt style="overflow:hidden;background:#11120f;border-style:solid"><img src="assets/images/team/hinhteam.webp" width="1000" height="792" alt="Ảnh nhóm KILN" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block"><span style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.52));pointer-events:none"></span><div style="position:absolute;left:20px;right:20px;bottom:18px;z-index:2;display:flex;justify-content:space-between;gap:16px;color:#f8f5ed;font:10px var(--mono);letter-spacing:.12em"><strong>KILN / TEAM</strong><span>FRAME K001</span></div><span class="image-cross x1"></span><span class="image-cross x2"></span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer kiln-footer" lang="en">
+    <aside class="support-bar" aria-label="Support KILN"><div class="container support-bar-inner">
+      <p>Support software development:</p>
+      <a class="support-button support-cta" href="donate.html">
+        <span class="support-label">SUPPORT KILN</span><span class="support-arrow" aria-hidden="true">↗</span>
+        <span class="support-stars" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i></span>
+      </a>
+    </div></aside>
+    <div class="footer-signoff"><div class="container footer-signoff-inner">
+      <p class="footer-slogan">Keep your Identity. Liberate your Nature</p>
+      <div class="footer-attribution">
+        <p class="footer-credits">Developed by Trieu Phi · Artwork by Nguyn &amp; Nho &amp; Linh <span class="footer-credit-motion">· Motion by dkhoa</span></p>
+        <p class="footer-copyright">© 2026 KILN. All rights reserved.</p>
+      </div>
+    </div></div>
+  </footer>
+  <script src="site-redesign.js?v=kiln-frame-lab-2" defer></script>
+  <script src="site-folders.js?v=kiln-frame-lab-1" defer></script>
 </body>
 </html>
+
+

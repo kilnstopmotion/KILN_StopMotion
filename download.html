@@ -1,95 +1,120 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,follow">
-<meta name="theme-color" content="#fff4df">
-<meta name="description" content="KILN StopMotion hẹn gặp lại mọi người vào ngày 19.12.2026.">
-<title>KILN StopMotion · Hẹn gặp 19.12.2026</title>
-<link rel="icon" href="/assets/teaser/logo.webp">
-<style>
-:root{color-scheme:light;--paper:#fff4df;--ink:#382214;--muted:#714e38;--accent:#a03d2c;--line:#ddb98e;--intro:#f7ecda}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
-.shell{width:min(1120px,calc(100% - 48px));margin-inline:auto}
-.bar,.bottom{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.bar{min-height:68px;border-bottom:1px solid var(--line);font-size:.72rem;font-weight:760;letter-spacing:.16em}
-.bar span:last-child{color:var(--accent);text-align:right}
-.stage{display:grid;place-items:center;min-height:max(540px,calc(100svh - 122px));position:relative;isolation:isolate;text-align:center;padding:46px 0 100px}
-.message{position:relative;z-index:1;width:min(100%,700px);pointer-events:none}
-.brand{width:clamp(57px,7vw,78px);height:auto;display:block;margin:0 auto 25px;border-radius:23%}
-h1{margin:0;font-size:clamp(1.65rem,4.15vw,3.5rem);font-weight:750;letter-spacing:-.055em;line-height:1.12;text-wrap:balance}
-.when{margin:11px 0 0;display:flex;justify-content:center;align-items:baseline;gap:clamp(6px,1vw,14px);color:var(--muted);font-size:clamp(.78rem,1.65vw,1.13rem);white-space:nowrap}
-.date{color:var(--accent);font-weight:820;font-size:clamp(2.21rem,7.6vw,6.55rem);letter-spacing:-.077em;font-variant-numeric:tabular-nums;line-height:1.05}
-.english{margin:17px 0 0;color:var(--muted);font-size:clamp(.76rem,1.6vw,1rem)}
-.toast{margin:19px 0 0;min-height:1.5em;color:var(--accent);font-size:.82rem;font-weight:680}
-.chibi{position:absolute;bottom:12%;width:clamp(90px,16vw,183px);border:0;padding:0;background:transparent;cursor:pointer}
-.chibi:first-child{left:0;--rot:-8deg}.chibi:last-child{right:0;--rot:8deg}
-.chibi img{display:block;width:100%;height:auto;transform:rotate(var(--rot));transition:transform .28s cubic-bezier(.2,.8,.2,1.25);pointer-events:none}
-.chibi:hover img,.chibi:focus-visible img{transform:translateY(-8px) rotate(0) scale(1.04)}
-.chibi.pop img{animation:boop .4s ease-out}
-.bottom{min-height:54px;border-top:1px solid var(--line);font-size:.73rem;color:var(--muted)}
-.replay,.skip{border:1px solid var(--line);border-radius:999px;background:var(--paper);cursor:pointer;font-weight:650}
-.replay{font-size:.73rem;padding:6px 12px}.replay:hover,.skip:hover{border-color:var(--accent)}
-dialog.intro{border:0;padding:0;margin:0;background:var(--intro);color:var(--ink);width:100%;height:100%;max-width:none;max-height:none;overflow:hidden}
-dialog.intro[open]{display:grid;place-items:center}
-dialog.intro::backdrop{background:var(--intro)}
-.intro video{width:100%;height:100%;min-height:0;object-fit:contain;display:block}
-.skip{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));right:max(18px,env(safe-area-inset-right));z-index:2;font-size:.82rem;padding:8px 14px}
-html.intro-open{overflow:hidden}
-body.intro-done .message{animation:reveal .45s cubic-bezier(.2,.8,.3,1) both}
-@keyframes reveal{from{opacity:.15;transform:translateY(7px)}to{opacity:1;transform:none}}
-@keyframes boop{0%,100%{transform:rotate(var(--rot))}45%{transform:translateY(-10px) scale(1.08) rotate(0)}}
-@media(max-width:720px){.shell{width:calc(100% - 34px)}.stage{min-height:max(510px,calc(100svh - 104px));padding:25px 0 90px}.bar{min-height:56px}.bottom{min-height:48px}.brand{margin-bottom:20px}.chibi{bottom:4%;width:clamp(81px,21vw,127px)}.chibi:first-child{left:5%}.chibi:last-child{right:5%}}
-@media(max-width:360px){.shell{width:calc(100% - 26px)}.date{font-size:2rem}.when{gap:5px}.bar{font-size:.63rem}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tải KILN StopMotion</title>
+  <meta name="description" content="Tải KILN StopMotion cho Windows và ứng dụng đồng hành KILN Remote cho Android.">
+  <link rel="icon" href="assets/images/app/logo.webp">
+  <link rel="stylesheet" href="styles.css?v=20261006-brand">
+  <link rel="stylesheet" href="support.css?v=20261005-credit">
+  <link rel="stylesheet" href="download.css?v=20261007-install-note">
+  <script src="app.js?v=kiln-frame-lab-1" defer></script>
+  <script src="support.js?v=kiln-frame-lab-1" defer></script>
+  <script src="download.js?v=kiln-downloads-20261216" defer></script>
+  <link rel="stylesheet" href="responsive.css?v=20261007-lang-refresh">
+  <link rel="stylesheet" href="site-fonts.css?v=kiln-frame-lab-1">
+  <link rel="stylesheet" href="site-redesign.css?v=kiln-frame-lab-1">
+  <link rel="stylesheet" href="site-pixel-cursor.css?v=kiln-frame-lab-2">
+  <link rel="stylesheet" href="download-platforms.css?v=kiln-platforms-2">
 </head>
-<body>
-<header class="shell bar"><span>KILN STOPMOTION</span><span>HẸN NGÀY RA MẮT</span></header>
-<main class="shell stage" aria-labelledby="hello">
-<button class="chibi" type="button" aria-label="Chào bé chibi bên trái"><img src="/assets/teaser/chibi-0.webp" width="440" height="440" alt=""></button>
-<section class="message">
-<img class="brand" src="/assets/teaser/logo.webp" width="128" height="128" alt="KILN StopMotion">
-<h1 id="hello" tabindex="-1">Hẹn gặp lại mọi người</h1>
-<p class="when">vào ngày <time class="date" datetime="2026-12-19">19.12.2026</time> nhé!</p>
-<p class="english" lang="en">See you on December 19, 2026!</p>
-<p class="toast" id="greeting" role="status"></p>
-</section>
-<button class="chibi" type="button" aria-label="Chào bé chibi bên phải"><img src="/assets/teaser/chibi-3.webp" width="440" height="440" alt=""></button>
+<body data-page="download">
+<header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="KILN StopMotion — Home"><img src="assets/images/app/logo.webp" alt="KILN StopMotion" width="36" height="36"><span class="brand-name">KILN StopMotion</span></a>
+      <nav class="nav-links desktop-nav" aria-label="Main navigation">
+        <a href="product.html" data-i18n="navProduct">Phần mềm</a><a href="features.html" data-i18n="navFeatures">Tính năng</a>
+        <a href="featured.html" data-i18n="navFeatured" data-featured-main-nav>Tác phẩm tiêu biểu</a>
+        <a href="developer.html" data-i18n="navDeveloper">Nhà phát triển</a>
+        <div class="lang-switch" aria-label="Language">
+          <button type="button" data-lang="vi" lang="vi" aria-label="Tiếng Việt">VI</button>
+          <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+        </div>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-cta" href="download.html" aria-current="page"><span data-i18n="navDownload">Tải xuống</span><span class="arrow" aria-hidden="true">↓</span></a>
+        <details class="site-menu">
+          <summary class="menu-toggle" aria-controls="site-navigation"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="visually-hidden" data-i18n="navMenu">Menu website</span></summary>
+          <nav class="nav-links" id="site-navigation" aria-label="Menu website">
+            <a href="product.html" data-i18n="navProduct">Phần mềm</a><a href="features.html" data-i18n="navFeatures">Tính năng</a>
+            <a href="featured.html" data-i18n="navFeatured" data-featured-main-nav>Tác phẩm tiêu biểu</a>
+            <a href="developer.html" data-i18n="navDeveloper">Nhà phát triển</a>
+            <a href="donate.html" data-i18n="navSupport">Ủng hộ</a>
+            <div class="menu-language"><span data-i18n="navLanguage">Ngôn ngữ</span><div class="lang-switch"><button type="button" data-lang="vi" lang="vi" aria-label="Tiếng Việt">VI</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div></div>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+<main>
+  <section class="download-hero" aria-labelledby="download-title">
+    <div class="download-backdrop" aria-hidden="true">
+      <img class="download-still" src="assets/videos/download-1005-poster.jpg" alt="" fetchpriority="high">
+      <video class="download-film" data-video-src="assets/videos/download-1005.mp4" poster="assets/videos/download-1005-poster.jpg" muted loop playsinline preload="none" tabindex="-1"></video>
+    </div>
+    <div class="download-content">
+      <p class="download-eyebrow"><span class="download-index">01 /</span> <span data-i18n="navDownload">Tải xuống</span></p>
+      <h1 id="download-title"><span>KILN</span> <span>StopMotion</span></h1>
+      <p class="download-tagline" lang="en">Keep Your Identiy. Find your Nature</p>
+      <div class="download-options">
+        <article class="download-option" data-download-os="windows" aria-labelledby="os-windows">
+          <svg class="download-mark" viewBox="0 0 24 24" aria-hidden="true" width="28" height="28" fill="currentColor">
+            <path d="M1 1h10.3v10.3H1zM12.7 1H23v10.3H12.7zM1 12.7h10.3V23H1zM12.7 12.7H23V23H12.7z"/>
+          </svg>
+          <h2 id="os-windows">Windows x64</h2>
+          <p id="status-windows">6.0.0 · EXE · 267 MiB<br><span data-i18n="downloadUnsigned">Chưa ký số</span></p>
+          <a class="download-primary" href="https://drive.google.com/file/d/1y48xw7_wGi94CkV7nsqPiZnwEMwyD_3B/view?usp=drivesdk" data-download-primary aria-labelledby="windows-action os-windows" aria-describedby="status-windows">
+            <span id="windows-action" data-i18n="downloadAction">Tải phần mềm</span>
+            <span class="download-arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+        <article class="download-option" data-download-os="macos" aria-labelledby="os-macos">
+          <svg class="download-mark" viewBox="0 0 24 24" aria-hidden="true" width="28" height="28" fill="currentColor">
+            <path d="M17.05.5c.12 1.4-.55 2.96-1.42 3.95-.91 1.06-2.35 1.88-3.78 1.76-.18-1.39.55-2.95 1.4-3.87C14.15 1.32 15.7.58 17.05.5ZM21 8.34a5.33 5.33 0 0 0-2.56 4.49c.04 3.54 3.07 4.74 3.11 4.75-.02.1-.48 1.68-1.59 3.3-.95 1.36-1.95 2.69-3.49 2.71-1.51.03-2.02-.88-3.78-.88s-2.32.86-3.78.91c-1.49.06-2.66-1.42-3.62-2.79-1.96-2.78-3.48-7.93-1.47-11.4a5.6 5.6 0 0 1 4.74-2.88c1.48-.04 2.9.95 3.79.95.88 0 2.56-1.17 4.34-1.04.74.03 2.86.29 4.31 1.88Z"/>
+          </svg>
+          <h2 id="os-macos">macOS</h2>
+          <p id="status-macos" data-i18n="noDownloadLink">Chưa có liên kết tải</p>
+          <button type="button" disabled aria-describedby="status-macos"><span data-i18n="downloadMac">Tải cho macOS</span></button>
+        </article>
+        <article class="download-option" data-download-os="android" aria-labelledby="os-android">
+          <svg class="download-mark" viewBox="0 0 24 24" aria-hidden="true" width="28" height="28" fill="currentColor">
+            <path fill-rule="evenodd" d="M1 18.5a11 11.5 0 0 1 22 0ZM7 15a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm10 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/>
+            <path d="m5 4 3 5m11-5-3 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          <h2 id="os-android">Android</h2>
+          <p id="status-android">KILN Remote 0.9.3 · APK<br><span data-i18n="downloadAndroidCompanion">Ứng dụng đồng hành · Android 10+</span></p>
+          <a class="download-primary" href="https://drive.google.com/file/d/1yuSBvuecykWwB7QY7lmUvsUHL_TnAZWD/view?usp=drivesdk" aria-labelledby="android-action os-android" aria-describedby="status-android"><span id="android-action" data-i18n="downloadAPK">Tải APK</span><span class="download-arrow" aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </div>
+    <button class="download-film-toggle" type="button" hidden data-download-film-toggle aria-pressed="false">Phát video nền</button>
+    <div class="download-frame-note" aria-hidden="true"><span></span> FRAME BY FRAME</div>
+  </section>
+  <section class="download-history" aria-label="Download archive">
+    <details>
+      <summary><span data-i18n="previous">Các phiên bản trước</span><span class="history-chevron" aria-hidden="true">⌄</span></summary>
+      <div class="download-history-list" data-download-history><p data-i18n="downloadHistoryEmpty">Chưa có phiên bản trước.</p></div>
+    </details>
+    <aside class="download-install-note" aria-labelledby="download-note-title"><h2 id="download-note-title" data-i18n="downloadNoteTitle">Lưu ý khi tải và cài đặt</h2><p data-i18n="downloadNoteIntro">Nếu Windows hoặc phần mềm bảo vệ báo cảnh báo khi mở bộ cài, hãy dừng lại và giữ nguyên các tính năng bảo vệ.</p><ol><li data-i18n="downloadNoteStep1">Dùng liên kết từ website KILN hoặc GitHub Releases chính thức.</li><li data-i18n="downloadNoteStep2">Đối chiếu SHA-256 của tệp tải về với mã bên dưới hoặc trong bản phát hành GitHub tương ứng.</li></ol><ul><li>Windows x64 (6.0.0): <code style="overflow-wrap:anywhere">517a2e14389087fb16341b487bf0bcd45c57952e1e063cc23d5b2e0367c3783f</code></li><li>KILN Remote (0.9.3): <code style="overflow-wrap:anywhere">ae78abf3cea2646071858d98dc1313350a167fe7b208f9a3854c575210488fee</code></li></ul><p data-i18n="downloadNoteReport">Nếu mã không khớp hoặc cảnh báo vẫn xuất hiện, không chạy bộ cài. Báo lại cho nhóm KILN để kiểm tra.</p></aside>
+  </section>
 </main>
-<footer class="shell bottom"><span>KILN StopMotion</span><button type="button" class="replay" hidden>Xem lại intro</button></footer>
-<dialog class="intro" aria-label="Video giới thiệu KILN">
-<video muted playsinline preload="none" aria-hidden="true"></video>
-<button type="button" class="skip">Bỏ qua intro</button>
-</dialog>
-<script>
-(()=>{'use strict';
-const intro=document.querySelector('.intro'),video=intro.querySelector('video'),skip=intro.querySelector('.skip'),replay=document.querySelector('.replay'),title=document.querySelector('#hello');
-const key='kiln-intro-20261219-v2',reduce=matchMedia('(prefers-reduced-motion: reduce)');let limit,activatedByReplay=false;
-function finish(){if(intro.open)intro.close()}
-intro.addEventListener('close',()=>{clearTimeout(limit);video.pause();document.documentElement.classList.remove('intro-open');document.body.classList.add('intro-done');if(activatedByReplay)replay.focus();else if(document.activeElement===document.body)title.focus({preventScroll:true})});
-video.addEventListener('ended',finish);video.addEventListener('error',finish);
-skip.addEventListener('click',finish);
-function show(manual=false){
- if(intro.open||!intro.showModal)return;
- activatedByReplay=manual;
- try{intro.showModal()}catch{return}
- document.documentElement.classList.add('intro-open');
- try{sessionStorage.setItem(key,'1')}catch{}
- if(!video.getAttribute('src'))video.src='/assets/teaser/logo-intro.mp4';else video.currentTime=0;
- video.muted=true;limit=setTimeout(finish,3300);
- const p=video.play();if(p?.catch)p.catch(finish);
-}
-if(intro.showModal){
- replay.hidden=false;replay.addEventListener('click',()=>show(true));
- let seen=false;try{seen=sessionStorage.getItem(key)==='1'}catch{}
- if(!seen&&!reduce.matches)show();
-}
-const messages=[['Xin chào! Hẹn gặp bạn ở buổi chiếu nha.','Chụp xong một khung nữa rồi nè!'],['Gửi bạn một trái tim giấy ♡','Hí hí, bạn tìm ra mình rồi!']];
-document.querySelectorAll('.chibi').forEach((b,i)=>{let n=0;b.addEventListener('click',()=>{document.querySelector('#greeting').textContent=messages[i][n++%2];b.classList.remove('pop');requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('pop')))})});
-})();
-</script>
+<footer class="footer kiln-footer" lang="en">
+    <aside class="support-bar" aria-label="Support KILN"><div class="container support-bar-inner">
+      <p>Support software development:</p>
+      <a class="support-button support-cta" href="donate.html">
+        <span class="support-label">SUPPORT KILN</span><span class="support-arrow" aria-hidden="true">↗</span>
+        <span class="support-stars" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i></span>
+      </a>
+    </div></aside>
+    <div class="footer-signoff"><div class="container footer-signoff-inner">
+      <p class="footer-slogan">Keep your Identity. Liberate your Nature</p>
+      <div class="footer-attribution">
+        <p class="footer-credits">Developed by Trieu Phi · Artwork by Nguyn &amp; Nho &amp; Linh <span class="footer-credit-motion">· Motion by dkhoa</span></p>
+        <p class="footer-copyright">© 2026 KILN. All rights reserved.</p>
+      </div>
+    </div></div>
+  </footer>
+  <script src="site-redesign.js?v=kiln-frame-lab-1" defer></script>
 </body>
 </html>
+
