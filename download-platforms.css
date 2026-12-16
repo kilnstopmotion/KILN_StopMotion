@@ -1,4 +1,4 @@
-/* Download hierarchy: desktop choices first, companion app second. */
+/* Desktop installers and KILN Remote */
 .download-hero {
   aspect-ratio: auto;
   min-height: min(780px, calc(100svh - 78px));
@@ -92,27 +92,7 @@
   color: #c3d4ed;
   margin: 4px 0 0;
 }
-.download-status {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 7px 10px;
-  padding: 18px 0 22px;
-  color: #cbdaef;
-  font: 400 14px/1.45 var(--sans);
-  margin: 0;
-}
-.build-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font: 700 12px/1.4 var(--sans);
-  color: #ffda9c;
-  background: #ffc46b14;
-  border-radius: 6px;
-  padding: 4px 8px;
-}
-.build-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #ffc166; }
+.download-options > .download-option { row-gap: clamp(18px, 2vw, 24px); }
 .download-content .download-primary {
   display: flex;
   width: 100%;
@@ -144,14 +124,7 @@
   border-color: #aecffa42;
 }
 .remote-info { flex: 1; }
-.remote-info h2 {
-  font-size: 21px;
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-}
-.remote-info .companion { font: 500 14px/1.4 var(--sans); letter-spacing: 0; color: #ace6d1; }
+.remote-info h2 { font-size: 21px; }
 .remote-download .download-primary {
   width: auto;
   margin: 0;
@@ -182,9 +155,7 @@
   .package-icon { width: 42px; height: 42px; border-radius: 12px; }
   .download-mark { width: 22px; height: 22px; }
   .download-head h2, .remote-info h2 { font-size: 21px; }
-  .remote-info .companion { font-size: 13px; }
-  .download-content .system-required, .download-status { font-size: 13px; }
-  .download-status { padding: 14px 0; }
+  .download-content .system-required { font-size: 13px; }
 }
 @media (max-width: 400px) {
   .download-primary .file-size { font-size: 11px; }
@@ -195,9 +166,6 @@
   .download-content .download-primary:hover { translate: none; }
 }
 
-.build-badge-m { background: #81cbff20; color: #b8e1ff; }
-.build-badge-m::before { background: #97d8ff; }
-.download-status { flex-direction: column; align-items: flex-start; gap: 9px; }
 .download-content .download-primary { gap: 8px; }
 .download-primary .file-size { font-size: 12px; }
 @media (min-width:761px) and (max-width:1025px) {
@@ -207,7 +175,6 @@
   .download-option { padding: 16px; }
   .download-head { flex-direction: column; align-items: flex-start; gap: 10px; }
   .download-head h2 { font-size: 21px; }
-  .download-status { font-size: 13px; }
   .download-option .download-primary { flex-wrap: wrap; align-content: center; min-height: 72px; gap: 4px; padding: 12px; }
   .download-option .action-title { width: 100%; font-size: 14px; }
   .download-option .dl-symbol { display: none; }
