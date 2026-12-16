@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tải KILN StopMotion</title>
-  <meta name="description" content="Tải KILN StopMotion cho Windows và ứng dụng đồng hành KILN Remote cho Android.">
+  <meta name="description" content="Tải KILN StopMotion cho Windows và Mac Intel, cùng ứng dụng đồng hành KILN Remote cho Android.">
   <link rel="icon" href="assets/images/app/logo.webp">
   <link rel="stylesheet" href="styles.css?v=20261006-brand">
   <link rel="stylesheet" href="support.css?v=20261005-credit">
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="site-redesign.css?v=kiln-frame-lab-1">
   <link rel="stylesheet" href="site-pixel-cursor.css?v=kiln-frame-lab-2">
   <link rel="stylesheet" href="download-platforms.css?v=kiln-platforms-2">
+  <style>
+    html:not(:lang(en)) .kiln-intel-en, html:lang(en) .kiln-intel-vi { display: none; }
+  </style>
 </head>
 <body data-page="download">
 <header class="site-header">
@@ -72,9 +75,9 @@
           <svg class="download-mark" viewBox="0 0 24 24" aria-hidden="true" width="28" height="28" fill="currentColor">
             <path d="M17.05.5c.12 1.4-.55 2.96-1.42 3.95-.91 1.06-2.35 1.88-3.78 1.76-.18-1.39.55-2.95 1.4-3.87C14.15 1.32 15.7.58 17.05.5ZM21 8.34a5.33 5.33 0 0 0-2.56 4.49c.04 3.54 3.07 4.74 3.11 4.75-.02.1-.48 1.68-1.59 3.3-.95 1.36-1.95 2.69-3.49 2.71-1.51.03-2.02-.88-3.78-.88s-2.32.86-3.78.91c-1.49.06-2.66-1.42-3.62-2.79-1.96-2.78-3.48-7.93-1.47-11.4a5.6 5.6 0 0 1 4.74-2.88c1.48-.04 2.9.95 3.79.95.88 0 2.56-1.17 4.34-1.04.74.03 2.86.29 4.31 1.88Z"/>
           </svg>
-          <h2 id="os-macos">macOS</h2>
-          <p id="status-macos" data-i18n="noDownloadLink">Chưa có liên kết tải</p>
-          <button type="button" disabled aria-describedby="status-macos"><span data-i18n="downloadMac">Tải cho macOS</span></button>
+          <h2 id="os-macos">macOS Intel</h2>
+          <p id="status-macos">6.0.0 · DMG · macOS 15.1+<br><span class="kiln-intel-vi" lang="vi">Thử nghiệm · Chưa xác minh tương thích Sony</span><span class="kiln-intel-en" lang="en">Experimental · Sony compatibility unverified</span></p>
+          <a class="download-primary" href="https://drive.google.com/file/d/1TbkvcbtQRPerDUNQ6qGYO816enbjB5wJ/view?usp=drivesdk" aria-labelledby="macos-intel-action os-macos" aria-describedby="status-macos"><span id="macos-intel-action" data-i18n="downloadMac">Tải cho macOS</span><span class="download-arrow" aria-hidden="true">↗</span></a>
         </article>
         <article class="download-option" data-download-os="android" aria-labelledby="os-android">
           <svg class="download-mark" viewBox="0 0 24 24" aria-hidden="true" width="28" height="28" fill="currentColor">
@@ -95,7 +98,7 @@
       <summary><span data-i18n="previous">Các phiên bản trước</span><span class="history-chevron" aria-hidden="true">⌄</span></summary>
       <div class="download-history-list" data-download-history><p data-i18n="downloadHistoryEmpty">Chưa có phiên bản trước.</p></div>
     </details>
-    <aside class="download-install-note" aria-labelledby="download-note-title"><h2 id="download-note-title" data-i18n="downloadNoteTitle">Lưu ý khi tải và cài đặt</h2><p data-i18n="downloadNoteIntro">Nếu Windows hoặc phần mềm bảo vệ báo cảnh báo khi mở bộ cài, hãy dừng lại và giữ nguyên các tính năng bảo vệ.</p><ol><li data-i18n="downloadNoteStep1">Dùng liên kết từ website KILN hoặc GitHub Releases chính thức.</li><li data-i18n="downloadNoteStep2">Đối chiếu SHA-256 của tệp tải về với mã bên dưới hoặc trong bản phát hành GitHub tương ứng.</li></ol><ul><li>Windows x64 (6.0.0): <code style="overflow-wrap:anywhere">517a2e14389087fb16341b487bf0bcd45c57952e1e063cc23d5b2e0367c3783f</code></li><li>KILN Remote (0.9.3): <code style="overflow-wrap:anywhere">ae78abf3cea2646071858d98dc1313350a167fe7b208f9a3854c575210488fee</code></li></ul><p data-i18n="downloadNoteReport">Nếu mã không khớp hoặc cảnh báo vẫn xuất hiện, không chạy bộ cài. Báo lại cho nhóm KILN để kiểm tra.</p></aside>
+    <aside class="download-install-note" aria-labelledby="download-note-title"><h2 id="download-note-title" data-i18n="downloadNoteTitle">Lưu ý khi tải và cài đặt</h2><p data-i18n="downloadNoteIntro">Nếu Windows hoặc phần mềm bảo vệ báo cảnh báo khi mở bộ cài, hãy dừng lại và giữ nguyên các tính năng bảo vệ.</p><ol><li data-i18n="downloadNoteStep1">Dùng liên kết từ website KILN hoặc GitHub Releases chính thức.</li><li data-i18n="downloadNoteStep2">Đối chiếu SHA-256 của tệp tải về với mã bên dưới hoặc trong bản phát hành GitHub tương ứng.</li></ol><ul><li>Windows x64 (6.0.0): <code style="overflow-wrap:anywhere">517a2e14389087fb16341b487bf0bcd45c57952e1e063cc23d5b2e0367c3783f</code></li><li>macOS Intel (6.0.0): <code style="overflow-wrap:anywhere">ff4fa8351c2b28e7fa22fcc3aee09905453131b036a8f422ef8048d49ca69273</code></li><li>KILN Remote (0.9.3): <code style="overflow-wrap:anywhere">ae78abf3cea2646071858d98dc1313350a167fe7b208f9a3854c575210488fee</code></li></ul><p data-i18n="downloadNoteReport">Nếu mã không khớp hoặc cảnh báo vẫn xuất hiện, không chạy bộ cài. Báo lại cho nhóm KILN để kiểm tra.</p></aside>
   </section>
 </main>
 <footer class="footer kiln-footer" lang="en">
