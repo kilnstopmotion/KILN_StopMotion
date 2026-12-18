@@ -2,8 +2,8 @@
   const intro = document.querySelector('[data-showcase-intro]');
   if (!intro) return;
   const copy = {
-    vi: { finalePre: 'Xin hân hạnh giới thiệu', finaleCopy: 'Phần mềm giúp bạn chụp, xem trước và quản lý từng khung hình một cách dễ dàng và trực quan nhất.', explore: 'Khám phá phần mềm', download: 'Tải xuống' },
-    en: { finalePre: 'Proudly introducing', finaleCopy: 'Software that helps you capture, preview and manage every frame with ease and intuitive control.', explore: 'Explore the product', download: 'Download' }
+    vi: { finalePre: 'Xin hân hạnh giới thiệu', finaleCopy: 'KILN StopMotion là phần mềm làm phim stop motion miễn phí cho Windows và macOS. Từ những nhân vật bất động cho đến những đồ vật vô tri, bạn có thể làm chúng chuyển động theo nhịp của riêng mình.', explore: 'Khám phá phần mềm', download: 'Tải xuống' },
+    en: { finalePre: 'Proudly introducing', finaleCopy: 'KILN StopMotion is free stop motion software for Windows and macOS. Make still characters and inanimate objects move to a rhythm of your own.', explore: 'Explore the product', download: 'Download' }
   };
   function translate() {
     let language = document.documentElement.lang;
