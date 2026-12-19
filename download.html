@@ -159,6 +159,14 @@
     </div></div>
   </footer>
   <script src="site-redesign.js?v=kiln-frame-lab-1" defer></script>
+  <script>
+    // Keep the direct installer link native; this is only a thank-you after activation.
+    document.querySelectorAll('a.download-primary[href]').forEach(a=>a.addEventListener('click',e=>{
+      if(!e.isTrusted || e.defaultPrevented || e.button!==0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      if(a.target && a.target!=='_self')return;
+      window.open(new URL('thank-you.html', location.href).href, '_blank','noopener,noreferrer');
+    }));
+  </script>
 </body>
 </html>
 
