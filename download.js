@@ -1,4 +1,9 @@
 Object.assign(I18N.vi, {
+  "installGuideTitle": "Hướng dẫn tải và cài đặt",
+  "installGuideWindows": "Cài đặt trên Windows",
+  "installGuideDownload": "Bấm “Tải cho Windows” ở trên để tải bộ cài .exe từ GitHub Releases chính thức của KILN.",
+  "installGuideSmartScreen": "Nếu Microsoft Defender SmartScreen chỉ báo “Windows protected your PC” và nói ứng dụng chưa được nhận diện, đây là cảnh báo về độ tin cậy, không phải kết luận có virus. Chỉ khi đã xác minh đúng bộ cài từ nguồn chính thức và tin tưởng tệp, bạn mới chọn “More info” → “Run anyway” nếu nút này có sẵn.",
+  "installGuideMalware": "Nếu Windows Security báo phát hiện mã độc, hoặc máy của trường/công ty chặn cài đặt, hãy dừng lại. Không tắt tính năng bảo vệ.",
   "downloadWindowsCTA": "Tải cho Windows",
   "downloadMacCTA": "Tải cho Mac chip M",
   "downloadIntelCTA": "Tải cho Mac Intel",
@@ -7,6 +12,11 @@ Object.assign(I18N.vi, {
   "downloadHistoryEmpty": "Chưa có phiên bản trước."
 });
 Object.assign(I18N.en, {
+  "installGuideTitle": "Download and installation guide",
+  "installGuideWindows": "Install on Windows",
+  "installGuideDownload": "Select “Download for Windows” above to get the .exe installer from KILN’s official GitHub Releases.",
+  "installGuideSmartScreen": "If Microsoft Defender SmartScreen only shows “Windows protected your PC” and says the app is unrecognized, that is a reputation warning, not a malware detection. Only if you’ve verified the installer came from the official source and you trust the file, select “More info” → “Run anyway” if that option is available.",
+  "installGuideMalware": "If Windows Security detects malware, or your school or workplace blocks installation, stop. Do not disable protection.",
   "downloadWindowsCTA": "Download for Windows",
   "downloadMacCTA": "Get for M-series Mac",
   "downloadIntelCTA": "Get for Intel Mac",
