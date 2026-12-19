@@ -20,7 +20,7 @@ const RELEASES=[{
 
 const I18N={
   en:{
-    navMenu:"Website menu",navSupport:"Support",navLanguage:"Language",homeLink:"KILN StopMotion — Home",mainNav:"Main navigation",navProduct:"Software",navFeatures:"Features",navFeatured:"Featured work",navDeveloper:"Developer",navDownload:"Download",
+    navTutorials:"Tutorials",navTutorialsFull:"How to use KILN StopMotion",navMenu:"Website menu",navSupport:"Support",navLanguage:"Language",homeLink:"KILN StopMotion — Home",mainNav:"Main navigation",navProduct:"Software",navFeatures:"Features",navFeatured:"Featured work",navDeveloper:"Developer",navDownload:"Download",
     heroEyebrow:"Developed by KILN",heroLead:"Software that helps you capture, preview and manage every frame with ease and intuitive control.",heroDownload:"Download KILN StopMotion",heroExplore:"Explore the product",heroMicro:"Windows x64 · Official release",heroNote:"Small things move big stories.",
     preview:"APP SCREENSHOT",previewHint:"Your KILN StopMotion screenshot will live here",frameCaption:"A frame-by-frame production workspace",
     featKicker:"From small frames to bigger stories",featTitle:"Everything you need for stop-motion.",featCopy:"Capture, animate, review and organize without losing the rhythm of the shot.",
@@ -33,7 +33,7 @@ const I18N={
     metaHome:"Download KILN StopMotion for free on Windows and macOS. Capture frames, align movement with Motion Guide, and organize your shots.",metaProduct:"Explore KILN StopMotion's workflow, stop-motion tools, camera integration, project management and output.",metaFeatured:"Featured work created with KILN StopMotion.",metaDeveloper:"KILN — the development team behind KILN StopMotion.",metaDownload:"Download KILN StopMotion for Windows. Start your story, one frame at a time.",metaDonate:"Support KILN StopMotion. One cup of coffee helps us keep making stories frame by frame."
   },
   vi:{
-    navMenu:"Menu website",navSupport:"Ủng hộ",navLanguage:"Ngôn ngữ",homeLink:"KILN StopMotion — Trang chủ",mainNav:"Điều hướng chính",navProduct:"Phần mềm",navFeatures:"Tính năng",navFeatured:"Tác phẩm tiêu biểu",navDeveloper:"Nhà phát triển",navDownload:"Tải xuống",
+    navTutorials:"Hướng dẫn",navTutorialsFull:"Hướng dẫn cách sử dụng KILN StopMotion",navMenu:"Menu website",navSupport:"Ủng hộ",navLanguage:"Ngôn ngữ",homeLink:"KILN StopMotion — Trang chủ",mainNav:"Điều hướng chính",navProduct:"Phần mềm",navFeatures:"Tính năng",navFeatured:"Tác phẩm tiêu biểu",navDeveloper:"Nhà phát triển",navDownload:"Tải xuống",
     heroEyebrow:"Phát triển bởi KILN",heroLead:"Phần mềm giúp bạn chụp, xem trước và quản lý từng khung hình một cách dễ dàng và trực quan nhất.",heroDownload:"Tải KILN StopMotion",heroExplore:"Khám phá phần mềm",heroMicro:"Windows x64 · Bản chính thức",heroNote:"Những điều nhỏ tạo nên câu chuyện lớn.",
     preview:"ẢNH GIAO DIỆN ỨNG DỤNG",previewHint:"Sau này chỉ cần thay bằng screenshot KILN StopMotion",frameCaption:"Không gian sản xuất frame-by-frame",
     featKicker:"Từ những khung hình nhỏ đến những câu chuyện lớn",featTitle:"Mọi thứ bạn cần cho stop-motion.",featCopy:"Chụp, animate, review và tổ chức mà không làm đứt nhịp của cảnh quay.",
@@ -74,6 +74,7 @@ function translateSite(key){return I18N[lang]?.[key]??key}
 function applyI18n(){
   document.documentElement.lang=lang;
   document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=translateSite(el.dataset.i18n)});
+  document.querySelectorAll('[data-i18n="navTutorials"]').forEach(link=>link.setAttribute("aria-label",translateSite("navTutorialsFull")));
   const page=document.body?.dataset.page;
   const titles={home:{vi:"KILN StopMotion | Phần mềm làm stop motion miễn phí",en:"KILN StopMotion | Free Stop Motion Software"},product:{vi:"Sản phẩm — KILN StopMotion",en:"Software — KILN StopMotion"},featured:{vi:"Tác phẩm tiêu biểu — KILN StopMotion",en:"Featured work — KILN StopMotion"},developer:{vi:"Nhà phát triển — KILN StopMotion",en:"Developer — KILN StopMotion"},download:{vi:"Tải KILN StopMotion",en:"Download KILN StopMotion"},donate:{vi:"Ủng hộ phát triển phần mềm — KILN StopMotion",en:"Support KILN StopMotion"}};
   const descriptions={home:"metaHome",product:"metaProduct",featured:"metaFeatured",developer:"metaDeveloper",download:"metaDownload",donate:"metaDonate"};
@@ -182,7 +183,7 @@ function upgradeResponsiveNavigation(){
     const desktop=document.createElement('nav');
     desktop.className='desktop-nav';
     desktop.setAttribute('aria-label','Main navigation');
-    desktop.innerHTML='<a href="product.html" data-i18n="navProduct">Phần mềm</a><a href="features.html" data-i18n="navFeatures">Tính năng</a><a href="featured.html" data-featured-main-nav data-i18n="navFeatured">Tác phẩm tiêu biểu</a><a href="developer.html" data-i18n="navDeveloper">Nhà phát triển</a><div class="lang-switch" aria-label="Language"><button type="button" data-lang="vi">VI</button><button type="button" data-lang="en">EN</button></div><a class="nav-cta magnetic" href="download.html"><span data-i18n="navDownload">Tải xuống</span><span class="arrow" aria-hidden="true">↓</span></a>';
+    desktop.innerHTML='<a href="product.html" data-i18n="navProduct">Phần mềm</a><a href="features.html" data-i18n="navFeatures">Tính năng</a><a href="featured.html" data-featured-main-nav data-i18n="navFeatured">Tác phẩm tiêu biểu</a><a href="tutorials.html" data-i18n="navTutorials" aria-label="Hướng dẫn cách sử dụng KILN StopMotion">Hướng dẫn</a><a href="developer.html" data-i18n="navDeveloper">Nhà phát triển</a><div class="lang-switch" aria-label="Language"><button type="button" data-lang="vi">VI</button><button type="button" data-lang="en">EN</button></div><a class="nav-cta magnetic" href="download.html"><span data-i18n="navDownload">Tải xuống</span><span class="arrow" aria-hidden="true">↓</span></a>';
     const brand=nav.querySelector('.brand');
     if(brand&&!brand.querySelector('.brand-name')){
       const name=document.createElement('span');
@@ -203,7 +204,7 @@ function upgradeResponsiveNavigation(){
   }
   const actions=document.createElement('div');
   actions.className='nav-actions';
-  actions.innerHTML='<a class="nav-cta" href="download.html"><span data-i18n="navDownload">Tải xuống</span><span class="arrow" aria-hidden="true">↓</span></a><details class="site-menu"><summary class="menu-toggle" aria-controls="site-navigation"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="visually-hidden" data-i18n="navMenu">Menu website</span></summary><nav class="nav-links" id="site-navigation" aria-label="Menu website"><a href="product.html" data-i18n="navProduct">Phần mềm</a><a href="features.html" data-i18n="navFeatures">Tính năng</a><a href="featured.html" data-featured-main-nav data-i18n="navFeatured">Tác phẩm tiêu biểu</a><a href="developer.html" data-i18n="navDeveloper">Nhà phát triển</a><a href="donate.html" data-i18n="navSupport">Ủng hộ</a><div class="menu-language"><span data-i18n="navLanguage">Ngôn ngữ</span><div class="lang-switch"><button type="button" data-lang="vi" lang="vi" aria-label="Tiếng Việt">VI</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div></div></nav></details>';
+  actions.innerHTML='<a class="nav-cta" href="download.html"><span data-i18n="navDownload">Tải xuống</span><span class="arrow" aria-hidden="true">↓</span></a><details class="site-menu"><summary class="menu-toggle" aria-controls="site-navigation"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="visually-hidden" data-i18n="navMenu">Menu website</span></summary><nav class="nav-links" id="site-navigation" aria-label="Menu website"><a href="product.html" data-i18n="navProduct">Phần mềm</a><a href="features.html" data-i18n="navFeatures">Tính năng</a><a href="featured.html" data-featured-main-nav data-i18n="navFeatured">Tác phẩm tiêu biểu</a><a href="tutorials.html" data-i18n="navTutorials" aria-label="Hướng dẫn cách sử dụng KILN StopMotion">Hướng dẫn</a><a href="developer.html" data-i18n="navDeveloper">Nhà phát triển</a><a href="donate.html" data-i18n="navSupport">Ủng hộ</a><div class="menu-language"><span data-i18n="navLanguage">Ngôn ngữ</span><div class="lang-switch"><button type="button" data-lang="vi" lang="vi" aria-label="Tiếng Việt">VI</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div></div></nav></details>';
   nav.appendChild(actions);
 }
 
