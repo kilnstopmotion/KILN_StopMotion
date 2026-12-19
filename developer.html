@@ -19,6 +19,19 @@
     .creator-contact-link:hover svg{transform:scale(1.08)}
     .creator-contact-link.email{font-family:var(--sans);font-weight:600;letter-spacing:0}
     @media(max-width:720px){.creator-contact{align-items:stretch}.creator-contact-link{width:100%;justify-content:flex-start}.creator-contact-link.email{overflow-wrap:anywhere}}
+    #tri-an .thanks-inner{grid-template-columns:minmax(220px,.64fr) minmax(0,1.5fr);gap:clamp(26px,4vw,64px);}
+    #tri-an .thanks-roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(18px,3vw,42px);row-gap:25px;}
+    #tri-an .thanks-roster .thanks-group{min-width:0;margin:0;padding:0;border:0;}
+    #tri-an .thanks-roster .thanks-group--special{grid-column:1/-1;padding-top:22px;border-top:1px solid #bdcfe8;}
+    #tri-an .thanks-group h3{margin:0 0 8px;color:#184bb9;font-size:clamp(19px,2vw,24px);}
+    #tri-an .thanks-group h3::before{content:none;}
+    #tri-an .thanks-label-en,html[lang="en"] #tri-an .thanks-label-vi{display:none;}
+    html[lang="en"] #tri-an .thanks-label-en{display:inline;}
+    #tri-an .thanks-names{display:grid;gap:7px;list-style:none;margin:0;padding:0;color:var(--ink);font:580 clamp(15px,1.45vw,18px)/1.55 var(--sans);}
+    #tri-an .thanks-names--wide{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(18px,3vw,42px);}
+    #tri-an .thanks-names li{overflow-wrap:break-word;}
+    @media(max-width:900px){#tri-an .thanks-inner{grid-template-columns:minmax(0,1fr);max-width:660px;}}
+    @media(max-width:480px){#tri-an .thanks-roster,#tri-an .thanks-names--wide{grid-template-columns:minmax(0,1fr);}#tri-an .thanks-group--special{grid-column:auto;}}
   </style>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
@@ -102,14 +115,35 @@
             </svg>
             <h2 id="thanks-title"><span data-i18n="thanksTitle">Cảm ơn bạn</span><br><span data-i18n="thanksSub">đã cùng KILN làm phim.</span></h2>
           </div>
-          <div class="thanks-notes">
-            <article>
-              <h3 data-i18n="thanksSponsors">Nhà tài trợ</h3>
-              <p data-i18n="thanksSponsorText">Cảm ơn các nhà tài trợ đã giúp nhóm có thêm thời gian thử nghiệm và hoàn thiện KILN StopMotion.</p>
+          <div class="thanks-notes thanks-roster">
+            <article class="thanks-group thanks-group--sponsors" aria-labelledby="thanks-sponsors">
+              <h3 id="thanks-sponsors"><span class="thanks-label-vi" lang="vi">Nhà tài trợ</span><span class="thanks-label-en" lang="en">Sponsors</span></h3>
+              <ul class="thanks-names" role="list">
+                <li lang="vi">Anh Nguyễn Quốc Toàn</li>
+                <li lang="vi">Cô Mai Khương</li>
+              </ul>
             </article>
-            <article>
-              <h3 data-i18n="thanksCommunity">Những người hỗ trợ</h3>
-              <p data-i18n="thanksCommunityText">Cảm ơn bạn đã dùng thử, báo lỗi và chia sẻ cách bạn làm phim. Từng góp ý giúp nhóm biết nên sửa gì cho lần quay tiếp theo.</p>
+            <article class="thanks-group thanks-group--advisors" aria-labelledby="thanks-advisors">
+              <h3 id="thanks-advisors"><span class="thanks-label-vi" lang="vi">Cố vấn</span><span class="thanks-label-en" lang="en">Advisors</span></h3>
+              <ul class="thanks-names" role="list">
+                <li lang="vi">Anh Phát Tấn Huỳnh</li>
+                <li lang="vi">Anh Thành Duy Vũ</li>
+              </ul>
+            </article>
+            <article class="thanks-group thanks-group--special" aria-labelledby="thanks-special">
+              <h3 id="thanks-special"><span lang="en">Special thanks to</span></h3>
+              <ul class="thanks-names thanks-names--wide" role="list">
+                <li lang="vi">Thầy Nguyễn Trường Bảo</li>
+                <li lang="vi">Cô Phạm Trương Bảo Khánh</li>
+                <li lang="vi">Cô Mai Khương</li>
+                <li lang="vi">Bạn Lưu Uyên Thy</li>
+                <li lang="vi">Bạn Phạm Hoàng Thiên Ý</li>
+                <li lang="vi">Bạn Khánh Uyên</li>
+                <li lang="vi">Bạn Bảo Thy</li>
+                <li lang="vi">Anh Trung Ngôn</li>
+                <li lang="vi">Bạn Thời Khang Thịnh</li>
+                <li lang="vi">Anh Khánh Hồ</li>
+              </ul>
             </article>
           </div>
         </div>
