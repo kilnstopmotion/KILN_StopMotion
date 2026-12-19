@@ -186,3 +186,10 @@
   .download-content h1 { font-size: 25px; }
   .download-content h1 small { font-size: 10px; }
 }
+
+/* Installer guidance scoped to the download hero. */
+.download-content .intel-stage{display:inline-block;margin:5px 0 0;padding:2px 7px;border:1px solid #f4cf8055;border-radius:6px;background:#312e31;color:#ffe3a2;font:650 12px/1.4 var(--sans)}
+.download-content .download-assistance{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;margin:14px 0 0;padding:14px 18px;border:1px solid #aecffa42;border-radius:14px;background:#0b1b38ec;text-align:left}
+.download-content .download-assistance p{flex:1 1 42ch;max-width:75ch;margin:0;color:#deebff;font:450 14px/1.55 var(--sans);letter-spacing:normal}
+.download-content .download-assistance a{min-height:44px;display:inline-flex;align-items:center;gap:.3em;color:#d8edff;text-decoration:underline;text-underline-offset:3px;font:650 14px/1.45 var(--sans)}
+.download-content .download-assistance a:focus-visible{outline:3px solid white;outline-offset:3px}

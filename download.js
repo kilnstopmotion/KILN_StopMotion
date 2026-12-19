@@ -1,4 +1,7 @@
 Object.assign(I18N.vi, {
+  "downloadIntelStage": "Thử nghiệm",
+  "downloadMacHint": "Trên Mac, mở menu Apple → Giới thiệu về máy Mac này. Nếu mục Chip ghi tên dòng Apple M, chọn Apple Silicon. Nếu mục Bộ xử lý ghi Intel, chọn Mac Intel (thử nghiệm).",
+  "downloadGetHelp": "Cần trợ giúp? Báo lỗi cho KILN",
   "installGuideTitle": "Hướng dẫn tải và cài đặt",
   "installGuideWindows": "Cài đặt trên Windows",
   "installGuideDownload": "Bấm “Tải cho Windows” ở trên để tải bộ cài .exe từ GitHub Releases chính thức của KILN.",
@@ -12,6 +15,9 @@ Object.assign(I18N.vi, {
   "downloadHistoryEmpty": "Chưa có phiên bản trước."
 });
 Object.assign(I18N.en, {
+  "downloadIntelStage": "Experimental",
+  "downloadMacHint": "On your Mac, open the Apple menu → About This Mac. If Chip shows an Apple M-series chip, choose Apple Silicon. If Processor shows Intel, choose Mac Intel (experimental).",
+  "downloadGetHelp": "Need help? Report an issue to KILN",
   "installGuideTitle": "Download and installation guide",
   "installGuideWindows": "Install on Windows",
   "installGuideDownload": "Select “Download for Windows” above to get the .exe installer from KILN’s official GitHub Releases.",

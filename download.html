@@ -4,6 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tải KILN StopMotion</title>
+  <link rel="canonical" href="https://kilnstopmotion.com/download.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KILN StopMotion">
+  <meta property="og:title" content="Tải KILN StopMotion">
+  <meta property="og:description" content="Tải KILN StopMotion cho Windows và macOS, cùng KILN Remote cho Android.">
+  <meta property="og:url" content="https://kilnstopmotion.com/download.html">
+  <meta property="og:image" content="https://kilnstopmotion.com/assets/images/social/kiln-share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KILN StopMotion · Free stop motion software for Windows and macOS">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="description" content="Tải KILN StopMotion cho Windows và macOS, cùng KILN Remote cho Android.">
   <link rel="icon" href="assets/images/app/logo.webp">
   <link rel="stylesheet" href="styles.css?v=20261006-brand">
@@ -11,12 +23,12 @@
   <link rel="stylesheet" href="download.css?v=20261007-install-note">
   <script src="app.js?v=kiln-tribute-2" defer></script>
   <script src="support.js?v=kiln-frame-lab-1" defer></script>
-  <script src="download.js?v=install-guide-1" defer></script>
+  <script src="download.js?v=mac-help-1" defer></script>
   <link rel="stylesheet" href="responsive.css?v=20261007-lang-refresh">
   <link rel="stylesheet" href="site-fonts.css?v=kiln-frame-lab-1">
   <link rel="stylesheet" href="site-redesign.css?v=kiln-frame-lab-1">
   <link rel="stylesheet" href="site-pixel-cursor.css?v=kiln-frame-lab-2">
-  <link rel="stylesheet" href="download-platforms.css?v=release-20261217c">
+  <link rel="stylesheet" href="download-platforms.css?v=mac-help-1">
 </head>
 <body data-page="download">
 <header class="site-header">
@@ -87,10 +99,11 @@
           </svg></div>
             <div>
               <h2 id="os-macos">Mac Intel</h2>
+              <span class="intel-stage" data-i18n="downloadIntelStage" id="intel-stage">Thử nghiệm</span>
               <p class="system-required" id="system-macos">macOS 15.1+ · x64 · DMG</p>
             </div>
           </div>
-          <a class="download-primary" href="https://github.com/kilnstopmotion/KILN-Downloads/releases/download/v6.0.0/KILN-StopMotion-6.0.0-macOS-x64.dmg" aria-describedby="system-macos"><span class="action-title"><svg class="dl-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-i18n="downloadIntelCTA">Tải cho Mac Intel</span></span><span class="file-size">239 MiB</span></a>
+          <a class="download-primary" href="https://github.com/kilnstopmotion/KILN-Downloads/releases/download/v6.0.0/KILN-StopMotion-6.0.0-macOS-x64.dmg" aria-describedby="system-macos intel-stage"><span class="action-title"><svg class="dl-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-i18n="downloadIntelCTA">Tải cho Mac Intel</span></span><span class="file-size">239 MiB</span></a>
         </article>
       </div>
       <article class="remote-download" data-download-os="android" aria-labelledby="os-android">
@@ -104,6 +117,10 @@
         </div>
         <a class="download-primary" href="https://github.com/kilnstopmotion/KILN-Downloads/releases/download/v6.0.0/KILN-Remote-0.9.3-Android.apk" aria-describedby="os-android status-android"><span class="action-title"><svg class="dl-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-i18n="downloadRemoteCTA">Tải APK</span></span><span class="file-size">69 MiB</span></a>
       </article>
+      <div class="download-assistance">
+        <p data-i18n="downloadMacHint">Trên Mac, mở menu Apple → Giới thiệu về máy Mac này. Nếu mục Chip ghi tên dòng Apple M, chọn Apple Silicon. Nếu mục Bộ xử lý ghi Intel, chọn Mac Intel (thử nghiệm).</p>
+        <a href="developer.html#lien-he"><span data-i18n="downloadGetHelp">Cần trợ giúp? Báo lỗi cho KILN</span><span aria-hidden="true"> →</span></a>
+      </div>
     </div>
     <button class="download-film-toggle" type="button" hidden data-download-film-toggle aria-pressed="false">Phát video nền</button>
     <div class="download-frame-note" aria-hidden="true"><span></span> FRAME BY FRAME</div>
