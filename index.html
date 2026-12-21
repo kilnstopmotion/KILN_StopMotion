@@ -66,7 +66,7 @@
     }
     #kiln-opening button:focus-visible { outline: 3px solid #0063de; outline-offset: 3px; }
   </style>
-  <link rel="stylesheet" href="follow.css?v=1">
+  <link rel="stylesheet" href="follow.css?v=2">
 </head>
 <body data-page="home">
   <dialog id="kiln-opening" aria-label="KILN StopMotion">
@@ -317,25 +317,6 @@
         <div class="image-slot motion-mask team-photo-slot" data-tilt style="overflow:hidden;background:#11120f;border-style:solid"><img src="assets/images/team/hinhteam.webp" width="1000" height="792" alt="Ảnh nhóm KILN" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block"><span style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.52));pointer-events:none"></span><div style="position:absolute;left:20px;right:20px;bottom:18px;z-index:2;display:flex;justify-content:space-between;gap:16px;color:#f8f5ed;font:10px var(--mono);letter-spacing:.12em"><strong>KILN / TEAM</strong><span>FRAME K001</span></div><span class="image-cross x1"></span><span class="image-cross x2"></span></div>
       </div>
     </section>
-    <section class="kiln-follow" id="theo-doi-kiln" aria-labelledby="kiln-follow-heading">
-      <div class="container">
-        <h2 id="kiln-follow-heading"><span lang="vi">Theo dõi KILN</span><span lang="en">Follow KILN</span></h2>
-        <ul class="kiln-follow-list">
-          <li><a href="https://www.youtube.com/@KILNStopMotion">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>
-            <span><strong>YouTube</strong><small><span lang="vi">Xem video hướng dẫn</span><span lang="en">Watch tutorials</span></small></span>
-          </a></li>
-          <li><a href="https://www.facebook.com/KILNstopmotion">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M13 21v-8h3l.5-3H13V8.5c0-1.2.6-1.8 2-1.8h1.6V4.2H15c-3.1 0-4.9 1.7-4.9 4.6V10H8v3h2.1v8"/></svg>
-            <span><strong>Facebook</strong><small><span lang="vi">Theo dõi tin mới</span><span lang="en">Get KILN updates</span></small></span>
-          </a></li>
-          <li><a href="mailto:kilnstopmotion@gmail.com">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
-            <span><strong>Gmail</strong><small>kilnstopmotion@gmail.com</small></span>
-          </a></li>
-        </ul>
-      </div>
-    </section>
   </main>
 
   <footer class="footer kiln-footer" lang="en">
@@ -348,6 +329,17 @@
     </div></aside>
     <div class="footer-signoff"><div class="container footer-signoff-inner">
       <p class="footer-slogan">Keep your Identity. Liberate your Nature</p>
+      <nav class="footer-social" id="theo-doi-kiln" aria-label="KILN StopMotion">
+        <a href="https://www.youtube.com/@KILNStopMotion" aria-label="KILN StopMotion · YouTube">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M23.5 7.36a3 3 0 0 0-2.12-2.13C19.51 4.72 12 4.72 12 4.72s-7.51 0-9.38.51A3 3 0 0 0 .5 7.36 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 4.64 3 3 0 0 0 2.12 2.13c1.87.51 9.38.51 9.38.51s7.51 0 9.38-.51a3 3 0 0 0 2.12-2.13A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-4.64ZM9.6 15.6v-7.2l6.24 3.6Z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/KILNstopmotion" aria-label="KILN StopMotion · Facebook">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.03 4.39 11.02 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.88v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07Z"/></svg>
+        </a>
+        <a href="mailto:kilnstopmotion@gmail.com" aria-label="Gmail · kilnstopmotion@gmail.com">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 5.6C0 4 1.83 3.06 3.13 4.02L12 10.63l8.87-6.61C22.17 3.06 24 4 24 5.6v12.9c0 .83-.67 1.5-1.5 1.5h-3.75V11.6L12 16.63 5.25 11.6V20H1.5A1.5 1.5 0 0 1 0 18.5Z"/></svg>
+        </a>
+      </nav>
       <div class="footer-attribution">
         <p class="footer-credits">Developed by Trieu Phi · Artwork by Nguyn &amp; Nho &amp; Linh <span class="footer-credit-motion">· Motion by dkhoa</span></p>
         <p class="footer-copyright">© 2026 KILN. All rights reserved.</p>
