@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="site-redesign.css?v=kiln-frame-lab-1">
   <link rel="stylesheet" href="site-pixel-cursor.css?v=kiln-frame-lab-2">
   <link rel="stylesheet" href="download-platforms.css?v=mac-help-1">
+    <style>html:not([lang="en"]) .download-count-en,html[lang="en"] .download-count-vi{display:none}.download-count-note{font-size:.875rem;line-height:1.5}</style>
 </head>
 <body data-page="download">
 <header class="site-header">
@@ -80,7 +81,7 @@
               <p class="system-required" id="system-windows">Windows 10 / 11 · x64 · EXE</p>
             </div>
           </div>
-          <a class="download-primary" href="https://github.com/kilnstopmotion/KILN-Downloads/releases/download/v6.0.0/KILN-StopMotion-6.0.0-Setup-x64.exe" aria-describedby="system-windows" data-download-primary><span class="action-title"><svg class="dl-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-i18n="downloadWindowsCTA">Tải cho Windows</span></span><span class="file-size">267 MiB</span></a>
+          <a class="download-primary" data-desktop-download="windows" href="https://github.com/kilnstopmotion/KILN-Downloads/releases/download/v6.0.0/KILN-StopMotion-6.0.0-Setup-x64.exe" aria-describedby="system-windows" data-download-primary><span class="action-title"><svg class="dl-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-i18n="downloadWindowsCTA">Tải cho Windows</span></span><span class="file-size">267 MiB</span></a>
         </article>
         <article class="download-option" data-download-os="macos-arm64" aria-labelledby="os-apple">
           <div class="download-head">
@@ -92,7 +93,7 @@
               <p class="system-required" id="system-apple">macOS 15.1+ · DMG</p>
             </div>
           </div>
-          <a class="download-primary" href="https://github.com/kilnstopmotion/KILN-Downloads/releases/download/v6.0.0/KILN-StopMotion-6.0.0-macOS-arm64.dmg" aria-describedby="system-apple"><span class="action-title"><svg class="dl-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-i18n="downloadMacCTA">Tải cho Mac chip M</span></span><span class="file-size">231 MiB</span></a>
+          <a class="download-primary" data-desktop-download="mac-arm" href="https://github.com/kilnstopmotion/KILN-Downloads/releases/download/v6.0.0/KILN-StopMotion-6.0.0-macOS-arm64.dmg" aria-describedby="system-apple"><span class="action-title"><svg class="dl-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-i18n="downloadMacCTA">Tải cho Mac chip M</span></span><span class="file-size">231 MiB</span></a>
         </article>
         <article class="download-option" data-download-os="macos" aria-labelledby="os-macos">
           <div class="download-head">
@@ -105,7 +106,7 @@
               <p class="system-required" id="system-macos">macOS 15.1+ · x64 · DMG</p>
             </div>
           </div>
-          <a class="download-primary" href="https://github.com/kilnstopmotion/KILN-Downloads/releases/download/v6.0.0/KILN-StopMotion-6.0.0-macOS-x64.dmg" aria-describedby="system-macos intel-stage"><span class="action-title"><svg class="dl-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-i18n="downloadIntelCTA">Tải cho Mac Intel</span></span><span class="file-size">239 MiB</span></a>
+          <a class="download-primary" data-desktop-download="mac-intel" href="https://github.com/kilnstopmotion/KILN-Downloads/releases/download/v6.0.0/KILN-StopMotion-6.0.0-macOS-x64.dmg" aria-describedby="system-macos intel-stage"><span class="action-title"><svg class="dl-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-i18n="downloadIntelCTA">Tải cho Mac Intel</span></span><span class="file-size">239 MiB</span></a>
         </article>
       </div>
       <article class="remote-download" data-download-os="android" aria-labelledby="os-android">
@@ -121,6 +122,7 @@
       </article>
       <div class="download-assistance">
         <p data-i18n="downloadMacHint">Trên Mac, mở menu Apple → Giới thiệu về máy Mac này. Nếu mục Chip ghi tên dòng Apple M, chọn Apple Silicon. Nếu mục Bộ xử lý ghi Intel, chọn Mac Intel (thử nghiệm).</p>
+        <p class="download-count-note"><span class="download-count-vi" lang="vi">KILN dùng Google Apps Script để đếm lượt bấm tải trên máy tính theo ngày và phiên bản Windows/Mac. Bộ đếm không dùng cookie hay mã nhận diện cá nhân.</span><span class="download-count-en" lang="en">KILN uses Google Apps Script to count desktop download clicks by day and installer. The counter uses no cookies or personal identifiers.</span></p>
         <a href="developer.html#lien-he"><span data-i18n="downloadGetHelp">Cần trợ giúp? Báo lỗi cho KILN</span><span aria-hidden="true"> →</span></a>
       </div>
     </div>
@@ -162,6 +164,25 @@
   </footer>
   <script src="site-redesign.js?v=kiln-frame-lab-1" defer></script>
   <script>
+    // Count desktop button activations without altering native navigation or the thank-you tab.
+    (() => {
+      const endpoint = 'https://script.google.com/macros/s/AKfycbxcwtNTu-fQ4VVoaO8d4s_z1g3QlPxVrccuR0tu3XasyWmqRR40PrdrXM7YOhdWO7nj/exec';
+      function countDesktopClick(e) {
+        if (!e.isTrusted || e.defaultPrevented ||
+            (e.type === 'click' ? e.button !== 0 : e.button !== 1)) return;
+        const variant = e.currentTarget.dataset.desktopDownload;
+        if (!['windows', 'mac-arm', 'mac-intel'].includes(variant) ||
+            navigator.globalPrivacyControl === true || navigator.doNotTrack === '1') return;
+        try {
+          void fetch(endpoint, {method:'POST', body:variant, mode:'no-cors',
+            credentials:'omit', referrerPolicy:'no-referrer', keepalive:true}).catch(() => {});
+        } catch (_) { /* A blocked or unavailable counter must not affect the download. */ }
+      }
+      document.querySelectorAll('a.download-primary[data-desktop-download]').forEach(a => {
+        a.addEventListener('click', countDesktopClick, {passive:true});
+        a.addEventListener('auxclick', countDesktopClick, {passive:true});
+      });
+    })();
     // Keep the direct installer link native; this is only a thank-you after activation.
     document.querySelectorAll('a.download-primary[href]').forEach(a=>a.addEventListener('click',e=>{
       if(!e.isTrusted || e.defaultPrevented || e.button!==0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
