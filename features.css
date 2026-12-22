@@ -259,3 +259,16 @@ footer .wrap {justify-content: space-between; padding-block: 32px; gap: 14px; fl
 .intro-watch { display: inline-flex; align-items: center; gap: 6px; color: var(--deep); font-weight: 700; font-size: 14px; }
 .intro-watch svg { width: 16px; height: 16px; }
 @media (max-width: 800px) { .intro-screen { aspect-ratio: 16 / 9; border-radius: 12px; } }
+
+/* Pixel-keying exercise: paired source and live result. */
+.stage.key-stage{aspect-ratio:auto;padding:clamp(8px,2vw,18px);min-height:0;align-items:stretch}
+.key-comparison{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.35vw,15px)}
+.key-frame{margin:0;min-width:0;display:grid;gap:7px}
+.key-screen{aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#172d55;box-shadow:0 0 0 1px #7b9bb272}
+.key-screen canvas{display:block;width:100%;height:100%}
+.key-clear{background:repeating-conic-gradient(#dee7f6 0% 25%,#f9fbff 0% 50%) 0 0/16px 16px}
+.key-blue{background:radial-gradient(ellipse at 75% 18%,#ecfdff 0 10%,transparent 38%),linear-gradient(#1e86d3,#bdefff 71%,#5193b4 72%,#1e577a)}
+.key-sunset{background:radial-gradient(circle at 74% 60%,#ffdd97 0 10%,transparent 11%),linear-gradient(#5b53a7,#ffae80 73%,#a04d70 74%,#572f5b)}
+.key-frame figcaption{font-size:clamp(9px,1.5vw,12px);line-height:1.35;font-weight:800;letter-spacing:.065em;color:#254f93;padding-inline:2px}
+.key-backdrops{display:flex;flex-wrap:wrap;gap:6px;flex:1 0 100%}
+@media(max-width:430px){.key-screen{border-radius:7px}.key-frame{gap:5px}.key-comparison{gap:7px}.stage.key-stage{padding:7px}}

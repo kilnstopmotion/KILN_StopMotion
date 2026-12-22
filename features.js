@@ -114,6 +114,12 @@
       help: ['Thử giữ mỗi dáng trong 1, 2 hoặc 3 khung rồi phát lại. Cùng số dáng, thời gian giữ càng lâu thì cảnh càng dài.', 'Hold each pose for 1, 2 or 3 frames and play. Longer holds stretch the shot without adding poses.'],
       icon: 'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2Zm4 0v18M3 9h18M3 15h18'
     },
+    chroma: {
+      name: ['Tách nền xanh', 'Chroma Key'],
+      title: ['Tách nền xanh (Chroma Key)', 'Remove the green screen'],
+      help: ['So ảnh gốc và kết quả. Kéo ngưỡng tách nền, rồi thử nền trong suốt hoặc đổi sang nền mẫu.', 'Compare the source and result. Adjust the key strength, then try transparency or switch to a sample backdrop.'],
+      icon: 'M3 5h18v14H3zM3 15l5-5 4 4 3-3 6 6m-4-8h.01'
+    },
     preview: {
       name: ['Xem trước & xuất', 'Preview & export'],
       title: ['Chọn khung trước khi xuất', 'Frame your final cut'],
@@ -144,7 +150,7 @@
       frame: mode === 'preview' ? 5 : 0, connected: false, images: [], brand: 'Sony', depth: 0, opacity: 45,
       ease: false, hold: 1, format: '16:9', crop: false, playing: false, paused: false,
       // The capture source and playback cursor are independent.
-      pose: 0
+      pose: 0, keyEnabled: true, keyStrength: 62, replacement: 'clear'
     };
   }
 
@@ -227,7 +233,60 @@
     if (mode === 'xsheet') return poses * state.hold;
     return frames;
   }
+  // A fixed synthetic sample. The browser keys actual pixel colors; it does not read user files.
+  let greenSample;
+  function getGreenSample() {
+    if (greenSample) return greenSample;
+    const c = document.createElement('canvas');
+    c.width = 480; c.height = 270;
+    const ctx = c.getContext('2d');
+    const g = ctx.createLinearGradient(0,0,460,275);
+    g.addColorStop(0, '#4daf52');
+    g.addColorStop(.43, '#21cd46');
+    g.addColorStop(1, '#218837');
+    ctx.fillStyle = g; ctx.fillRect(0,0,c.width,c.height);
+    const l = ctx.createRadialGradient(244,82,3,244,104,195);
+    l.addColorStop(0,'#7bf17544'); l.addColorStop(1,'#42c64c00');
+    ctx.fillStyle=l; ctx.fillRect(0,0,c.width,c.height);
+    ctx.save(); ctx.translate(242,202); ctx.scale(1,.22);
+    const shadow = ctx.createRadialGradient(0,0,10,0,0,152);
+    shadow.addColorStop(0,'#16452b36'); shadow.addColorStop(1,'#16452b00');
+    ctx.fillStyle=shadow; ctx.fillRect(-155,-155,310,310); ctx.restore();
+    const poly=(xy,color)=>{ctx.beginPath();xy.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=color;ctx.fill();};
+    poly([[352,64],[105,123],[163,145],[219,207]],'#f8d9a9');
+    poly([[352,64],[163,145],[209,165],[219,207]],'#cd4c36');
+    poly([[352,64],[209,165],[292,190]],'#fa8561');
+    poly([[352,64],[105,123],[163,145],[257,103]],'#fff0cc');
+    // A mint paper detail preserves color at a practical setting, but degrades under excessive keying.
+    poly([[191,156],[231,140],[240,144],[200,161]],'#7fb5a2');
+    poly([[220,167],[257,154],[272,157],[231,171]],'#3058a5');
+    greenSample={canvas:c,pixels:ctx.getImageData(0,0,c.width,c.height)};
+    return greenSample;
+  }
+  function keyView() {
+    const frame=(id,text,extra='')=>'<figure class="key-frame"><div class="key-screen '+extra+'"><canvas id="'+id+'" width="480" height="270"></canvas></div><figcaption>'+text+'</figcaption></figure>';
+    return '<div class="key-comparison">'+
+      frame('keySource',choose('01 · ẢNH GỐC','01 · SOURCE'))+
+      frame('keyResult',choose('02 · KẾT QUẢ','02 · RESULT'),'key-'+state.replacement)+'</div>';
+  }
+  function renderKey() {
+    const sample=getGreenSample(), a=$('#keySource'), b=$('#keyResult');
+    a.getContext('2d').drawImage(sample.canvas,0,0);
+    const ctx=b.getContext('2d');
+    if (!state.keyEnabled) {ctx.drawImage(sample.canvas,0,0);return;}
+    const copy=ctx.createImageData(b.width,b.height);
+    copy.data.set(sample.pixels.data);
+    const rgba=copy.data, cutoff=126-state.keyStrength*1.24;
+    for(let i=0;i<rgba.length;i+=4){
+      const r=rgba[i],g=rgba[i+1],b=rgba[i+2];
+      const k=Math.max(0,Math.min(1,(g-Math.max(r,b)-cutoff)/18));
+      rgba[i+3]=Math.round(255*(1-k*k*(3-2*k)));
+    }
+    ctx.putImageData(copy,0,0);
+  }
+
   function frameView() {
+    if (mode === 'chroma') return keyView();
     if (['remote','android','camera'].includes(mode)) return devices();
     if (mode === 'folders') return tree();
     let u = state.frame / (frames - 1);
@@ -290,6 +349,12 @@
         return action('linear', choose('Đều', 'Even')) + action('ease', choose('Chậm dần', 'Ease out')) + play + scrub;
       case 'xsheet':
         return action('hold', '', true) + play + action('next', choose('Khung tiếp', 'Next frame'));
+      case 'chroma':
+        return action('key-toggle','',true) + range('key-strength',choose('Ngưỡng tách nền','Key strength'),0,100,state.keyStrength) +
+          '<div class="key-backdrops" role="group" aria-label="'+choose('Nền thay thế','Replacement backdrop')+'">'+
+          action('key-bg',choose('Trong suốt','Transparent'),false,'clear')+
+          action('key-bg',choose('Trời xanh','Blue sky'),false,'blue')+
+          action('key-bg',choose('Hoàng hôn','Sunset'),false,'sunset')+'</div>';
       case 'preview':
         return options('format', ['16:9','9:16']) + action('preview', '', true) + play + scrub;
     }
@@ -325,6 +390,11 @@
       case 'xsheet':
         return playing() + choose('Mỗi dáng: ', 'Each pose: ') + words(state.hold) + ' · ' + choose('Tổng: ', 'Total: ') + words(playbackLength()) +
           (state.playing ? '' : ' · ' + choose('Dáng ', 'Pose ') + 'ABCDEF'[Math.floor(state.frame / state.hold)] + ' / ' + number);
+      case 'chroma':
+        if (!state.keyEnabled) return choose('Tách nền đang tắt. Bật lại để thấy nền xanh biến mất.', 'Keying is off. Turn it on to remove the green.');
+        if (state.keyStrength < 49) return choose('Ngưỡng thấp: vẫn còn mảng xanh. Thử tăng từ từ.', 'Low strength: some green remains. Raise it slowly.');
+        if (state.keyStrength > 87) return choose('Ngưỡng cao: chi tiết gần màu xanh có thể mất theo. Thử giảm xuống.', 'High strength: similar-colored details can disappear. Try lowering it.');
+        return choose('Nền đã được tách. Thử đổi nền hoặc giảm ngưỡng để so sánh.', 'The green has been keyed out. Swap the backdrop or lower the strength to compare.');
       case 'preview':
         return playing() + (state.crop ? choose('Bản xem thử', 'Output preview') : choose('Vùng xuất', 'Frame guide')) +
           ' · ' + state.format + (state.playing ? '' : ' · ' + choose('Khung ', 'Frame ') + number + ' / ' + frames);
@@ -333,6 +403,16 @@
 
   function refresh(tick = false) {
     stage.innerHTML = frameView();
+    if (mode === 'chroma') {
+      renderKey();
+      const toggle=control('key-toggle'), slider=$('#key-strength');
+      toggle.textContent=state.keyEnabled ? choose('Tách nền: Bật','Keying: On') : choose('Tách nền: Tắt','Keying: Off');
+      toggle.setAttribute('aria-pressed',String(state.keyEnabled));
+      slider.value=state.keyStrength;
+      controls.querySelector('output[for="key-strength"]').textContent=state.keyStrength+'%';
+      controls.querySelectorAll('[data-action="key-bg"]').forEach(button=>
+        button.setAttribute('aria-pressed',String(button.dataset.value===state.replacement)));
+    }
     const size = state.images.length;
     if ($('#playhead')) {
       $('#playhead').value = state.frame + 1;
@@ -398,6 +478,7 @@
     stop();
     if (event.target.id === 'playhead') state.frame = Number(event.target.value) - 1;
     if (event.target.id === 'amount') state.opacity = Number(event.target.value);
+    if (event.target.id === 'key-strength') state.keyStrength = Number(event.target.value);
     refresh();
   });
   controls.addEventListener('click', event => {
@@ -428,6 +509,8 @@
         state.frame *= state.hold;
         if (resume) play();
         break;
+      case 'key-toggle': state.keyEnabled = !state.keyEnabled; break;
+      case 'key-bg': state.replacement = value; state.keyEnabled = true; break;
       case 'format': state.format = value; state.crop = false; break;
       case 'preview': state.crop = !state.crop; break;
     }
@@ -524,6 +607,7 @@
     $('#forward span').textContent = choose(...demos[keys[(current + 1) % keys.length]].name);
     panel.setAttribute('aria-labelledby', tabs[current].id);
     panel.dataset.demo = mode;
+    stage.classList.toggle('key-stage', mode === 'chroma');
     stage.classList.toggle('cinema', ['onion', 'guide', 'xsheet', 'preview'].includes(mode));
     tabs.forEach((tab, i) => {
       tab.setAttribute('aria-selected', String(i === current));
@@ -589,7 +673,7 @@
   function setLanguage() {
     document.documentElement.lang = lang;
     document.title = choose('Tính năng', 'Features') + ' | KILN StopMotion';
-    description.content = choose(descriptionVi, 'Try eight KILN StopMotion features in your browser, from Android capture to timing and preview.');
+    description.content = choose(descriptionVi, 'Try nine KILN StopMotion features in your browser, including Android capture, Chroma Key and export preview.');
     localize.forEach(fn => fn());
     $('#reset').title = $('#reset').getAttribute('aria-label');
     all('[data-lang]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang)));
@@ -604,4 +688,5 @@
   state = fresh();
   setLanguage();
   $('.desk').hidden = false;
+  if (new URLSearchParams(location.search).get('demo') === 'chroma') select(keys.indexOf('chroma'), false, false);
 })();
