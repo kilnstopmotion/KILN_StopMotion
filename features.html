@@ -20,8 +20,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/webp" href="assets/images/app/logo.webp">
   <link rel="stylesheet" href="site-fonts.css">
-  <link rel="stylesheet" href="features.css">
-  <script defer src="features.js"></script>
+  <link rel="stylesheet" href="features.css?v=feature-clips-v1">
+  <script defer src="features.js?v=feature-clips-v1"></script>
   <link rel="stylesheet" href="site-pixel-cursor.css?v=kiln-frame-lab-2">
 </head>
 <body data-page="features">
@@ -97,9 +97,19 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></svg>
             </button>
           </div>
+          <div id="featureIntro" hidden>
+            <div id="introScreen" class="intro-screen"></div>
+            <div class="intro-actions">
+              <span class="intro-tag" data-en="KILN · Feature clip">KILN · Clip minh họa</span>
+              <button id="introSkip" class="pill intro-skip" type="button" data-en="Try it now">Thử ngay</button>
+            </div>
+          </div>
           <div class="stage" aria-hidden="true" id="stage"></div>
           <div class="controls" id="controls"></div>
           <p id="note" role="status" aria-atomic="true"></p>
+          <button id="introWatch" class="intro-watch" type="button" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></svg><span></span>
+          </button>
           <div class="stepper">
             <button id="back"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><span data-en="Back">Trước</span></button>
             <span id="index"></span>

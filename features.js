@@ -440,6 +440,78 @@
     }
   });
 
+
+  // Only include feature-specific clips grounded in the actual application.
+  const promoModes = new Set(['remote', 'android', 'camera', 'folders', 'onion']);
+  const intro = $('#featureIntro'), screen = $('#introScreen'), watch = $('#introWatch');
+  const playedIntros = new Set();
+  let clip = null, clipFailure = false;
+  function introUI() {
+    const visible = clip !== null;
+    intro.hidden = !visible;
+    for (const el of [stage, controls, $('#note'), $('#reset')]) el.hidden = visible;
+    watch.hidden = visible || !promoModes.has(mode);
+    watch.querySelector('span').textContent = playedIntros.has(mode)
+      ? choose('Xem lại clip', 'Replay clip') : choose('Xem clip minh họa', 'Watch feature clip');
+    const text = choose(...demos[mode].help);
+    $('#instructions').textContent = visible
+      ? choose('Xem clip ngắn hoặc chọn Thử ngay để vào bàn quay.', 'Watch the short clip or choose Try it now to open the desk.')
+      : clipFailure ? choose('Không tải được clip. ', 'The clip could not be loaded. ') + text : text;
+    if (clip) {
+      const label = mode === 'remote'
+        ? choose('Xem hình và bấm chụp từ xa', 'View and trigger the camera remotely')
+        : choose(...demos[mode].name);
+      clip.setAttribute('aria-label', choose('Clip minh họa: ', 'Feature clip: ') + label);
+      $('.intro-tag').textContent = label;
+    }
+  }
+  function closeIntro(focus = false) {
+    if (clip) {
+      const old = clip;
+      clip = null; // Ignore events/pending playback from the old selection.
+      old.pause();
+      old.removeAttribute('src');
+      old.load();
+      old.remove();
+    }
+    introUI();
+    if (focus) (controls.querySelector('button:not(:disabled), input') || panel).focus({preventScroll:true});
+  }
+  function openIntro(fromWatch = false) {
+    if (!promoModes.has(mode)) return;
+    closeIntro();
+    if (state.playing) { stop(); refresh(); }
+    clipFailure = false;
+    const video = document.createElement('video');
+    clip = video;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.controls = true;
+    video.preload = 'none';
+    video.poster = 'assets/videos/features/' + mode + '.jpg';
+    video.src = 'assets/videos/features/' + mode + '.mp4';
+    const finish = (failed = false) => {
+      if (clip !== video) return;
+      clipFailure = failed;
+      closeIntro(intro.contains(document.activeElement));
+    };
+    video.addEventListener('ended', () => finish(), {once:true});
+    video.addEventListener('error', () => finish(true), {once:true});
+    screen.append(video);
+    playedIntros.add(mode);
+    introUI();
+    if (fromWatch) $('#introSkip').focus({preventScroll:true});
+    video.play().catch(error => {
+      // Native controls remain available when the browser declines playback.
+      if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') finish(true);
+    });
+  }
+  $('#introSkip').addEventListener('click', () => closeIntro(true));
+  watch.addEventListener('click', () => openIntro(true));
+  document.addEventListener('visibilitychange', () => { if (document.hidden && clip) clip.pause(); });
+  reduce.addEventListener('change', () => { if (reduce.matches && clip) clip.pause(); });
+
   function orient() { strip.setAttribute('aria-orientation', narrow.matches ? 'horizontal' : 'vertical'); }
   orient();
   narrow.addEventListener('change', orient);
@@ -448,7 +520,7 @@
     const demo = demos[mode];
     $('#index').textContent = pad(current + 1) + ' / ' + pad(keys.length);
     $('#topic').textContent = choose(...demo.title);
-    $('#instructions').textContent = choose(...demo.help);
+    introUI();
     $('#forward span').textContent = choose(...demos[keys[(current + 1) % keys.length]].name);
     panel.setAttribute('aria-labelledby', tabs[current].id);
     panel.dataset.demo = mode;
@@ -460,12 +532,15 @@
     controls.innerHTML = buildControls();
     refresh();
   }
-  function select(index, focus = false) {
+  function select(index, focus = false, showClip = true) {
+    closeIntro();
+    clipFailure = false;
     const i = (index + keys.length) % keys.length;
     stop();
     mode = keys[i];
     state = fresh();
     renderMode();
+    if (showClip && !reduce.matches) openIntro();
     if (focus) tabs[i].focus({preventScroll: true});
     if (narrow.matches) {
       const stripBox = strip.getBoundingClientRect();
@@ -475,6 +550,7 @@
   }
   tabs.forEach((tab, i) => tab.addEventListener('click', () => {
     if (mode !== keys[i]) select(i);
+    else if (!reduce.matches && !clip) openIntro();
   }));
   strip.addEventListener('keydown', event => {
     const steps = narrow.matches ? ['ArrowLeft','ArrowRight'] : ['ArrowUp','ArrowDown'];
@@ -486,7 +562,7 @@
     else return;
     event.preventDefault();
   });
-  $('#reset').addEventListener('click', () => select(keys.indexOf(mode)));
+  $('#reset').addEventListener('click', () => select(keys.indexOf(mode), false, false));
   function step(by) {
     select(keys.indexOf(mode) + by);
     panel.focus({preventScroll: true});
