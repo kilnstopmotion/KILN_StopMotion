@@ -525,7 +525,8 @@
 
 
   // Only include feature-specific clips grounded in the actual application.
-  const promoModes = new Set(['remote', 'android', 'camera', 'folders', 'onion']);
+  const promoModes = new Set(['remote', 'android', 'camera', 'folders', 'onion', 'guide', 'xsheet', 'preview']);
+  const clipVersion = new Set(['remote', 'folders', 'onion', 'guide', 'xsheet', 'preview']);
   const intro = $('#featureIntro'), screen = $('#introScreen'), watch = $('#introWatch');
   const playedIntros = new Set();
   let clip = null, clipFailure = false;
@@ -542,7 +543,7 @@
       : clipFailure ? choose('Không tải được clip. ', 'The clip could not be loaded. ') + text : text;
     if (clip) {
       const label = mode === 'remote'
-        ? choose('Xem hình và bấm chụp từ xa', 'View and trigger the camera remotely')
+        ? choose('Xem từ xa · Live View & 5 khung gần nhất', 'Remote view · Live View & recent 5 frames')
         : choose(...demos[mode].name);
       clip.setAttribute('aria-label', choose('Clip minh họa: ', 'Feature clip: ') + label);
       $('.intro-tag').textContent = label;
@@ -572,8 +573,9 @@
     video.playsInline = true;
     video.controls = true;
     video.preload = 'none';
-    video.poster = 'assets/videos/features/' + mode + '.jpg';
-    video.src = 'assets/videos/features/' + mode + '.mp4';
+    const query = clipVersion.has(mode) ? '?v=2' : '';
+    video.poster = 'assets/videos/features/' + mode + '.jpg' + query;
+    video.src = 'assets/videos/features/' + mode + '.mp4' + query;
     const finish = (failed = false) => {
       if (clip !== video) return;
       clipFailure = failed;
