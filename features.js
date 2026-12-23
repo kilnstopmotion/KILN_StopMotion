@@ -529,7 +529,8 @@
   const clipVersion = new Set(['remote', 'folders', 'onion', 'guide', 'xsheet', 'preview']);
   const intro = $('#featureIntro'), screen = $('#introScreen'), watch = $('#introWatch');
   const playedIntros = new Set();
-  let clip = null, clipFailure = false;
+  let clip = null, clipFailure = false, initialPending = true, manualIntro = false;
+  let pendingPlay = null;
   function introUI() {
     const visible = clip !== null;
     intro.hidden = !visible;
@@ -553,6 +554,8 @@
     if (clip) {
       const old = clip;
       clip = null; // Ignore events/pending playback from the old selection.
+      pendingPlay = null;
+      manualIntro = false;
       old.pause();
       old.removeAttribute('src');
       old.load();
@@ -566,13 +569,19 @@
     closeIntro();
     if (state.playing) { stop(); refresh(); }
     clipFailure = false;
+    initialPending = false;
+    manualIntro = fromWatch;
     const video = document.createElement('video');
     clip = video;
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
-    video.controls = true;
-    video.preload = 'none';
+    video.controls = false;
+    video.tabIndex = -1;
+    video.disablePictureInPicture = true;
+    video.disableRemotePlayback = true;
+    video.setAttribute('controlslist', 'nodownload nofullscreen noremoteplayback');
+    video.preload = 'metadata';
     const query = clipVersion.has(mode) ? '?v=2' : '';
     video.poster = 'assets/videos/features/' + mode + '.jpg' + query;
     video.src = 'assets/videos/features/' + mode + '.mp4' + query;
@@ -587,15 +596,59 @@
     playedIntros.add(mode);
     introUI();
     if (fromWatch) $('#introSkip').focus({preventScroll:true});
+    syncClipPlayback();
+  }
+  // Keep the video as a clean visual, not an embedded media toolbar.
+  screen.addEventListener('contextmenu', event => event.preventDefault());
+  function clipOnScreen() {
+    const b = screen.getBoundingClientRect();
+    const shown = Math.min(b.bottom, innerHeight) - Math.max(b.top, 0);
+    return b.height > 0 && shown >= Math.min(b.height * .25, 100);
+  }
+  function syncClipPlayback() {
+    const video = clip;
+    if (!video) return;
+    if (document.hidden || !clipOnScreen() || (reduce.matches && !manualIntro)) {
+      video.pause();
+      return;
+    }
+    if (!video.paused || video.ended || pendingPlay === video) return;
+    pendingPlay = video;
     video.play().catch(error => {
-      // Native controls remain available when the browser declines playback.
-      if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') finish(true);
+      if (clip !== video || error.name === 'AbortError') return;
+      // If autoplay is blocked, return to the simulator and leave Replay available.
+      clipFailure = error.name !== 'NotAllowedError';
+      closeIntro(intro.contains(document.activeElement));
+    }).finally(() => {
+      if (pendingPlay === video) pendingPlay = null;
     });
+  }
+  function startInitialIntro() {
+    if (!initialPending || document.hidden || reduce.matches) return;
+    const b = panel.getBoundingClientRect();
+    if (b.bottom > 0 && b.top + 100 < innerHeight) {
+      initialPending = false;
+      openIntro();
+    }
+  }
+  if ('IntersectionObserver' in window) {
+    const viewObserver = new IntersectionObserver(() => {
+      startInitialIntro();
+      syncClipPlayback();
+    }, {threshold:[0,.15,.25,.5]});
+    viewObserver.observe(panel);
+    viewObserver.observe(screen);
+  } else {
+    addEventListener('scroll', () => { startInitialIntro(); syncClipPlayback(); }, {passive:true});
+    addEventListener('resize', syncClipPlayback, {passive:true});
   }
   $('#introSkip').addEventListener('click', () => closeIntro(true));
   watch.addEventListener('click', () => openIntro(true));
-  document.addEventListener('visibilitychange', () => { if (document.hidden && clip) clip.pause(); });
-  reduce.addEventListener('change', () => { if (reduce.matches && clip) clip.pause(); });
+  document.addEventListener('visibilitychange', () => { startInitialIntro(); syncClipPlayback(); });
+  reduce.addEventListener('change', () => {
+    if (reduce.matches && clip && !manualIntro) closeIntro();
+    else { startInitialIntro(); syncClipPlayback(); }
+  });
 
   function orient() { strip.setAttribute('aria-orientation', narrow.matches ? 'horizontal' : 'vertical'); }
   orient();
@@ -619,6 +672,7 @@
     refresh();
   }
   function select(index, focus = false, showClip = true) {
+    initialPending = false;
     closeIntro();
     clipFailure = false;
     const i = (index + keys.length) % keys.length;
@@ -691,4 +745,5 @@
   setLanguage();
   $('.desk').hidden = false;
   if (new URLSearchParams(location.search).get('demo') === 'chroma') select(keys.indexOf('chroma'), false, false);
+  else startInitialIntro();
 })();
